@@ -186,6 +186,10 @@ label.f{display:block;margin:10px 0 4px;font-size:14px;color:var(--mute)}
 .ckr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}.ckr .box{background:var(--mint);border-color:var(--mint)}
 .ckd{width:auto;min-height:38px;font-size:14px;padding:4px 8px;flex:none}
 .ghc h2 svg{color:var(--ink)}
+.gst{display:flex;gap:10px;margin:10px 0;align-items:flex-start}.gst p{margin:4px 0 8px;font-size:13px;color:var(--mute);line-height:1.5}.gst p b{color:var(--ink);font-weight:700}
+.gn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--hot);color:#fff;font:14px/26px Jua;text-align:center}
+.gadv{margin-top:6px;font-size:14px}.gadv summary{cursor:pointer;color:var(--mute);min-height:36px;display:flex;align-items:center}
+.tkd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:13px;color:var(--mute)}.tkd b{color:var(--ink);font-weight:400;font-family:Jua}.tkd i{font-style:normal;color:#fff;background:var(--hot);border-radius:99px;padding:0 6px;font-size:11px}
 .k-hot{background:var(--hot)}
 .qt{background:var(--bg);border-radius:16px;padding:12px 14px;margin:8px 0}
 .qt.fav{background:var(--pinkS);box-shadow:inset 0 0 0 2px var(--pink)}
@@ -433,6 +437,7 @@ function rCheck(t){
  const isT=t===TODAY();
  if(avail(t)>0||S.logs[t])auto.push({done:!!S.logs[t],text:(isT?'오늘':md(t))+' 마무리 기록 (컨디션·회고)',a:'logOn',v:t});
  if(isT&&dueN)auto.push({done:false,text:`다시 볼 단원 ${dueN}개 (기출)`,a:'tab',v:'past'});
+ if(isT&&GHAPP&&SET.ghTokExp&&(P(SET.ghTokExp)-P(t))/864e5<=14)auto.push({done:false,text:`GitHub 토큰 다시 만들기 (${md(SET.ghTokExp)} 만료)`,a:'ghRenew',v:''});
  if(isT&&GHAPP){const cy=SET.bakCycle||'day',due=cy==='day'||(cy==='fri'&&P(t).getDay()===5)||(cy==='fri'&&SET.lastBackup&&(P(t)-P(SET.lastBackup))/864e5>=7);if(cy!=='off'&&(due||SET.lastBackup===t))auto.push({done:SET.lastBackup===t,text:'GitHub에 공부 기록 백업하기',a:'bakOut',v:''})}
  const dl=dailyOn(t),all=auto.length+dl.length,dn=auto.filter(x=>x.done).length+dl.filter(x=>(x.done||{})[t]).length;
  return `<section class="card">
@@ -839,16 +844,22 @@ function rGH(){
  const ok=ghTok()&&!ghSet;
  if(ok)return `<section class="card ghc" id="m-gh"><h2>${GHI} GitHub 백업 <small>${SET.ghLast?'마지막 '+esc(SET.ghLast):'아직 안 함'}</small></h2>
   <p class="mute" style="margin:0 0 10px;font-size:13px">${esc(ghRepo())} 저장소의 <b>${esc(ghDir())}</b> 폴더에 날짜별 파일로 저장돼요.</p>
+  ${SET.ghTokDate?`<div class="tkd"><span>토큰 저장일 <b>${esc(SET.ghTokDate.replace(/-/g,'.'))}</b></span><span>만료 예정 <b>${esc((SET.ghTokExp||'').replace(/-/g,'.'))}</b>${SET.ghTokExp&&(P(SET.ghTokExp)-P(TODAY()))/864e5<=14?' <i>곧 만료</i>':''}</span></div>`:''}
   <button class="btn w" data-a="ghUp" ${ghBusy?'disabled':''}>${ghBusy?'올리는 중…':'GitHub에 백업하기'}</button>
   <button class="btn g w" style="margin-top:8px" data-a="ghDown">GitHub에서 최근 백업 불러오기</button>
   <label class="f">오늘 체크리스트에 백업 알림</label><div class="seg">${[['day','매일'],['fri','매주 금요일'],['off','안 보기']].map(([k,v])=>`<button class="${(SET.bakCycle||'day')===k?'on':''}" data-a="bakCy" data-v="${k}">${v}</button>`).join('')}</div>
   <button class="lnk" style="margin-top:10px" data-a="ghEdit">설정 바꾸기 · 토큰(파일 비밀번호) 지우기</button></section>`;
+ const ymd8=TODAY().replace(/-/g,''),own=ghRepo().split('/')[0];
+ const tURL=`https://github.com/settings/personal-access-tokens/new?name=${encodeURIComponent('planner-backup-'+ymd8)}&description=${encodeURIComponent('임용 플래너 공부기록 백업')}&target_name=${encodeURIComponent(own)}&expires_in=366&contents=write`;
  return `<section class="card ghc" id="m-gh"><h2>${GHI} GitHub 백업 연결</h2>
-  <p class="mute" style="margin:0 0 6px;font-size:13px">한 번만 연결하면 버튼 하나로 GitHub에 백업돼요. 토큰은 이 휴대폰에만 저장되고 다른 곳으로 보내지지 않아요. 토큰은 채팅에 붙여 넣지 마세요.</p>
-  <label class="f" for="ghR">저장소 (아이디/저장소 이름)</label><input id="ghR" value="${esc(ghRepo())}">
-  <label class="f" for="ghD">폴더 이름</label><input id="ghD" value="${esc(ghDir())}">
-  <label class="f" for="ghT">GitHub 토큰 (파일 비밀번호)</label><input id="ghT" type="password" autocomplete="off" placeholder="github_pat_로 시작하는 글자">
-  <div class="row" style="margin-top:10px"><button class="btn grow" data-a="ghSave">연결하기</button>${ghTok()?`<button class="btn g" data-a="ghForget">토큰 지우기</button>`:''}</div></section>`;
+  <p class="mute" style="margin:0 0 10px;font-size:13px">처음 한 번만 하면 돼요. 그다음부터는 버튼 하나로 백업돼요.</p>
+  <div class="gst"><span class="gn">1</span><div class="grow"><b>토큰(파일 비밀번호) 만들기</b><p>아래 버튼을 누르면 이름(planner-backup-${ymd8}), 기간(1년), 권한이 미리 채워진 GitHub 화면이 열려요. <b>Repository access</b>에서 <b>Only select repositories</b> → <b>${esc(ghRepo().split('/')[1]||'planner')}</b>를 고르고, 맨 아래 <b>Generate token</b>을 누른 뒤 나온 글자를 복사하세요.</p><a class="btn w" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="${esc(tURL)}" target="_blank" rel="noopener">GitHub에서 토큰 만들기</a></div></div>
+  <div class="gst"><span class="gn">2</span><div class="grow"><b>붙여 넣고 연결하기</b><p>복사한 글자(github_pat_로 시작)를 붙여 넣어요. 연결되면 바로 첫 백업을 해요.</p>
+   <div class="row" style="flex-wrap:nowrap"><input id="ghT" type="password" autocomplete="off" placeholder="github_pat_…" class="grow" style="width:auto"><button class="btn s" data-a="ghPaste" style="padding:0 12px">붙여넣기</button></div>
+   <button class="btn w" style="margin-top:8px" data-a="ghSave">연결하고 첫 백업하기</button></div></div>
+  <details class="gadv"><summary>저장소·폴더 바꾸기</summary><label class="f" for="ghR">저장소 (아이디/저장소 이름)</label><input id="ghR" value="${esc(ghRepo())}"><label class="f" for="ghD">폴더 이름</label><input id="ghD" value="${esc(ghDir())}"></details>
+  ${ghTok()?`<button class="lnk" style="margin-top:10px" data-a="ghForget">저장된 토큰 지우기</button>`:''}
+  <p class="mute" style="font-size:12px;margin:10px 0 0">토큰은 이 휴대폰에만 저장되고, 이 채팅이나 다른 사람에게 보내면 안 돼요.</p></section>`;
 }
 async function ghApi(path,opt){
  const r=await fetch(`https://api.github.com/repos/${ghRepo()}/contents/${path}`,{...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+ghTok(),...(opt&&opt.body?{'Content-Type':'application/json'}:{})}});
@@ -1047,15 +1058,17 @@ document.addEventListener('click',ev=>{
  case'pkDay':tDay=v===TODAY()?null:v;closeSheet();render(true);break;
  case'bakOut':if(GHAPP&&ghTok()&&SET.lastBackup===TODAY()&&b.closest('.ck')){toast('오늘은 이미 백업했어요');break}if(GHAPP&&ghTok())ghUp();else{tab='more';render(true);setTimeout(()=>{const el=document.querySelector('.ghc');if(el)el.scrollIntoView({block:'start'})},50);if(GHAPP)toast('GitHub 백업을 먼저 연결해 주세요')}break;
  case'ghUp':ghUp();break;
+ case'ghPaste':{if(!navigator.clipboard||!navigator.clipboard.readText){toast('입력 칸을 길게 눌러 붙여 넣어 주세요');$('#ghT').focus();break}navigator.clipboard.readText().then(t=>{$('#ghT').value=(t||'').replace(/\s+/g,'');toast(/^github_pat_/.test($('#ghT').value)?'붙여 넣었어요':'github_pat_로 시작하는 글자가 아니에요')},()=>{toast('입력 칸을 길게 눌러 붙여 넣어 주세요');$('#ghT').focus()});break}
  case'bakCy':SET.bakCycle=v;saveSet();break;
  case'ghDown':ghDown();break;
  case'ghEdit':ghSet=true;render(true);break;
- case'ghSave':{const rp=$('#ghR').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,''),dr=$('#ghD').value.trim().replace(/^\/+|\/+$/g,'')||'공부기록',tk=$('#ghT').value.replace(/\s+/g,'');
+ case'ghRenew':ghSet=true;tab='more';render(true);setTimeout(()=>{const el=document.getElementById('m-gh');if(el)el.scrollIntoView({block:'start'})},50);break;
+ case'ghSave':{const rp=($('#ghR')?$('#ghR').value:ghRepo()).trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,''),dr=($('#ghD')?$('#ghD').value:ghDir()).trim().replace(/^\/+|\/+$/g,'')||'공부기록',tk=$('#ghT').value.replace(/\s+/g,'');
   if(!/^[\w.-]+\/[\w.-]+$/.test(rp)){toast('저장소는 아이디/저장소이름 형식으로 적어 주세요');break}
   if(tk&&!/^github_pat_[A-Za-z0-9_]{20,}$/.test(tk)){toast('github_pat_로 시작하는 토큰 전체를 붙여 넣어 주세요');$('#ghT').focus();break}
   if(!tk&&!ghTok()){toast('토큰(파일 비밀번호)을 넣어 주세요');$('#ghT').focus();break}
   if(tk)try{localStorage.setItem('ghTok',tk)}catch(e){toast('이 브라우저에는 토큰을 저장할 수 없어요');break}
-  SET.ghRepo=rp;SET.ghDir=dr;ghSet=false;saveSet();toast('GitHub에 연결했어요. 백업하기를 눌러 보세요');break}
+  if(tk){SET.ghTokDate=TODAY();SET.ghTokExp=addD(TODAY(),366)}SET.ghRepo=rp;SET.ghDir=dr;ghSet=false;saveSet();toast('연결했어요! 첫 백업을 할게요');setTimeout(ghUp,300);break}
  case'ghForget':try{localStorage.removeItem('ghTok')}catch(e){}ghSet=true;render(true);toast('토큰을 지웠어요');break;
  case'bakCopy':{const tx=$('#bakTx');navigator.clipboard.writeText(tx.value).then(()=>{SET.lastBackup=TODAY();saveSet();toast('복사했어요')},()=>{tx.select();toast('길게 눌러 복사해 주세요')});break}
  case'bakGo':{if(!bakData)break;const d=bakData;bakData=null;closeSheet();
