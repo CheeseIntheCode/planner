@@ -192,6 +192,15 @@ label.f{display:block;margin:10px 0 4px;font-size:14px;color:var(--mute)}
 .tkd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--bg);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:13px;color:var(--mute)}.tkd b{color:var(--ink);font-weight:400;font-family:Jua}.tkd i{font-style:normal;color:#fff;background:var(--hot);border-radius:99px;padding:0 6px;font-size:11px}
 .lbar{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;border:0;border-radius:14px;padding:10px 12px;margin:0 0 8px;text-align:left;color:var(--ink)}.lbar b{font-weight:400;font-size:16px}.lbar span{font-size:13px;color:var(--mute)}
 .wkr{display:flex;gap:10px;padding:7px 0;border-top:1px dashed rgba(0,0,0,.08);font-size:14px}.wkr.cur{font-weight:700}.wl{flex:none;width:72px;font-family:Jua;font-weight:400}.wl small{display:block;font:11px "Gowun Dodum";color:var(--mute)}
+.lc{padding:14px 16px}
+.lp{flex:none;font:12px Jua;color:#4b3f5c;border-radius:99px;padding:3px 10px}
+.lh{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 6px;font-size:13px}.lh b{font-size:22px;font-weight:400;margin-right:2px}
+.wks{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.wk2{background:var(--bg);border-radius:12px;padding:0 12px}.wk2.cur{box-shadow:inset 0 0 0 2px var(--pink)}
+.wk2 summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;min-height:40px;cursor:pointer;font-size:14px}.wk2 summary::-webkit-details-marker{display:none}
+.wl2{font-family:Jua}.wh{color:var(--mute);font-size:12px}.wc{font:12px Jua;background:var(--card);border-radius:99px;padding:1px 8px;min-width:34px;text-align:center}
+.wk2 ul{margin:0 0 8px;padding-left:18px;font-size:13px;line-height:1.6}
+.xadd{margin-top:10px;font-size:14px}.xadd summary{cursor:pointer;color:var(--hot);font-family:Jua;min-height:36px;display:flex;align-items:center}
 .k-xtra{background:#3fae8a}
 .k-hot{background:var(--hot)}
 .qt{background:var(--bg);border-radius:16px;padding:12px 14px;margin:8px 0}
@@ -563,18 +572,20 @@ function phaseLoad(pi,from){
 function loadCard(compact){
  const t=TODAY(),ph=curPh(t);const pi=ph<0?0:ph;if(pi>4)return'';
  const L=phaseLoad(pi,t>phases()[pi].s?t:null);if(!L)return'';
- const msg={ok:['var(--mintS)','계획대로 가고 있어요','남은 기간 공부 시간이 충분해요.'],buffer:['var(--butS)','일정이 조금 늘었어요',`일정 때문에 ${Math.round(L.lost)}시간이 줄었지만, 금요일 버퍼로 채울 수 있어요.`],tight:['var(--peachS)','하루 공부량이 늘어나요',`일정 때문에 ${Math.round(L.lost)}시간이 줄어서 남은 날 하루 공부량이 약 ${Math.round((L.ratio-1)*100)}% 늘어나요. 공부할 날을 하루 추가하면 여유가 생겨요.`],add:['var(--pinkS)','공부할 날을 추가해야 해요',`일정이 많아져 ${Math.round(L.short)}시간이 모자라요. 아래 날짜 중 며칠을 공부하는 날로 추가해 주세요.`]}[L.lvl];
+ const msg={ok:['var(--mintS)','계획대로 가고 있어요','남은 기간 공부 시간이 충분해요.'],buffer:['var(--butS)','일정이 조금 늘었어요',`일정 때문에 ${Math.round(L.lost*.8)}시간이 줄었지만, 금요일 버퍼로 채울 수 있어요.`],tight:['var(--peachS)','하루 공부량이 늘어나요',`일정 때문에 ${Math.round(L.lost*.8)}시간이 줄어서 남은 날 하루 공부량이 약 ${Math.round((L.ratio-1)*100)}% 늘어나요. 공부할 날을 하루 추가하면 여유가 생겨요.`],add:['var(--pinkS)','공부할 날을 추가해야 해요',`일정이 많아져 ${Math.round(L.short*.8)}시간이 모자라요. 아래 날짜 중 며칠을 공부하는 날로 추가해 주세요.`]}[L.lvl];
  if(compact&&L.lvl==='ok')return'';
  if(compact)return `<button class="lbar" style="background:${msg[0]}" data-a="loadOpen"><b class="j">${msg[1]}</b><span>${esc(L.p.n)} 남은 할 일 ${L.open.length}개 · 일정 조율 보기 ›</span></button>`;
- const thisW=L.wk[0];
- return `<section class="card" id="m-load" style="background:${msg[0]};border:0">
-  <h2>${esc(L.p.n)} 일정 조율 <small>${md(L.p.s>t?L.p.s:t)} – ${md(L.p.e)}</small></h2>
-  <p style="margin:0 0 8px"><b class="j" style="font-weight:400;font-size:17px">${msg[1]}</b><br><span style="font-size:14px">${msg[2]}</span></p>
-  <div class="stats" style="margin-bottom:8px"><div><span class="mute">원래 계획</span><b>${Math.round(L.base*.8)}h</b></div><div><span class="mute">일정 반영 후</span><b>${Math.round(L.cap*.8)}h</b></div></div>
-  ${L.cand.length&&L.lvl!=='ok'?`<div class="mute" style="font-size:13px;margin:6px 0 4px">공부할 날로 추가할 수 있는 날 (누르면 추가돼요)</div><div class="rec">${L.cand.map(d=>`<button data-a="xAdd" data-v="${d}">+ ${md(d)}</button>`).join('')}</div>`:''}
-  ${Object.keys(SET.extra||{}).filter(d=>d>=t).length?`<div class="mute" style="font-size:13px;margin:6px 0 4px">추가한 공부일 (누르면 취소)</div><div class="rec">${Object.keys(SET.extra).filter(d=>d>=t).sort().map(d=>`<button class="got" data-a="xDel" data-v="${d}">${md(d)} · ${extraH(d)}시간 ✕</button>`).join('')}</div>`:''}
-  <div class="mute" style="font-size:13px;margin:10px 0 4px">남은 할 일 ${L.open.length}개를 주별 공부 시간에 맞춰 나눴어요</div>
-  ${L.wk.filter(w=>w.items.length||w.cap===0).map(w=>`<div class="wkr ${w===thisW?'cur':''}"><span class="wl">${md(w.k)} 주<small>${w.cap?Math.round(w.cap*.8)+'h':'쉬는 주'}</small></span><span class="grow">${w.items.length?w.items.map(x=>esc(x.text)).join(' · '):'<span class="mute">쉬어 가는 주</span>'}</span></div>`).join('')}
+ const thisW=L.wk[0],pct=L.base?Math.round(L.cap/L.base*100):100,diff=Math.round((L.cap-L.base)*.8),wkS=L.wk.filter(w=>w.items.length||w.cap===0),xs=Object.keys(SET.extra||{}).filter(d=>d>=t).sort();
+ const pill={ok:['var(--mint)','여유'],buffer:['var(--but)','버퍼로 충분'],tight:['var(--peach)','빠듯해요'],add:['var(--pink)','공부일 추가 필요']}[L.lvl];
+ return `<section class="card lc" id="m-load">
+  <div class="row" style="flex-wrap:nowrap;gap:8px"><h2 class="grow" style="margin:0">${esc(L.p.n)} 일정 조율</h2><span class="lp" style="background:${pill[0]}">${pill[1]}</span></div>
+  <div class="lh"><span><b class="j">${Math.round(L.cap*.8)}h</b> / 원래 ${Math.round(L.base*.8)}h</span><span class="mute">${diff<0?diff+'h':'변화 없음'} · ${md(L.p.s>t?L.p.s:t)}–${md(L.p.e)}</span></div>
+  <div class="bar" style="height:10px"><i style="width:${Math.min(100,pct)}%;background:${pill[0]}"></i></div>
+  ${L.lvl!=='ok'?`<p style="font-size:13px;margin:8px 0 0">${msg[2]}</p>`:''}
+  <div class="wks">${wkS.map(w=>`<details class="wk2 ${w===thisW?'cur':''}" ${w===thisW?'open':''}><summary><span class="wl2">${md(w.k).replace(/\(.\)/,'')}주</span><span class="wh">${w.cap?Math.round(w.cap*.8)+'h':'쉼'}</span><span class="wc">${w.items.length?w.items.length+'개':''}</span></summary>${w.items.length?`<ul>${w.items.map(x=>`<li>${esc(x.text)}</li>`).join('')}</ul>`:'<p class="mute" style="margin:4px 0 0;font-size:13px">쉬어 가는 주예요</p>'}</details>`).join('')}</div>
+  ${L.cand.length&&L.lvl!=='ok'||xs.length?`<details class="xadd" ${L.lvl==='add'?'open':''}><summary>공부일 추가 ${xs.length?`· ${xs.length}일 추가됨`:`· 후보 ${L.cand.length}일`}</summary>
+   ${xs.length?`<div class="rec">${xs.map(d=>`<button class="got" data-a="xDel" data-v="${d}">${md(d)} ${extraH(d)}h ✕</button>`).join('')}</div>`:''}
+   ${L.cand.length&&L.lvl!=='ok'?`<div class="rec">${L.cand.map(d=>`<button data-a="xAdd" data-v="${d}">+ ${md(d)}</button>`).join('')}</div>`:''}</details>`:''}
  </section>`;
 }
 
@@ -1071,7 +1082,7 @@ document.addEventListener('click',ev=>{
  case'evSave':{const t=$('#eT').value.trim();if(!t){$('#eT').focus();toast('제목을 적어 주세요');break}const u=$('#eU').checked,imp=($('#eI .on')||{}).dataset;
   let s=u?'':$('#eS').value,e=u?'':$('#eE').value;if(e&&s&&e<s)[s,e]=[e,s];
   let ts=u?'':$('#eTs').value,te=u?'':$('#eTe').value;if(ts&&te&&te<ts)[ts,te]=[te,ts];
-  put('events',{id:$('#eId').value,title:t,kind:$('#eK').value,start:s,end:e,ts,te,rep:u?'none':$('#eR').value,imp:imp?imp.v:'off',memo:$('#eM').value});closeSheet();if(u){toast('날짜 미정 목록에 담았어요');break}{const ph0=curPh(TODAY()),pi0=ph0<0?0:ph0;const L=pi0<=4?phaseLoad(pi0,TODAY()>phases()[pi0].s?TODAY():null):null;if(L&&(L.lvl==='tight'||L.lvl==='add')&&s&&s<=L.p.e){setTimeout(()=>{openSheet(`<h3>${L.lvl==='add'?'공부할 날을 추가해야 해요':'하루 공부량이 늘어나요'}</h3><p style="margin:0 0 10px">일정 때문에 ${esc(L.p.n)} 남은 공부 시간이 ${Math.round(L.lost)}시간 줄었어요. 남은 할 일 ${L.open.length}개는 주별로 다시 나눠 뒀어요.</p>${L.cand.length?`<div class="mute" style="font-size:13px;margin-bottom:4px">공부할 날로 추가할 수 있는 날</div><div class="rec">${L.cand.map(d=>`<button data-a="xAdd" data-v="${d}">+ ${md(d)}</button>`).join('')}</div>`:''}<button class="btn s w" style="margin-top:10px" data-a="loadOpen">일정 조율 자세히 보기</button>`)},250)}else toast(L&&L.lvl==='buffer'?'일정을 저장했어요. 줄어든 시간은 금요일 버퍼로 채워요':'일정을 저장했어요. 남은 할 일을 다시 나눴어요')}break}
+  put('events',{id:$('#eId').value,title:t,kind:$('#eK').value,start:s,end:e,ts,te,rep:u?'none':$('#eR').value,imp:imp?imp.v:'off',memo:$('#eM').value});closeSheet();if(u){toast('날짜 미정 목록에 담았어요');break}{const ph0=curPh(TODAY()),pi0=ph0<0?0:ph0;const L=pi0<=4?phaseLoad(pi0,TODAY()>phases()[pi0].s?TODAY():null):null;if(L&&(L.lvl==='tight'||L.lvl==='add')&&s&&s<=L.p.e){setTimeout(()=>{openSheet(`<h3>${L.lvl==='add'?'공부할 날을 추가해야 해요':'하루 공부량이 늘어나요'}</h3><p style="margin:0 0 10px">일정 때문에 ${esc(L.p.n)} 남은 공부 시간이 ${Math.round(L.lost*.8)}시간 줄었어요. 남은 할 일 ${L.open.length}개는 주별로 다시 나눠 뒀어요.</p>${L.cand.length?`<div class="mute" style="font-size:13px;margin-bottom:4px">공부할 날로 추가할 수 있는 날</div><div class="rec">${L.cand.map(d=>`<button data-a="xAdd" data-v="${d}">+ ${md(d)}</button>`).join('')}</div>`:''}<button class="btn s w" style="margin-top:10px" data-a="loadOpen">일정 조율 자세히 보기</button>`)},250)}else toast(L&&L.lvl==='buffer'?'일정을 저장했어요. 줄어든 시간은 금요일 버퍼로 채워요':'일정을 저장했어요. 남은 할 일을 다시 나눴어요')}break}
  case'evDel':twoTap('ev'+v,b,()=>{del('events',v);closeSheet()});break;
  case'evRec':{const have=Object.values(S.events).map(e=>e.title);['2028학년도 임용 사전예고 확인','원서 접수','1차 시험일 공고 확인'].filter(x=>!have.includes(x)).forEach(x=>put('events',{id:uid(),title:x,kind:'시험',start:'',end:'',rep:'none',imp:'none',memo:''}));toast('시험 관련 일정을 담았어요');break}
  case'bookNew':bookForm();break;
