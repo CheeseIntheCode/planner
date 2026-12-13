@@ -146,7 +146,9 @@ label.f{display:block;margin:10px 0 4px;font-size:14px;color:var(--mute)}
 .slot .mn{font-size:12px;color:var(--mute);text-align:right}
 .ptm{font-family:Jua;font-size:34px;line-height:1.1;letter-spacing:.5px;color:var(--mute)}.ptm.on{color:var(--hot)}
 .tq{text-align:center;margin:2px 18px 12px;font-size:15px;line-height:1.6;color:var(--ink);font-family:"Gowun Dodum",sans-serif;white-space:pre-wrap}
-.tq::before,.tq::after{font-family:Jua;color:var(--hot);font-size:17px}.tq::before{content:"“ "}.tq::after{content:" ”"}
+.tq .te{font-size:18px;display:inline-block;animation:bob 3s ease-in-out infinite}.tq .te:last-child{animation-delay:1.5s}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.nu{display:flex;align-items:center;gap:8px}.nu .numin2{width:100%;text-align:center;font-family:Jua;font-size:22px;padding:6px 8px}.nu span{color:var(--mute);font-size:14px;flex:none}
 .lvq{display:flex;gap:4px;width:100%;margin-top:6px}.lvq .lvb{flex:1;min-height:40px;border:0;border-radius:12px;font:16px Jua;color:#4b3f5c}
 .lvsel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .lvsel .lvb{border:0;border-radius:14px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:.55;color:#4b3f5c}
@@ -330,6 +332,8 @@ function doneOn(ds){
  Object.values(S.goals).forEach(g=>{if(g.done&&g.at===ds)o.push({k:'월 목표',t:g.text})});
  return o;
 }
+const QE=[[/꿈|희망|미래|빛|반짝/,'✨','🌟'],[/사랑|마음|따뜻|고마|감사/,'💗','🌷'],[/노력|포기|견디|버티|끝까지|최선|도전|해낼/,'💪','🔥'],[/천천히|느리|조금씩|한 걸음|꾸준/,'🐢','🍀'],[/하늘|별|달|밤/,'🌙','⭐'],[/꽃|봄|피어|씨앗|자라/,'🌸','🌱'],[/비|눈물|슬픔|아픔|힘들/,'🌧️','🌈'],[/바다|파도|물/,'🌊','🐚'],[/책|글|읽|문장|배우|공부/,'📖','✏️'],[/행복|웃|기쁨|즐거/,'😊','🎈'],[/길|걷|여행|떠나/,'👣','🧭'],[/시간|오늘|내일|하루|지금/,'⏰','☀️'],[/용기|두려|겁/,'🦁','💫'],[/쉬|휴식|여유|숨/,'☕','🍃']];
+function qEmo(t){t=t||'';for(const[re,a,b]of QE)if(re.test(t))return[a,b];const d=[['🌷','✨'],['🍀','💫'],['🐰','🌼'],['🧸','💛']];let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%997;return d[h%d.length]}
 const VC={};
 function lastSubj(){const l=Object.values(S.logs).sort((a,b)=>a.date<b.date?1:-1).find(x=>(x.items||[]).length);return l?l.items[l.items.length-1].s:''}
 function dayPlan(t){const s=S.plans[t]||(VC[t]=VC[t]||{id:t,date:t,rows:tplRows(t),timer:null});return JSON.parse(JSON.stringify(s))}
@@ -372,8 +376,8 @@ function slotForm(r){
  <label class="f" for="zT">할 일</label><input id="zT" value="${esc(r.text)}" placeholder="예: 운영체제 기본서 3장">
  <label class="f" for="zJ">과목 (타이머 기록에 쓰여요)</label><select id="zJ"><option value="">고르지 않음</option>${SUBJ.map(s=>`<option ${s===r.subj?'selected':''}>${s}</option>`).join('')}</select>
  ${nw?'':`<label class="f" for="zM">이 시간대에 실제로 공부한 시간 (분)</label><input type="number" inputmode="numeric" id="zM" value="${+r.min||0}">`}
- <div class="row" style="gap:12px;align-items:flex-start"><div class="grow"><label class="f" for="zP">읽은 기본서 (쪽)</label><div class="step"><button type="button" data-a="qStep" data-v="zP:-1">−</button><input id="zP" class="numin" type="number" inputmode="numeric" min="0" value="${+r.pg||0}"><button type="button" data-a="qStep" data-v="zP:1">+</button></div></div>
- <div class="grow"><label class="f" for="zQ">푼 기출 (문항)</label><div class="step"><button type="button" data-a="qStep" data-v="zQ:-1">−</button><input id="zQ" class="numin" type="number" inputmode="numeric" min="0" value="${+r.q||0}"><button type="button" data-a="qStep" data-v="zQ:1">+</button></div></div></div>
+ <div class="row" style="gap:12px;align-items:flex-start"><div class="grow"><label class="f" for="zP">읽은 기본서 (쪽)</label><div class="nu"><input id="zP" class="numin2" type="number" inputmode="numeric" min="0" placeholder="0" onfocus="this.select()" value="${+r.pg||0}"><span>쪽</span></div></div>
+ <div class="grow"><label class="f" for="zQ">푼 기출 (문항)</label><div class="nu"><input id="zQ" class="numin2" type="number" inputmode="numeric" min="0" placeholder="0" onfocus="this.select()" value="${+r.q||0}"><span>문항</span></div></div></div>
  <div class="row" style="margin-top:12px"><button class="btn grow" data-a="slotSave" data-w="${nw?1:''}">저장</button>${nw?'':`<button class="btn g" data-a="slotDel" data-v="${esc(r.id)}">삭제</button>`}</div>`);
 }
 const ptMs=pt=>pt?(+pt.acc||0)+(pt.run?Date.now()-Date.parse(pt.start):0):0;
@@ -410,7 +414,7 @@ function ptCur(t){
 function rPT(t){
  const isT=t===TODAY(),m=mins(t),tot=m>=60?Math.floor(m/60)+'시간 '+(m%60?m%60+'분':''):m+'분';
  if(!isT)return `<section class="card ptc2"><div class="row" style="flex-wrap:nowrap;gap:10px"><span class="clk">${CLK}</span><div class="grow"><div class="mute" style="font-size:13px">${md(t)} 순공</div><b class="j" style="font-weight:400;font-size:26px">${tot}</b></div></div></section>`;
- const dp=dayPlan(t),pt=dp.pt,sel=ptCur(t),tk=sel==='etc'?{text:'시간표 밖 공부'}:(dp.rows.find(r=>r.id===sel)||{text:'시간표 밖 공부'});
+ const dp=dayPlan(t),pt=dp.pt,sel=ptCur(t),tk=sel==='etc'?{text:'추가 공부'}:(dp.rows.find(r=>r.id===sel)||{text:'추가 공부'});
  return `<section class="card ptc2 ${pt&&pt.run?'run':''}">
   <div class="row" style="flex-wrap:nowrap;gap:10px"><span class="clk">${CLK}</span>
    <div class="grow"><div class="mute" style="font-size:13px">오늘 순공 ${tot}</div><span id="ptm" class="ptm ${pt&&pt.run?'on':''}">${fmtL(ptMs(pt))}</span></div>
@@ -420,7 +424,7 @@ function rPT(t){
 }
 function ptPickSheet(){
  const t=TODAY(),sel=ptCur(t),dp=dayPlan(t);
- openSheet(`<h3>무엇을 공부할까요?</h3><p class="mute" style="margin:0 0 8px">${dp.pt?'재는 중에 바꾸면 앞의 일에 지금까지 시간이 기록돼요.':'고른 일에 순공 시간이 기록돼요.'}</p><div class="tks">${ptTasks(t).map(r=>`<button class="tk ${sel===r.id?'on':''} ${r.st==='done'?'dn':''}" data-a="ptSel" data-v="${esc(r.id)}"><span>${esc(r.text)}</span><small>${r.min||0}분${r.s?' · '+esc(r.s):''}</small></button>`).join('')}<button class="tk ${sel==='etc'?'on':''}" data-a="ptSel" data-v="etc"><span>시간표 밖 공부</span><small>${manMins(t)}분</small></button></div>`);
+ openSheet(`<h3>무엇을 공부할까요?</h3><p class="mute" style="margin:0 0 8px">${dp.pt?'재는 중에 바꾸면 앞의 일에 지금까지 시간이 기록돼요.':'고른 일에 순공 시간이 기록돼요.'}</p><div class="tks">${ptTasks(t).map(r=>`<button class="tk ${sel===r.id?'on':''} ${r.st==='done'?'dn':''}" data-a="ptSel" data-v="${esc(r.id)}"><span>${esc(r.text)}</span><small>${r.min||0}분${r.s?' · '+esc(r.s):''}</small></button>`).join('')}<button class="tk ${sel==='etc'?'on':''}" data-a="ptSel" data-v="etc"><span>추가 공부</span><small>${manMins(t)}분</small></button></div>`);
 }
 let ptSel=null;
 function ptCredit(dp,t,ms){
@@ -562,7 +566,7 @@ function rHome(){
    <span class="dtx"><b class="j">${d.getMonth()+1}월 ${d.getDate()}일 <i class="wd w${wd}">${DOW[wd]}</i></b><span class="mute">${it?'<span class="star">★</span> 오늘이에요':(g<0?(-g)+'일 전':g+'일 후')} · 눌러서 날짜 고르기</span></span>
   </button>
   <button class="dar r" data-a="dMove" data-v="1" aria-label="다음 날"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button>`})()}</div>
- ${favs.length?`<p class="tq">${esc(fq.text)}</p>`:''}
+ ${favs.length?(()=>{const[e1,e2]=qEmo(fq.text);return `<p class="tq"><span class="te">${e1}</span> ${esc(fq.text)} <span class="te">${e2}</span></p>`})():''}
  <section class="sum">
   <div class="ddb"><span>시험까지</span><b>${dd>0?'D-'+dd:dd===0?'D-DAY':'완료'}</b></div>
   <div class="phb">
@@ -646,7 +650,7 @@ function rLog(){
   <label class="f" for="lDate">날짜</label><input type="date" id="lDate" data-f="date" value="${d.date}">
   <label class="f">${d.date===TODAY()?'오늘 시간표':md(d.date)+' 시간표'}</label>
   <div class="auto">${pi.length?`<b class="j">${fh(pt)}</b> ${pi.map(i=>esc(i.s)+' '+i.m+'분').join(' · ')}`:'아직 없어요. 홈의 순공 타이머로 재거나 오늘 시간표 칸을 체크하면 여기에 자동으로 쌓여요.'}</div>
-  <label class="f">시간표 밖에서 더 공부했다면 (분)</label>
+  <label class="f">추가 공부 (시간표에 없던 공부, 분)</label>
   ${d.items.map((it,i)=>`<div class="sub"><select data-f="s" data-i="${i}" aria-label="과목">${SUBJ.map(s=>`<option ${s===it.s?'selected':''}>${s}</option>`).join('')}</select><input type="number" inputmode="numeric" min="0" step="10" data-f="m" data-i="${i}" value="${+it.m||0}" aria-label="분"><button class="x" data-a="row-" data-v="${i}" aria-label="줄 삭제">×</button></div>`).join('')}
   <button class="btn g w" data-a="row+">+ 과목 시간 추가</button>
   ${(()=>{const x=dayPQ(d.date);return `<label class="f">${d.date===TODAY()?'오늘 시간표':md(d.date)+' 시간표'}에서 계산한 분량</label><div class="pq"><div><b class="j">${x.pg}</b><span>쪽 읽음</span></div><div><b class="j">${x.q}</b><span>기출 문항</span></div></div><p class="mute" style="font-size:12px;margin:4px 0 0">홈 시간표에서 할 일을 누르면 쪽수와 문항 수를 적을 수 있어요.</p>`})()}
@@ -837,8 +841,8 @@ function pastForm(q){
  <label class="f" for="qU">단원 · 개념</label><input id="qU" list="qUl" value="${esc(q.unit)}" placeholder="예: 이진 탐색 트리, 페이지 교체 알고리즘" ${ex?'disabled':''}><datalist id="qUl">${units.map(u=>`<option value="${esc(u)}">`).join('')}</datalist>
  <label class="f" for="qQ">관련 문항 번호</label><input id="qQ" value="" placeholder="예: 2023 A3, 2024 B5, 2025 A10">
  ${ex&&q.qs?`<p class="mute" style="font-size:12px;margin:4px 0 0">이미 적은 문항: ${esc(q.qs)} (새로 푼 번호만 적으면 이어서 붙어요)</p>`:''}
- <div class="row" style="gap:12px;align-items:flex-start"><div class="grow"><label class="f" for="qN">푼 문항 수</label><div class="step"><button type="button" data-a="qStep" data-v="qN:-1">−</button><input id="qN" class="numin" type="number" inputmode="numeric" min="0" value="0"><button type="button" data-a="qStep" data-v="qN:1">+</button></div></div>
- <div class="grow"><label class="f" for="qK">맞은 문항 수</label><div class="step"><button type="button" data-a="qStep" data-v="qK:-1">−</button><input id="qK" class="numin" type="number" inputmode="numeric" min="0" value="0"><button type="button" data-a="qStep" data-v="qK:1">+</button></div></div></div>
+ <div class="row" style="gap:12px;align-items:flex-start"><div class="grow"><label class="f" for="qN">푼 문항 수</label><div class="nu"><input id="qN" class="numin2" type="number" inputmode="numeric" min="0" placeholder="0" onfocus="this.select()" value=""><span>문항</span></div></div>
+ <div class="grow"><label class="f" for="qK">맞은 문항 수</label><div class="nu"><input id="qK" class="numin2" type="number" inputmode="numeric" min="0" placeholder="0" onfocus="this.select()" value=""><span>문항</span></div></div></div>
  <label class="f">이 단원 이해도 (1~5점)</label><div class="lvsel" id="qR">${[1,2,3,4,5].map(l=>`<button type="button" class="lvb l${l} ${l===3?'on':''}" data-a="segSel" data-v="${l}"><b>${l}</b><small>${LVN[l]}</small></button>`).join('')}</div>
  <label class="f">3점 이하라면 이유</label><div class="seg" id="qW">${['개념','실수','시간'].map(v=>`<button type="button" class="${q.reason===v?'on':''}" data-a="segTog" data-v="${v}">${v}</button>`).join('')}</div>
  <label class="f" for="qM">메모 (헷갈린 부분, 기본서 쪽수)</label><textarea id="qM">${esc(q.memo)}</textarea>
@@ -906,7 +910,7 @@ document.addEventListener('click',ev=>{
  case'ptStart':{const pv=ptCur(TODAY()),dp=dayPlan(TODAY());if(dp.timer){toast('시간표 타이머를 먼저 멈춰 주세요');break}dp.pt={acc:0,run:true,start:new Date().toISOString(),i:pv||'etc'};savePlan(dp);toast('순공 시작! 쉴 때는 잠깐 쉬기를 눌러요');break}
  case'ptPause':{const dp=dayPlan(TODAY());if(!dp.pt||!dp.pt.run)break;dp.pt={...dp.pt,acc:ptMs(dp.pt),run:false,start:''};savePlan(dp);break}
  case'ptResume':{const dp=dayPlan(TODAY());if(!dp.pt)break;dp.pt={...dp.pt,acc:+dp.pt.acc||0,run:true,start:new Date().toISOString()};savePlan(dp);break}
- case'ptStop':{const t=TODAY(),dp=dayPlan(t);if(!dp.pt)break;const nm=dp.pt.i==='etc'?'시간표 밖 공부':((dp.rows.find(x=>x.id===dp.pt.i)||{}).text||'');const m=ptCredit(dp,t,ptMs(dp.pt));dp.pt=null;savePlan(dp);toast(m?`${nm} ${m}분 기록했어요`:'1분이 안 돼서 기록하지 않았어요');break}
+ case'ptStop':{const t=TODAY(),dp=dayPlan(t);if(!dp.pt)break;const nm=dp.pt.i==='etc'?'추가 공부':((dp.rows.find(x=>x.id===dp.pt.i)||{}).text||'');const m=ptCredit(dp,t,ptMs(dp.pt));dp.pt=null;savePlan(dp);toast(m?`${nm} ${m}분 기록했어요`:'1분이 안 돼서 기록하지 않았어요');break}
  case'ptPick':ptPickSheet();break;
  case'ptSel':{closeSheet();const t=TODAY(),dp=dayPlan(t);if(dp.pt){if(dp.pt.i===v)break;const was=dp.pt.run,ms=ptMs(dp.pt);const m=ptCredit(dp,t,ms);dp.pt={i:v,acc:0,run:was,start:was?new Date().toISOString():''};savePlan(dp);if(m)toast(`앞의 일에 ${m}분 기록하고 바꿨어요`)}else{ptSel=v;render(true)}break}
  case'dTog':{const x=S.daily[v],t=vd();if(!x)break;const d={...(x.done||{})};d[t]=!d[t];put('daily',{...x,done:d});if(d[t])toast('체크!');break}
