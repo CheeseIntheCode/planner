@@ -948,7 +948,7 @@ async function ghApi(path,opt){
  if(!r.ok){const e=new Error('gh');e.status=r.status;throw e}
  return r.json();
 }
-const ghErr=e=>toast(e.status===401?'토큰(파일 비밀번호)이 맞지 않아요. 설정에서 다시 넣어 주세요':e.status===403||e.status===404?'저장소에 쓸 권한이 없어요. 토큰 권한(Contents 읽기·쓰기)을 확인해 주세요':'GitHub에 연결하지 못했어요. 인터넷을 확인해 주세요');
+const ghErr=e=>(e.status===403||e.status===404)?openSheet(`<h3>저장소에 쓸 권한이 없어요</h3><p style="margin:0 0 8px">토큰은 맞는데, <b>planner 저장소</b>에 쓰기 권한이 없어요. 토큰을 새로 만들 필요 없이 고치면 돼요.</p><ol style="margin:0 0 10px;padding-left:20px;line-height:1.7"><li>아래 버튼으로 GitHub 토큰 목록 열기</li><li><b>planner-backup…</b> 토큰 누르기 → <b>Edit</b></li><li>Repository access: <b>Only select repositories</b> → <b>planner</b> 고르기</li><li>Permissions → Repository permissions → <b>Contents: Read and write</b></li><li>맨 아래 <b>Update</b> 누르고, 여기로 돌아와 다시 백업</li></ol><a class="btn w" href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">GitHub 토큰 목록 열기</a>`):toast(e.status===401?'토큰(파일 비밀번호)이 맞지 않아요. 설정에서 다시 넣어 주세요':e.status===403||e.status===404?'저장소에 쓸 권한이 없어요. 토큰 권한(Contents 읽기·쓰기)을 확인해 주세요':'GitHub에 연결하지 못했어요. 인터넷을 확인해 주세요');
 async function ghUp(){
  if(ghBusy)return;ghBusy=true;render(true);
  const d=new Date(),fn=`backup-${TODAY()}-${pad(d.getHours())}${pad(d.getMinutes())}.json`;
