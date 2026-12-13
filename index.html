@@ -146,7 +146,7 @@ label.f{display:block;margin:10px 0 4px;font-size:14px;color:var(--mute)}
 .slot .mn{font-size:12px;color:var(--mute);text-align:right}
 .ptm{font-family:Jua;font-size:34px;line-height:1.1;letter-spacing:.5px;color:var(--mute)}.ptm.on{color:var(--hot)}
 .tq{text-align:center;margin:2px 18px 12px;font-size:15px;line-height:1.6;color:var(--ink);font-family:"Gowun Dodum",sans-serif;white-space:pre-wrap}
-.tq .te{font-size:18px;display:inline-block;animation:bob 3s ease-in-out infinite}.tq .te:last-child{animation-delay:1.5s}
+.tq .te{font-size:18px;display:inline-block;animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-3px)}}
 .nu{display:flex;align-items:center;gap:8px}.nu .numin2{width:100%;text-align:center;font-family:Jua;font-size:22px;padding:6px 8px}.nu span{color:var(--mute);font-size:14px;flex:none}
 .lvq{display:flex;gap:4px;width:100%;margin-top:6px}.lvq .lvb{flex:1;min-height:40px;border:0;border-radius:12px;font:16px Jua;color:#4b3f5c}
@@ -566,7 +566,7 @@ function rHome(){
    <span class="dtx"><b class="j">${d.getMonth()+1}월 ${d.getDate()}일 <i class="wd w${wd}">${DOW[wd]}</i></b><span class="mute">${it?'<span class="star">★</span> 오늘이에요':(g<0?(-g)+'일 전':g+'일 후')} · 눌러서 날짜 고르기</span></span>
   </button>
   <button class="dar r" data-a="dMove" data-v="1" aria-label="다음 날"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button>`})()}</div>
- ${favs.length?(()=>{const[e1,e2]=qEmo(fq.text);return `<p class="tq"><span class="te">${e1}</span> ${esc(fq.text)} <span class="te">${e2}</span></p>`})():''}
+ ${favs.length?(()=>{const[e1,e2]=qEmo(fq.text);return `<p class="tq"><span class="te">${e1}</span> ${esc(fq.text)}</p>`})():''}
  <section class="sum">
   <div class="ddb"><span>시험까지</span><b>${dd>0?'D-'+dd:dd===0?'D-DAY':'완료'}</b></div>
   <div class="phb">
