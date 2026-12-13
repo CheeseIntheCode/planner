@@ -433,7 +433,7 @@ function rCheck(t){
  const isT=t===TODAY();
  if(avail(t)>0||S.logs[t])auto.push({done:!!S.logs[t],text:(isT?'오늘':md(t))+' 마무리 기록 (컨디션·회고)',a:'logOn',v:t});
  if(isT&&dueN)auto.push({done:false,text:`다시 볼 단원 ${dueN}개 (기출)`,a:'tab',v:'past'});
- if(isT&&bak)auto.push({done:false,text:'공부 기록 백업하기',a:'bakOut',v:''});
+ if(isT&&bak&&GHAPP)auto.push({done:false,text:'GitHub에 공부 기록 백업하기',a:'bakOut',v:''});
  const dl=dailyOn(t),all=auto.length+dl.length,dn=auto.filter(x=>x.done).length+dl.filter(x=>(x.done||{})[t]).length;
  return `<section class="card">
   <h2>${isT?'오늘 ':md(t)+' '}체크리스트 <small>${dn}/${all}</small></h2>
@@ -801,7 +801,7 @@ function rGuide(){
 function rMore(){
  const bk=Object.values(S.books),mk=Object.values(S.mocks).sort((a,b)=>a.date<b.date?-1:1);
  return `
- <div class="row scroll" style="flex-wrap:nowrap;margin-top:12px">${[['m-guide','학습 가이드'],['m-book','기본서 진도'],['m-mock','모의고사'],['m-set','설정'],['m-bak','백업']].map(([h,n])=>`<button data-a="jump" data-v="${h}" class="chip j" style="border:0;padding:8px 14px;flex:none;min-height:38px">${n}</button>`).join('')}</div>
+ <div class="row scroll" style="flex-wrap:nowrap;margin-top:12px">${[['m-guide','학습 가이드'],['m-book','기본서 진도'],['m-mock','모의고사'],['m-set','설정'],['m-gh','GitHub 백업']].map(([h,n])=>`<button data-a="jump" data-v="${h}" class="chip j" style="border:0;padding:8px 14px;flex:none;min-height:38px">${n}</button>`).join('')}</div>
  ${rGuide()}
  <section class="card" id="m-book">
   <h2>기본서 진도 <small>${bk.length}권</small></h2>
@@ -823,12 +823,7 @@ function rMore(){
   <div class="row"><div class="grow"><label class="f" for="sCafe">주간 카페 쿠폰 (장)</label><input type="number" inputmode="numeric" id="sCafe" data-set="cafeWeek" min="0" max="7" value="${+SET.cafeWeek}"></div><div class="grow"><label class="f" for="sCost">카페 1회 비용 (원)</label><input type="number" inputmode="numeric" id="sCost" data-set="cafeCost" value="${+SET.cafeCost}"></div></div>
   <div class="note">${mode==='db'?'기록은 내 계정에만 저장되고, 휴대폰과 컴퓨터에서 똑같이 보여요.':mode==='local'?'기록은 이 휴대폰(브라우저)에 저장돼요. 다른 기기와는 연결되지 않으니 백업 파일을 자주 내려받아 주세요.':'저장 공간에 연결하는 중이에요…'}</div>
  </section>
- <section class="card" id="m-bak">
-  <h2>공부 기록 백업 <small>${SET.lastBackup?'마지막 백업 '+md(SET.lastBackup):'아직 백업 안 함'}</small></h2>
-  <p class="mute" style="margin:0 0 10px">모든 기록(공부 시간, 마무리, 기출, 체크사항, 일정, 문장, 설정)을 파일 하나로 내려받아요. 받은 파일은 GitHub 저장소나 클라우드에 올려 두면 안전해요.</p>
-  <button class="btn w" data-a="bakOut">백업 파일 내려받기</button>
-  <label class="btn g w" style="margin-top:8px;display:flex;align-items:center;justify-content:center;cursor:pointer">백업 파일 불러오기<input type="file" id="bakIn" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></label>
- </section>
+ <div id="m-bak"></div>
  ${rGH()}`;
 }
 let bakData=null;
@@ -840,14 +835,14 @@ const ghPath=f=>[...ghDir().split('/').filter(Boolean),f].map(encodeURIComponent
 const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t.replace(/\s/g,''))));
 let ghSet=false,ghBusy=false;
 function rGH(){
- if(!GHAPP)return `<section class="card"><h2>${GHI} GitHub 백업</h2><p class="mute" style="margin:0">GitHub로 바로 백업하는 기능은 휴대폰 앱(cheeseinthecode.github.io/planner)에서 쓸 수 있어요.</p></section>`;
+ if(!GHAPP)return `<section class="card" id="m-gh"><h2>${GHI} GitHub 백업</h2><p class="mute" style="margin:0">GitHub로 바로 백업하는 기능은 휴대폰 앱(cheeseinthecode.github.io/planner)에서 쓸 수 있어요.</p></section>`;
  const ok=ghTok()&&!ghSet;
- if(ok)return `<section class="card ghc"><h2>${GHI} GitHub 백업 <small>${SET.ghLast?'마지막 '+esc(SET.ghLast):'아직 안 함'}</small></h2>
+ if(ok)return `<section class="card ghc" id="m-gh"><h2>${GHI} GitHub 백업 <small>${SET.ghLast?'마지막 '+esc(SET.ghLast):'아직 안 함'}</small></h2>
   <p class="mute" style="margin:0 0 10px;font-size:13px">${esc(ghRepo())} 저장소의 <b>${esc(ghDir())}</b> 폴더에 날짜별 파일로 저장돼요.</p>
   <button class="btn w" data-a="ghUp" ${ghBusy?'disabled':''}>${ghBusy?'올리는 중…':'GitHub에 백업하기'}</button>
   <button class="btn g w" style="margin-top:8px" data-a="ghDown">GitHub에서 최근 백업 불러오기</button>
   <button class="lnk" style="margin-top:10px" data-a="ghEdit">설정 바꾸기 · 토큰 지우기</button></section>`;
- return `<section class="card ghc"><h2>${GHI} GitHub 백업 연결</h2>
+ return `<section class="card ghc" id="m-gh"><h2>${GHI} GitHub 백업 연결</h2>
   <p class="mute" style="margin:0 0 6px;font-size:13px">한 번만 연결하면 버튼 하나로 GitHub에 백업돼요. 토큰은 이 휴대폰에만 저장되고 다른 곳으로 보내지지 않아요. 토큰은 채팅에 붙여 넣지 마세요.</p>
   <label class="f" for="ghR">저장소 (아이디/저장소 이름)</label><input id="ghR" value="${esc(ghRepo())}">
   <label class="f" for="ghD">폴더 이름</label><input id="ghD" value="${esc(ghDir())}">
@@ -1049,7 +1044,7 @@ document.addEventListener('click',ev=>{
  case'pkOpen':{const d=P(vd());pkY=d.getFullYear();pkM=d.getMonth();pickSheet();break}
  case'pkMove':pkM+=+v;if(pkM<0){pkM=11;pkY--}if(pkM>11){pkM=0;pkY++}pickSheet();break;
  case'pkDay':tDay=v===TODAY()?null:v;closeSheet();render(true);break;
- case'bakOut':if(GHAPP&&ghTok())ghUp();else bakOut();break;
+ case'bakOut':if(GHAPP&&ghTok())ghUp();else{tab='more';render(true);setTimeout(()=>{const el=document.querySelector('.ghc');if(el)el.scrollIntoView({block:'start'})},50);if(GHAPP)toast('GitHub 백업을 먼저 연결해 주세요')}break;
  case'ghUp':ghUp();break;
  case'ghDown':ghDown();break;
  case'ghEdit':ghSet=true;render(true);break;
