@@ -588,6 +588,8 @@ function phaseLoad(pi,from){
  const lvl=short>0?(cap<base*.7?'add':'tight'):cap<base*.97?'buffer':'ok';
  return{p,pi,cap,base,lost:Math.max(0,base-cap),short,open,wk,cand,lvl,ratio};
 }
+const sd=d=>{const x=P(d);return (x.getMonth()+1)+'/'+x.getDate()};
+function wkNo(k,p){const m=P(p.s);m.setDate(m.getDate()-((m.getDay()+6)%7));return Math.floor((P(k)-m)/864e5/7+.01)+1}
 function loadCard(compact){
  const t=TODAY(),ph=curPh(t);const pi=ph<0?0:ph;if(pi>4)return'';
  const L=phaseLoad(pi,t>phases()[pi].s?t:null);if(!L)return'';
@@ -601,7 +603,7 @@ function loadCard(compact){
   <div class="lh"><span><b class="j">${Math.round(L.cap*.8)}h</b> / 원래 ${Math.round(L.base*.8)}h</span><span class="mute">${diff<0?diff+'h':'변화 없음'} · ${md(L.p.s>t?L.p.s:t)}–${md(L.p.e)}</span></div>
   <div class="bar" style="height:10px"><i style="width:${Math.min(100,pct)}%;background:${pill[0]}"></i></div>
   ${L.lvl!=='ok'?`<p style="font-size:13px;margin:8px 0 0">${msg[2]}</p>`:''}
-  <div class="wks">${wkS.map(w=>`<details class="wk2 ${w===thisW?'cur':''}" ${w===thisW?'open':''}><summary><span class="wl2">${md(w.k).replace(/\(.\)/,'')}주</span><span class="wh">${w.cap?Math.round(w.cap*.8)+'h':'쉼'}</span><span class="wc">${w.items.length?w.items.length+'개':''}</span></summary>${w.items.length?`<ul>${w.items.map(x=>`<li>${esc(x.text)}</li>`).join('')}</ul>`:'<p class="mute" style="margin:4px 0 0;font-size:13px">쉬어 가는 주예요</p>'}</details>`).join('')}</div>
+  <div class="wks">${wkS.map(w=>`<details class="wk2 ${w===thisW?'cur':''}" ${w===thisW?'open':''}><summary><span class="wl2">${wkNo(w.k,L.p)}주차 <small class="mute" style="font:12px inherit">(${sd(w.k>L.p.s?w.k:L.p.s)}–${sd(addD(w.k,6)<L.p.e?addD(w.k,6):L.p.e)})</small></span><span class="wh">${w.cap?Math.round(w.cap*.8)+'h':'쉼'}</span><span class="wc">${w.items.length?w.items.length+'개':''}</span></summary>${w.items.length?`<ul>${w.items.map(x=>`<li>${esc(x.text)}</li>`).join('')}</ul>`:'<p class="mute" style="margin:4px 0 0;font-size:13px">쉬어 가는 주예요</p>'}</details>`).join('')}</div>
   ${L.cand.length&&L.lvl!=='ok'||xs.length?`<details class="xadd" ${L.lvl==='add'?'open':''}><summary>공부일 추가 ${xs.length?`· ${xs.length}일 추가됨`:`· 후보 ${L.cand.length}일`}</summary>
    ${xs.length?`<div class="rec">${xs.map(d=>`<button class="got" data-a="xDel" data-v="${d}">${md(d)} ${extraH(d)}h ✕</button>`).join('')}</div>`:''}
    ${L.cand.length&&L.lvl!=='ok'?`<div class="rec">${L.cand.map(d=>`<button data-a="xAdd" data-v="${d}">+ ${md(d)}</button>`).join('')}</div>`:''}</details>`:''}
