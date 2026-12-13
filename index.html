@@ -344,7 +344,7 @@ fin:[['월·수·금','압축노트 회독 + 약점 영역'],['화·목','실전
 const MODE={pre:'전환기 (근무 중)',r1:'1회독기 (1/14~4/15)',r2:'2회독기 (4/16~6/30)',r3:'3회독기 (7/1~9/30)',fin:'실전기 (10/1~시험)'};
 const modeOf=t=>t<=SET.workEnd?'pre':t<'2027-04-16'?'r1':t<'2027-07-01'?'r2':t<'2027-10-01'?'r3':'fin';
 const BASEH={pre:1,r1:6.5,r2:7,r3:7.5,fin:7.5};
-const DEF={exam:'2027-11-27',workEnd:'2027-01-13',sat:false,satH:3,cafeWeek:2,cafeCost:6000};
+const DEF={uiFrom:'2027-03-01',uiN:1,exam:'2027-11-27',workEnd:'2027-01-13',sat:false,satH:3,cafeWeek:2,cafeCost:6000};
 let SET={...DEF};
 const S={events:{},logs:{},goals:{},books:{},past:{},mocks:{},todos:{},plans:{},quotes:{},daily:{},units:{}};
 const brk=r=>/점심|휴식/.test(r.text||'');
@@ -442,6 +442,24 @@ function slotForm(r){
 const ptMs=pt=>pt?(+pt.acc||0)+(pt.run?Date.now()-Date.parse(pt.start):0):0;
 const fmtL=ms=>{const x=Math.max(0,Math.floor(ms/1000));return `${Math.floor(x/3600)}:${pad(Math.floor(x%3600/60))}:${pad(x%60)}`};
 function dailyOn(t){return Object.values(S.daily).filter(x=>x.rep?(x.from||'')<=t&&!(x.off||{})[t]:x.date===t).sort((a,b)=>(a.made||'')<(b.made||'')?-1:1)}
+function uiCyc(t){
+ if(t<(SET.uiFrom||'2027-03-01'))return null;
+ if(!SET.uiDay)return{noday:1};
+ let nx=SET.uiDay;while(nx<t)nx=addD(nx,28);
+ const pv=addD(nx,-28),acts=(SET.uiAct||[]).filter(x=>x.d>=pv&&x.d<nx).sort((a,b)=>a.d<b.d?-1:1);
+ return{nx,pv,acts,n:Math.max(1,+SET.uiN||1),rec:!!(SET.uiRec||{})[nx]};
+}
+function uiSheet(){
+ const t=TODAY(),u=uiCyc(t>(SET.uiFrom||'2027-03-01')?t:(SET.uiFrom||'2027-03-01'))||{noday:1},n=Math.max(1,+SET.uiN||1);
+ const cfg=`<details class="xadd" ${u.noday?'open':''}><summary>실업인정일 · 필요 횟수 설정</summary><div class="row" style="margin-top:8px"><div class="grow"><label class="f" for="uiDay">실업인정일 (아무 회차나 하나)</label><input type="date" id="uiDay" value="${SET.uiDay||''}"></div><div style="width:96px"><label class="f" for="uiN">4주에 몇 회</label><input type="number" inputmode="numeric" id="uiN" min="1" max="5" value="${n}"></div></div><p class="mute" style="font-size:12px;margin:6px 0">고용센터에서 받은 실업인정일과 회차별 필요 횟수를 적어 주세요. 4주(28일)마다 자동으로 다음 인정일을 계산해요.</p><button class="btn s w" data-a="uiCfg">저장</button></details>`;
+ const head=u.noday?`<p style="margin:0 0 8px">3월부터 실업급여를 받으려면 4주마다 실업인정을 받아야 하고, 그 사이에 구직활동을 해야 해요. 먼저 실업인정일을 등록해 주세요.</p>`
+ :`<div class="lh"><span><b class="j">${Math.min(u.acts.length,u.n)}/${u.n}회</b> 구직활동</span><span class="mute">${md(u.pv)} – ${md(u.nx)} 인정일</span></div><div class="bar" style="height:10px;margin-bottom:8px"><i style="width:${Math.min(100,u.acts.length/u.n*100)}%"></i></div>
+ ${u.acts.map(x=>`<div class="li"><div class="m"><b>${esc(x.m)}</b><span class="mute">${md(x.d)}</span></div><div class="act">${ib('dl','uiDel',x.id,'삭제')}</div></div>`).join('')||'<p class="mute" style="margin:0 0 6px">이번 회차 기록이 아직 없어요.</p>'}
+ ${u.nx<=addD(t,7)?`<button class="btn s w" style="margin:6px 0" data-a="uiRec" data-v="${u.nx}">${u.rec?'✓ 실업인정 신청 완료 (취소)':md(u.nx)+' 실업인정 신청 완료 표시'}</button>`:''}`;
+ openSheet(`<h3>실업급여 구직활동</h3>${head}
+ ${u.noday?'':`<input id="uiM" placeholder="한 일 (예: A사 입사지원, 고용센터 프로그램)" style="margin-top:6px"><div class="row" style="flex-wrap:nowrap;margin-top:6px"><input type="date" id="uiD" value="${t}" class="grow" style="width:auto"><button class="btn s" data-a="uiAdd" style="padding:0 16px">기록</button></div><p class="mute" style="font-size:12px;margin:6px 0 10px">증빙(지원 화면 캡처, 확인서 등)은 따로 챙겨 두세요. 인정되는 활동과 횟수는 고용센터 안내를 따라 주세요.</p>`}
+ ${cfg}`);
+}
 function rCheck(t){
  const dueN=Object.values(S.units).filter(q=>{const d=dueOf(q);return d&&d<=t}).length;
  const lb=SET.lastBackup,hasD=Object.keys(S.logs).length+Object.keys(S.plans).length>0,bak=hasD&&(!lb||(P(t)-P(lb))/864e5>=14);
@@ -449,6 +467,7 @@ function rCheck(t){
  const isT=t===TODAY();
  if(avail(t)>0||S.logs[t])auto.push({done:!!S.logs[t],text:(isT?'오늘':md(t))+' 마무리 기록 (컨디션·회고)',a:'logOn',v:t});
  if(isT&&dueN)auto.push({done:false,text:`다시 볼 단원 ${dueN}개 (기출)`,a:'tab',v:'past'});
+ {const u=uiCyc(t);if(u){if(u.noday)auto.push({done:false,text:'실업급여 · 실업인정일 등록하기',a:'uiOpen',v:''});else{const ok=u.acts.length>=u.n,dl=Math.round((P(u.nx)-P(t))/864e5);auto.push({done:ok,text:`실업급여 구직활동 ${Math.min(u.acts.length,u.n)}/${u.n}회 · ${md(u.nx)} 인정일까지`+(ok?'':dl<=7?` (D-${dl})`:''),a:'uiOpen',v:''});if(u.nx===t)auto.push({done:u.rec,text:'오늘 실업인정 신청 (고용24)',a:'uiOpen',v:''})}}}
  if(isT&&GHAPP&&SET.ghTokExp&&(P(SET.ghTokExp)-P(t))/864e5<=14)auto.push({done:false,text:`GitHub 토큰 다시 만들기 (${md(SET.ghTokExp)} 만료)`,a:'ghRenew',v:''});
  if(isT&&GHAPP){const cy=SET.bakCycle||'day',due=cy==='day'||(cy==='fri'&&P(t).getDay()===5)||(cy==='fri'&&SET.lastBackup&&(P(t)-P(SET.lastBackup))/864e5>=7);if(cy!=='off'&&(due||SET.lastBackup===t))auto.push({done:SET.lastBackup===t,text:'GitHub에 공부 기록 백업하기',a:'bakOut',v:''})}
  const dl=dailyOn(t),all=auto.length+dl.length,dn=auto.filter(x=>x.done).length+dl.filter(x=>(x.done||{})[t]).length;
@@ -498,7 +517,7 @@ setInterval(()=>{const e=document.getElementById('ptm');if(!e)return;const p=S.p
 setInterval(()=>{const el=document.getElementById('tmr');if(!el)return;const dp=S.plans[TODAY()];if(dp&&dp.timer)el.textContent=fmtT(Date.now()-Date.parse(dp.timer.start))},1000);
 const TODO=[
 ['기출문제 파일 준비 (최근 5개년 이상, 문항과 정답)','5개년 기출 풀어 보고 문항마다 영역 표시','출제빈도표 만들기','과목별 공부 목차 만들기','영역별 기본서 정하기','교육학 기본서 정하기','C·Python 실행 환경 준비'],
-['프로그래밍 1회독 + 기출','자료구조 1회독 + 기출','알고리즘 1회독 + 기출','데이터베이스 1회독 + 기출','운영체제 1회독 + 기출','컴퓨터구조 1회독 + 기출','네트워크 1회독 + 기출','SW공학·이산수학·인공지능 1회독 + 기출','정보과 교육과정 1회 읽기','교육학 기본서 1회독','요일별 2회독 시작 (4/16)'],
+['프로그래밍 1회독 + 기출','자료구조 1회독 + 기출','알고리즘 1회독 + 기출','데이터베이스 1회독 + 기출','운영체제 1회독 + 기출','컴퓨터구조 1회독 + 기출','네트워크 1회독 + 기출','SW공학·이산수학·인공지능 1회독 + 기출','정보과 교육과정 1회 읽기','교육학 기본서 1회독','요일별 2회독 시작 (4/16)','실업인정일 확인해서 플래너에 등록 (3월부터 4주마다 구직활동)'],
 ['2회독 완료 (요일 순환)','기출 2회차 완료','틀린 문항 1주·1달 뒤 다시 풀기 습관','서술형 답안 직접 쓰기 연습','약점 영역 3개 정하기','교육학 2회독','교육학 논술 주 1회 시작 (6월)','3회독 + 압축노트 시작 (7월)','기출 3회차 시작'],
 ['3회독 완료','압축노트 완성','기출 연도별 실전 1회씩 (시간 재기)','자주 틀리는 유형 변형 문제 만들기','실수 유형 목록 정리','문제집·모의고사 시작 (9월)','교육학 논술 주 2회','사전예고 확인 → 시험일 수정'],
 ['원서 접수','실전 리허설 주 1~2회','압축노트 4회독','틀렸던 기출 최종 점검','수험표·시험장 위치 확인','시험 시간에 맞춰 생활 리듬 조정']];
@@ -574,12 +593,12 @@ function loadCard(compact){
  const L=phaseLoad(pi,t>phases()[pi].s?t:null);if(!L)return'';
  const msg={ok:['var(--mintS)','계획대로 가고 있어요','남은 기간 공부 시간이 충분해요.'],buffer:['var(--butS)','일정이 조금 늘었어요',`일정 때문에 ${Math.round(L.lost*.8)}시간이 줄었지만, 금요일 버퍼로 채울 수 있어요.`],tight:['var(--peachS)','하루 공부량이 늘어나요',`일정 때문에 ${Math.round(L.lost*.8)}시간이 줄어서 남은 날 하루 공부량이 약 ${Math.round((L.ratio-1)*100)}% 늘어나요. 공부할 날을 하루 추가하면 여유가 생겨요.`],add:['var(--pinkS)','공부할 날을 추가해야 해요',`일정이 많아져 ${Math.round(L.short*.8)}시간이 모자라요. 아래 날짜 중 며칠을 공부하는 날로 추가해 주세요.`]}[L.lvl];
  if(compact&&L.lvl==='ok')return'';
- if(compact)return `<button class="lbar" style="background:${msg[0]}" data-a="loadOpen"><b class="j">${msg[1]}</b><span>${esc(L.p.n)} 남은 할 일 ${L.open.length}개 · 공부 계획 조율 ›</span></button>`;
+ if(compact)return `<button class="lbar" style="background:${msg[0]}" data-a="loadOpen"><b class="j">${msg[1]}</b><span>${esc(L.p.n)} 남은 할 일 ${L.open.length}개 · 일정 보기 ›</span></button>`;
  const thisW=L.wk[0],pct=L.base?Math.round(L.cap/L.base*100):100,diff=Math.round((L.cap-L.base)*.8),wkS=L.wk.filter(w=>w.items.length||w.cap===0),xs=Object.keys(SET.extra||{}).filter(d=>d>=t).sort();
  const pill={ok:['var(--mint)','여유'],buffer:['var(--but)','버퍼로 충분'],tight:['var(--peach)','빠듯해요'],add:['var(--pink)','공부일 추가 필요']}[L.lvl];
  return `<section class="card lc" id="m-load">
-  <div class="row" style="flex-wrap:nowrap;gap:8px"><h2 class="grow" style="margin:0">공부 계획 조율</h2><span class="lp" style="background:${pill[0]}">${pill[1]}</span></div>
-  <div class="lh"><span><b class="j">${Math.round(L.cap*.8)}h</b> / 원래 ${Math.round(L.base*.8)}h</span><span class="mute">${esc(L.p.n)} · ${diff<0?diff+'h':'변화 없음'} · ${md(L.p.s>t?L.p.s:t)}–${md(L.p.e)}</span></div>
+  <div class="row" style="flex-wrap:nowrap;gap:8px"><h2 class="grow" style="margin:0">${esc(L.p.n)} 일정</h2><span class="lp" style="background:${pill[0]}">${pill[1]}</span></div>
+  <div class="lh"><span><b class="j">${Math.round(L.cap*.8)}h</b> / 원래 ${Math.round(L.base*.8)}h</span><span class="mute">${diff<0?diff+'h':'변화 없음'} · ${md(L.p.s>t?L.p.s:t)}–${md(L.p.e)}</span></div>
   <div class="bar" style="height:10px"><i style="width:${Math.min(100,pct)}%;background:${pill[0]}"></i></div>
   ${L.lvl!=='ok'?`<p style="font-size:13px;margin:8px 0 0">${msg[2]}</p>`:''}
   <div class="wks">${wkS.map(w=>`<details class="wk2 ${w===thisW?'cur':''}" ${w===thisW?'open':''}><summary><span class="wl2">${md(w.k).replace(/\(.\)/,'')}주</span><span class="wh">${w.cap?Math.round(w.cap*.8)+'h':'쉼'}</span><span class="wc">${w.items.length?w.items.length+'개':''}</span></summary>${w.items.length?`<ul>${w.items.map(x=>`<li>${esc(x.text)}</li>`).join('')}</ul>`:'<p class="mute" style="margin:4px 0 0;font-size:13px">쉬어 가는 주예요</p>'}</details>`).join('')}</div>
@@ -792,13 +811,13 @@ function rEv(){
  const kc=e=>KIND[e.kind]||'but';
  const item=e=>`<div class="li"><span class="tag k-${kc(e)}"></span><div class="m"><b>${esc(e.title)}</b><span class="mute">${e.start?md(e.start)+(e.end&&e.end!==e.start?' – '+md(e.end):''):'날짜 미정'}${e.ts?' '+esc(e.ts)+(e.te?'–'+esc(e.te):''):''}<span class="pill">${esc(e.kind)}</span><span class="pill">${IMP[e.imp]?IMP[e.imp][0]:''}</span>${e.rep&&e.rep!=='none'?`<span class="pill">${REP[e.rep]}</span>`:''}</span>${e.memo?`<div style="font-size:14px">${esc(e.memo)}</div>`:''}</div><div class="act">${EDDL('evEdit','evDel',e.id)}</div></div>`;
  let body='';
- if(evView==='up'){const l=all.filter(e=>e.start&&(e.rep&&e.rep!=='none'||(e.end||e.start)>=t)).sort((a,b)=>a.start<b.start?-1:1);body=l.length?l.map(item).join(''):'<p class="mute">다가오는 일정이 없어요.</p>'}
+ if(evView==='up'){const me=ymd(new Date(P(t).getFullYear(),P(t).getMonth()+1,0));const l=all.filter(e=>e.start&&e.start<=me&&(e.rep&&e.rep!=='none'||(e.end||e.start)>=t)).sort((a,b)=>a.start<b.start?-1:1);body=l.length?l.map(item).join(''):'<p class="mute">이번 달 남은 일정이 없어요. 다음 달 일정은 달력에서 볼 수 있어요.</p>'}
  if(evView==='und'){const l=all.filter(e=>!e.start);body=(l.length?l.map(item).join(''):'<p class="mute">날짜 미정 일정이 없어요. 아직 날짜가 안 정해진 일은 여기에 먼저 적어 두세요.</p>')+`<button class="btn s w" style="margin-top:10px" data-a="evRec">+ 시험 관련 미정 일정 담기</button>`}
  if(evView==='hol'){body=Object.entries(HOL).filter(([d])=>d>=t).map(([d,n])=>`<div class="li"><span class="tag k-${/설|추석/.test(n)?'pink':'peach'}"></span><div class="m"><b>${esc(n)}</b><span class="mute">${md(d)}${[0,6].includes(P(d).getDay())?'':' · 평일 공부에서 빠져요'}</span></div></div>`).join('')}
  return `
  <section class="card">
   <h2>일정 관리</h2>
-  <div class="seg">${[['up','다가오는'],['und','날짜 미정'],['hol','공휴일']].map(([k,v])=>`<button class="${evView===k?'on':''}" data-a="evView" data-v="${k}">${v}</button>`).join('')}</div>
+  <div class="seg">${[['up',(P(t).getMonth()+1)+'월 일정'],['und','날짜 미정'],['hol','공휴일']].map(([k,v])=>`<button class="${evView===k?'on':''}" data-a="evView" data-v="${k}">${v}</button>`).join('')}</div>
   <div style="margin-top:8px">${body}</div>
   <button class="btn w" style="margin-top:12px" data-a="evNew">+ 일정 추가</button>
  </section>
@@ -1082,7 +1101,7 @@ document.addEventListener('click',ev=>{
  case'evSave':{const t=$('#eT').value.trim();if(!t){$('#eT').focus();toast('제목을 적어 주세요');break}const u=$('#eU').checked,imp=($('#eI .on')||{}).dataset;
   let s=u?'':$('#eS').value,e=u?'':$('#eE').value;if(e&&s&&e<s)[s,e]=[e,s];
   let ts=u?'':$('#eTs').value,te=u?'':$('#eTe').value;if(ts&&te&&te<ts)[ts,te]=[te,ts];
-  put('events',{id:$('#eId').value,title:t,kind:$('#eK').value,start:s,end:e,ts,te,rep:u?'none':$('#eR').value,imp:imp?imp.v:'off',memo:$('#eM').value});closeSheet();if(u){toast('날짜 미정 목록에 담았어요');break}{const ph0=curPh(TODAY()),pi0=ph0<0?0:ph0;const L=pi0<=4?phaseLoad(pi0,TODAY()>phases()[pi0].s?TODAY():null):null;if(L&&(L.lvl==='tight'||L.lvl==='add')&&s&&s<=L.p.e){setTimeout(()=>{openSheet(`<h3>${L.lvl==='add'?'공부할 날을 추가해야 해요':'하루 공부량이 늘어나요'}</h3><p style="margin:0 0 10px">일정 때문에 ${esc(L.p.n)} 남은 공부 시간이 ${Math.round(L.lost*.8)}시간 줄었어요. 남은 할 일 ${L.open.length}개는 주별로 다시 나눠 뒀어요.</p>${L.cand.length?`<div class="mute" style="font-size:13px;margin-bottom:4px">공부할 날로 추가할 수 있는 날</div><div class="rec">${L.cand.map(d=>`<button data-a="xAdd" data-v="${d}">+ ${md(d)}</button>`).join('')}</div>`:''}<button class="btn s w" style="margin-top:10px" data-a="loadOpen">공부 계획 조율 자세히 보기</button>`)},250)}else toast(L&&L.lvl==='buffer'?'일정을 저장했어요. 줄어든 시간은 금요일 버퍼로 채워요':'일정을 저장했어요. 남은 할 일을 다시 나눴어요')}break}
+  put('events',{id:$('#eId').value,title:t,kind:$('#eK').value,start:s,end:e,ts,te,rep:u?'none':$('#eR').value,imp:imp?imp.v:'off',memo:$('#eM').value});closeSheet();if(u){toast('날짜 미정 목록에 담았어요');break}{const ph0=curPh(TODAY()),pi0=ph0<0?0:ph0;const L=pi0<=4?phaseLoad(pi0,TODAY()>phases()[pi0].s?TODAY():null):null;if(L&&(L.lvl==='tight'||L.lvl==='add')&&s&&s<=L.p.e){setTimeout(()=>{openSheet(`<h3>${L.lvl==='add'?'공부할 날을 추가해야 해요':'하루 공부량이 늘어나요'}</h3><p style="margin:0 0 10px">일정 때문에 ${esc(L.p.n)} 남은 공부 시간이 ${Math.round(L.lost*.8)}시간 줄었어요. 남은 할 일 ${L.open.length}개는 주별로 다시 나눠 뒀어요.</p>${L.cand.length?`<div class="mute" style="font-size:13px;margin-bottom:4px">공부할 날로 추가할 수 있는 날</div><div class="rec">${L.cand.map(d=>`<button data-a="xAdd" data-v="${d}">+ ${md(d)}</button>`).join('')}</div>`:''}<button class="btn s w" style="margin-top:10px" data-a="loadOpen">일정 자세히 보기</button>`)},250)}else toast(L&&L.lvl==='buffer'?'일정을 저장했어요. 줄어든 시간은 금요일 버퍼로 채워요':'일정을 저장했어요. 남은 할 일을 다시 나눴어요')}break}
  case'evDel':twoTap('ev'+v,b,()=>{del('events',v);closeSheet()});break;
  case'evRec':{const have=Object.values(S.events).map(e=>e.title);['2028학년도 임용 사전예고 확인','원서 접수','1차 시험일 공고 확인'].filter(x=>!have.includes(x)).forEach(x=>put('events',{id:uid(),title:x,kind:'시험',start:'',end:'',rep:'none',imp:'none',memo:''}));toast('시험 관련 일정을 담았어요');break}
  case'bookNew':bookForm();break;
@@ -1093,6 +1112,11 @@ document.addEventListener('click',ev=>{
  case'bookNext':{const l=S.books[v];if(l)put('books',{...l,done:0,round:(+l.round||1)+1});toast('다음 회독 시작!');break}
  case'gView':gView=v;render(true);break;
  case'loadOpen':closeSheet();evView='up';tab='events';try{history.replaceState(null,'','#events')}catch(e){}render(true);setTimeout(()=>{const m=document.getElementById('m-load');m?m.scrollIntoView({block:'start'}):scrollTo(0,0)},60);break;
+ case'uiOpen':uiSheet();break;
+ case'uiAdd':{const d=$('#uiD').value,m=$('#uiM').value.trim();if(!d){toast('날짜를 골라 주세요');break}SET.uiAct=[...(SET.uiAct||[]),{id:Date.now().toString(36),d,m:m||'구직활동'}];saveSet();toast('구직활동을 기록했어요');uiSheet();break}
+ case'uiDel':{SET.uiAct=(SET.uiAct||[]).filter(x=>x.id!==v);saveSet();uiSheet();break}
+ case'uiRec':{SET.uiRec={...(SET.uiRec||{}),[v]:!(SET.uiRec||{})[v]};saveSet();uiSheet();break}
+ case'uiCfg':{const d=$('#uiDay').value,n=+$('#uiN').value||1;if(!d){toast('실업인정일을 골라 주세요');break}SET.uiDay=d;SET.uiN=Math.min(5,Math.max(1,n));saveSet();toast('실업인정일을 저장했어요');uiSheet();break}
  case'xAdd':{const h=Math.max(1,+(SET.satH)||4);SET.extra={...(SET.extra||{}),[v]:SET.sat?Math.max(4,h):4};saveSet();b.classList.add('got');b.textContent=md(v)+' 추가됨';toast(`${md(v)}을 공부하는 날로 추가했어요 (4시간)`);break}
  case'xDel':{const o={...(SET.extra||{})};delete o[v];SET.extra=o;saveSet();toast(`${md(v)} 추가 공부일을 취소했어요`);break}
  case'ckDay':ckSheet(v);break;
