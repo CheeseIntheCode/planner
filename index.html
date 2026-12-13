@@ -1050,8 +1050,9 @@ document.addEventListener('click',ev=>{
  case'bakCy':SET.bakCycle=v;saveSet();break;
  case'ghDown':ghDown();break;
  case'ghEdit':ghSet=true;render(true);break;
- case'ghSave':{const rp=$('#ghR').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,''),dr=$('#ghD').value.trim().replace(/^\/+|\/+$/g,'')||'공부기록',tk=$('#ghT').value.trim();
+ case'ghSave':{const rp=$('#ghR').value.trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,''),dr=$('#ghD').value.trim().replace(/^\/+|\/+$/g,'')||'공부기록',tk=$('#ghT').value.replace(/\s+/g,'');
   if(!/^[\w.-]+\/[\w.-]+$/.test(rp)){toast('저장소는 아이디/저장소이름 형식으로 적어 주세요');break}
+  if(tk&&!/^github_pat_[A-Za-z0-9_]{20,}$/.test(tk)){toast('github_pat_로 시작하는 토큰 전체를 붙여 넣어 주세요');$('#ghT').focus();break}
   if(!tk&&!ghTok()){toast('토큰(파일 비밀번호)을 넣어 주세요');$('#ghT').focus();break}
   if(tk)try{localStorage.setItem('ghTok',tk)}catch(e){toast('이 브라우저에는 토큰을 저장할 수 없어요');break}
   SET.ghRepo=rp;SET.ghDir=dr;ghSet=false;saveSet();toast('GitHub에 연결했어요. 백업하기를 눌러 보세요');break}
