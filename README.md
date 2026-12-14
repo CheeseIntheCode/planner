@@ -2,8 +2,8 @@
 
 중등 임용고시 정보·컴퓨터 대비 학습 플래너예요. 휴대폰 홈 화면에 앱처럼 설치해서 쓸 수 있어요.
 
-- 저장소 주소: https://github.com/CheeseIntheCode/planner
-- 앱 주소: https://cheeseinthecode.github.io/planner/
+- 저장소 주소: https://github.com/JinyCode/planner
+- 앱 주소: https://JinyCode.github.io/planner/
 
 저장소 주소는 파일을 올리고 관리하는 곳이에요. 플래너는 **앱 주소**로 열어요.
 
