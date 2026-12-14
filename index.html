@@ -81,6 +81,20 @@ button{cursor:pointer}
 .ldn{margin-top:8px}.ldn summary{font-size:13px;color:var(--mute);cursor:pointer;padding:4px 0}
 .lgs textarea{width:100%}
 .slist{display:flex;flex-direction:column}.slist button{display:flex;align-items:center;gap:10px;border:0;background:none;padding:10px 2px;border-bottom:1px dotted var(--line);color:var(--ink);font-size:15px;text-align:left;cursor:pointer}.slist button:last-child{border:0}.slist .sv{font-size:13px;color:var(--mute)}.slist .chev{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2.2}
+.mback{display:flex;align-items:center;gap:10px;margin:12px 4px 0}.mback b{font-weight:400;font-size:19px}
+.sitem{border-bottom:1px dotted var(--line)}.sitem:last-child{border:0}.sitem>button{display:flex;align-items:center;gap:10px;border:0;background:none;padding:10px 2px;color:var(--ink);font-size:15px;text-align:left;cursor:pointer;width:100%}.sitem .chev{transition:transform .2s}.sitem.on .chev{transform:rotate(90deg)}.sbody{padding:0 2px 12px 44px}.sbody .f:first-child{margin-top:0}
+.mtg{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}.mt{display:grid;grid-template-columns:8px 52px minmax(0,1fr);align-items:baseline;gap:6px;padding:3px 0;border:0;background:none;border-radius:0}.mt i{width:8px;height:8px;border-radius:50%;align-self:center}.mt b{font:13px Jua,sans-serif;font-weight:400;color:var(--mute)}.mt p{margin:0;font-size:14px;line-height:1.4}
+.qcard>summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;font-family:Jua;font-size:17px}.qcard>summary::-webkit-details-mark{display:none}.qcard>summary::before{content:"›";color:var(--mute);transition:transform .2s;display:inline-block}.qcard[open]>summary::before{transform:rotate(90deg)}
+.nup{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.nc{position:relative}.nth{display:block;width:100%;aspect-ratio:1/1.3;border:1.5px solid var(--line);border-radius:12px;background:#fff center top/cover no-repeat;background-image:radial-gradient(#e9dfe6 1px,transparent 1.3px);background-size:12px 12px;cursor:pointer;box-shadow:0 3px 0 var(--pinkS)}.nth span{font:14px Jua,sans-serif;color:#9a8ca9}
+.nmeta{display:flex;flex-direction:column;padding:4px 26px 0 2px}.nmeta b{font-weight:400;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nmeta span{font-size:12px}.nmore{position:absolute;right:0;bottom:4px;border:0;background:none;color:var(--mute);font-size:18px;width:26px;height:26px;cursor:pointer}
+#nv{position:fixed;inset:0;z-index:60;background:#efe9ee;display:flex;flex-direction:column}
+.nvt{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line)}.nvt b{font-family:Jua;font-weight:400;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nvt .mute{font-size:12px}
+.nvb{flex:1;overflow:auto;padding:10px 8px 90px;display:flex;flex-direction:column;align-items:center;gap:10px;-webkit-overflow-scrolling:touch}
+.nvp{position:relative;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);flex:none}.nvp.blank{background:#fff radial-gradient(#e3dbe3 1px,transparent 1.2px) 0 0/16px 16px}.nvp canvas{position:absolute;inset:0;width:100%;height:100%}.nvp .ik{touch-action:none;cursor:crosshair}.pno{position:absolute;right:6px;bottom:4px;font-size:11px;color:#b5a9c0;pointer-events:none}
+.nvk{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:2px;background:var(--card);border-radius:99px;padding:5px 7px;box-shadow:0 6px 18px rgba(0,0,0,.18);max-width:calc(100% - 16px);overflow-x:auto}
+.nvk button{flex:none;width:33px;height:36px;border-radius:50%;border:0;background:none;color:var(--ink);font-size:17px;display:grid;place-items:center;cursor:pointer}.nvk button.on{background:var(--pinkS)}.nvk .nc2 i{width:18px;height:18px;border-radius:50%;display:block}.nvk .nc2.on i{box-shadow:0 0 0 2px var(--card),0 0 0 4px currentColor}.hlb{display:block;width:18px;height:10px;border-radius:3px;background:#ffd640;opacity:.8}.nsep{width:1px;height:22px;background:var(--line);margin:0 3px;flex:none}
+.nvk .nmode{width:auto;padding:0 10px;border-radius:99px;background:var(--pinkS);font:13px Jua,sans-serif;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -404,7 +418,7 @@ const modeOf=t=>t<=SET.workEnd?'pre':t<'2027-04-16'?'r1':t<'2027-07-01'?'r2':t<'
 const BASEH={pre:1,r1:6.5,r2:7,r3:7.5,fin:7.5};
 const DEF={uiFrom:'2027-03-01',uiN:1,exam:'2027-11-27',workEnd:'2027-01-13',sat:false,satH:3,cafeWeek:2,cafeCost:6000};
 let SET={...DEF};
-const S={events:{},logs:{},goals:{},books:{},past:{},mocks:{},todos:{},plans:{},quotes:{},daily:{},units:{}};
+const S={events:{},logs:{},goals:{},books:{},past:{},mocks:{},todos:{},plans:{},quotes:{},daily:{},units:{},notes:{}};
 const brk=r=>/점심|휴식/.test(r.text||'');
 function guessSubj(x){x=x||'';const f=SUBJ.find(s=>x.includes(s.split('·')[0]));if(f)return f;if(/교육과정/.test(x))return'정보교육론';if(/기출|실전|오답|문제/.test(x))return'기출·문제풀이';if(/코드|손코딩/.test(x))return'프로그래밍';return''}
 const tplKey=t=>modeOf(t)+'-'+P(t).getDay();
@@ -842,15 +856,15 @@ function calMission(ym,me){
  const items=[];phs.forEach(x=>{if(x.i>4)return;const L=phaseLoad(x.i,t>x.s?t:null);if(!L)return;L.wk.forEach(w=>{if(w.k<=me&&addD(w.k,6)>=ms)w.items.forEach(it=>{if(!items.some(y=>y.id===it.id))items.push({...it,pi:x.i})})})});
  const dn=phs.flatMap(x=>x.i<=4?todos(x.i).filter(y=>y.done&&(y.at||'').startsWith(ym)).map(y=>({...y,pi:x.i})):[]);
  let days=0,av=0,done=0,evn=0;for(let d=1;d<=+me.slice(8);d++){const ds=`${ym}-${pad(d)}`,a=avail(ds);if(a>0)days++;av+=a;done+=mins(ds);evn+=userEv(ds).filter(e=>e.start===ds).length}
- const tile=(k,lab,txt)=>txt&&txt!=='—'?`<div class="mt"><span class="sic" style="background:${SIC[k][0]};color:${SIC[k][1]}"><svg viewBox="0 0 24 24">${SI[k]}</svg></span><div><span class="lb">${lab}</span><p>${esc(txt)}</p></div></div>`:'';
+ const tile=(k,lab,txt)=>txt&&txt!=='—'?`<div class="mt"><i style="background:${SIC[k][1]}"></i><b>${lab}</b><p>${esc(txt)}</p></div>`:'';
  const ck=(x,d)=>`<div class="ck ${d?'done':''}"><button class="box" data-a="todoTog" data-v="${esc(x.id)}" data-p="${x.pi}" aria-label="${d?'완료 취소':'완료 표시'}">${d?CHK:''}</button><span class="t">${esc(x.text)}</span></div>`;
  return `<section class="pp mm">
   <div class="rings" aria-hidden="true">${'<i></i>'.repeat(9)}</div>
   <span class="lb">MONTHLY PLAN</span>
   <h2 class="mmh">${calM+1}월${mo?` · ${esc(mo.t)}`:''}</h2>
   <div class="mph">${phs.map(x=>`<span style="background:${PHC[Math.min(x.i,4)]}">${esc(x.n)} ${sd(x.s>ms?x.s:ms)}–${sd(x.e<me?x.e:me)}</span>`).join('')}</div>
-  ${mo?`<div class="mtg">${tile('book','전공',mo.maj)}${tile('pen','기출',mo.past)}${tile('cap','교육학',mo.edu)}${tile('star','꼭 챙기기',mo.chk)}</div>`:''}
-  <div class="pp-r" style="border-bottom:0"><span class="lb">TO DO · ${items.length+dn.length?dn.length+'/'+(items.length+dn.length):'0'}</span>
+  ${mo?`<span class="lb" style="margin-top:4px">이달의 공부</span><div class="mtg">${tile('book','전공',mo.maj)}${tile('pen','기출',mo.past)}${tile('cap','교육학',mo.edu)}${tile('star','챙기기',mo.chk)}</div>`:''}
+  <div class="pp-r" style="border-bottom:0"><span class="lb">이달의 기간 할 일 · ${items.length+dn.length?dn.length+'/'+(items.length+dn.length):'0'} <small style="color:var(--mute);letter-spacing:0">체크하면 완료</small></span>
    ${items.length||dn.length?items.slice(0,6).map(x=>ck(x,false)).join('')+dn.slice(0,3).map(x=>ck(x,true)).join(''):`<p class="mute" style="margin:0;font-size:14px">이번 달에 나눠진 기간 할 일이 없어요.</p>`}
    ${items.length>6?`<button class="lnk" data-a="todoAll">${items.length-6}개 더 보기</button>`:''}
   </div>
@@ -874,8 +888,7 @@ function calDay(ds){
    <div class="cfs">${[1,2,3,4,5].map(n=>`<button class="${l&&l.cond===n?'on':''}" data-a="calCond" data-v="${n}" aria-label="컨디션 ${n}">${face(n,30)}</button>`).join('')}</div>
   </div>`}
   ${doneOn(ds).length?`<button class="lnk" data-a="ckDay" data-v="${ds}">체크한 일 ${doneOn(ds).length}개 보기</button>`:''}
-  ${Object.values(S.quotes).filter(q=>q.date===ds).map(qItem).join('')}
-  <div class="row" style="margin-top:10px;gap:6px">${fut?'':`<button class="btn s grow" data-a="logOn" data-v="${ds}">마무리</button>`}<button class="btn s grow" data-a="evNew" data-v="${ds}">+ 일정</button><button class="btn s grow" data-a="qNew" data-v="${ds}">+ 문장</button></div>
+  <div class="row" style="margin-top:10px;gap:6px">${fut?'':`<button class="btn s grow" data-a="logOn" data-v="${ds}">마무리 기록</button>`}<button class="btn s grow" data-a="evNew" data-v="${ds}">+ 일정</button></div>
  </section>`;
 }
 function rCal(){
@@ -903,11 +916,9 @@ function rCal(){
   <details class="clg"><summary>색 안내</summary><div class="legend"><span><i class="k-mint"></i>공부 시간</span><span><i style="background:var(--off)"></i>쉬는 날</span><span><i class="k-peach"></i>공휴일</span><span><i class="k-pink"></i>명절</span><span><i class="k-lav"></i>가족행사</span><span><i class="k-but"></i>개인</span><span><i class="k-hot"></i>문장</span><span><i class="k-xtra"></i>추가 공부일</span><span><i class="cm0">2</i>체크한 개수</span></div><div class="mute" style="font-size:12px;margin-top:6px">칸 아래 색 줄 = 공부 기간</div>${phLegend()}</details>
  </section>
  ${calDay(calSel)}
- <section class="card">
-  <h2>${calM+1}월의 좋아하는 문장 <small>${qs.length}개</small></h2>
-  ${qs.length?qs.map(qItem).join(''):'<p class="mute">책이나 글을 읽다 마음에 남은 문장을 적어 보세요. 하트를 누르면 홈에 보여요.</p>'}
-  <button class="btn w" style="margin-top:10px" data-a="qNew" data-v="${ym===TODAY().slice(0,7)?TODAY():ym+'-01'}">+ 문장 기록</button>
- </section>`;
+ <details class="card qcard" ${qs.length?'':''}><summary><span class="grow">${calM+1}월의 좋아하는 문장</span><small class="mute">${qs.length}개</small><button class="tday" data-a="qNew" data-v="${ym===TODAY().slice(0,7)?TODAY():ym+'-01'}">+ 기록</button></summary>
+  ${qs.length?qs.map(qItem).join(''):'<p class="mute" style="margin:6px 0 0;font-size:14px">마음에 남은 문장을 적어 보세요. 하트를 누르면 홈에 보여요.</p>'}
+ </details>`;
 }
 
 function blank(ds){return{id:ds,date:ds,items:[],pages:0,qs:0,cond:3,place:'집',cost:SET.cafeCost,note:''}}
@@ -969,8 +980,8 @@ function rEvHead(){
 }
 // 더보기: 메뉴 + 기본서 페이스
 function rMoreHead(){
- const M=[['todo','기간별 체크','brain'],['m-guide','학습 가이드','book'],['m-book','기본서 진도','note'],['m-mock','모의고사','pen'],['m-set','설정','star'],['m-gh','GitHub 백업','code']];
- return `<section class="pp">${RINGS}<span class="lb">MENU</span><div class="mgrid">${M.map(([h,n,k])=>`<button data-a="${h==='todo'?'todoAll':'jump'}" data-v="${h}"><span class="sic" style="background:${SIC[k][0]};color:${SIC[k][1]}"><svg viewBox="0 0 24 24">${SI[k]}</svg></span>${n}</button>`).join('')}</div></section>`;
+ const M=[['todo','기간별 체크','brain'],['guide','학습 가이드','book'],['book','기본서 진도','note'],['mock','모의고사','pen'],['set','설정','star'],['gh','GitHub 백업','code']];
+ return `<section class="pp">${RINGS}<span class="lb">MENU</span><div class="mgrid">${M.map(([h,n,k])=>`<button data-a="${h==='todo'?'todoAll':'moreV'}" data-v="${h}"><span class="sic" style="background:${SIC[k][0]};color:${SIC[k][1]}"><svg viewBox="0 0 24 24">${SI[k]}</svg></span>${n}</button>`).join('')}</div></section>`;
 }
 function bookPace(l){
  const t=TODAY(),ph=curPh(t),p=phases();if(ph<0||ph>4||!l.total)return '';
@@ -1056,7 +1067,96 @@ function rDrive(){
   <div class="row" style="margin-top:8px"><button class="btn grow" data-a="gdSave">연결하기</button>${f?`<button class="btn g" data-a="gdOff">연결 끊기</button>`:''}</div></section>`;
 }
 let gdEdit=false;
+// ── 기출 노트: PDF 올리고 펜으로 필기 ──
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+let pdfLib=null;
+function loadPdfJs(){if(pdfLib)return Promise.resolve(pdfLib);return new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=PDFJS+'pdf.min.js';sc.onload=()=>{try{pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';pdfLib=pdfjsLib;ok(pdfLib)}catch(e){no(e)}};sc.onerror=no;document.head.appendChild(sc)})}
+let idbP=null;
+function idb(){if(idbP)return idbP;idbP=new Promise((ok,no)=>{const r=indexedDB.open('imyong-notes',1);r.onupgradeneeded=()=>{const d=r.result;['files','ink','thumb'].forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n)})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});return idbP}
+async function iget(st,k){const d=await idb();return new Promise((ok,no)=>{const r=d.transaction(st).objectStore(st).get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function iput(st,k,v){const d=await idb();return new Promise((ok,no)=>{const tx=d.transaction(st,'readwrite');tx.objectStore(st).put(v,k);tx.oncomplete=()=>ok();tx.onerror=()=>no(tx.error)})}
+async function idel(st,k){const d=await idb();return new Promise(ok=>{const tx=d.transaction(st,'readwrite');tx.objectStore(st).delete(k);tx.oncomplete=()=>ok();tx.onerror=()=>ok()})}
+const THUMBS={};
+async function noteThumbs(){for(const n of Object.values(S.notes)){if(THUMBS[n.id]!==undefined)continue;THUMBS[n.id]=null;try{const t=await iget('thumb',n.id);if(t){THUMBS[n.id]=t;const im=document.querySelector(`[data-th="${n.id}"]`);if(im){im.style.backgroundImage=`url(${t})`;im.style.backgroundSize='cover'}}}catch(e){}}}
+function rNotes(){
+ const ns=Object.values(S.notes).sort((a,b)=>(a.upd||'')<(b.upd||'')?1:-1);
+ setTimeout(noteThumbs,0);
+ return `<section class="pp">${RINGS}
+  <span class="lb">EXAM NOTES</span>
+  <p class="mute" style="margin:0 0 8px;font-size:13px">기출 PDF를 올리고 펜(또는 손가락)으로 풀이와 정리를 바로 써요.</p>
+  <div class="row" style="gap:6px;flex-wrap:nowrap"><label class="btn grow nup">PDF 올리기<input type="file" accept="application/pdf,.pdf" id="nFile" hidden></label><button class="btn s grow" data-a="nBlank">+ 빈 정리 노트</button></div>
+  ${ns.length?`<div class="ngrid">${ns.map(n=>`<div class="nc"><button class="nth" data-a="nOpen" data-v="${esc(n.id)}" data-th="${esc(n.id)}" style="${THUMBS[n.id]?`background-image:url(${THUMBS[n.id]});background-size:cover`:''}" aria-label="${esc(n.title)} 열기">${n.kind==='blank'?'<span>정리 노트</span>':''}</button><div class="nmeta"><b>${esc(n.title)}</b><span class="mute">${n.area?esc(n.area)+' · ':''}${n.pages||0}쪽${(n.inked||[]).length?` · ✏️${n.inked.length}`:''}</span></div><button class="nmore" data-a="nEdit" data-v="${esc(n.id)}" aria-label="이름 바꾸기·삭제">⋯</button></div>`).join('')}</div>`:`<p class="mute" style="margin:12px 0 0;text-align:center;font-size:14px">아직 노트가 없어요.</p>`}
+ </section>`;
+}
+async function nUpload(f){
+ if(!f)return;if(!/pdf$/i.test(f.type)&&!/\.pdf$/i.test(f.name)){toast('PDF 파일만 올릴 수 있어요');return}
+ toast('PDF를 읽는 중이에요…');
+ try{const lib=await loadPdfJs();const buf=await f.arrayBuffer();const doc=await lib.getDocument({data:buf.slice(0)}).promise;
+  const id='n'+uid();await iput('files',id,new Blob([buf],{type:'application/pdf'}));
+  try{const pg=await doc.getPage(1),vp=pg.getViewport({scale:1}),sc=220/vp.width,v2=pg.getViewport({scale:sc}),cv=document.createElement('canvas');cv.width=v2.width;cv.height=v2.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:v2}).promise;const t=cv.toDataURL('image/jpeg',.7);await iput('thumb',id,t);THUMBS[id]=t}catch(e){}
+  const yr=(f.name.match(/20\d\d/)||[''])[0];
+  put('notes',{id,kind:'pdf',title:f.name.replace(/\.pdf$/i,''),year:yr,area:'',pages:doc.numPages,made:new Date().toISOString(),upd:new Date().toISOString(),inked:[]});
+  toast(`${doc.numPages}쪽 PDF를 올렸어요`);nOpen(id);
+ }catch(e){toast('PDF를 열지 못했어요. 인터넷 연결을 확인해 주세요')}
+}
+// 뷰어
+let NV=null;
+const NCOL=['#3b3049','#e0446a','#3d7fd6','#2f9e6e'],HCOL='rgba(255,214,64,.45)';
+async function nOpen(id){
+ const n=S.notes[id];if(!n)return;
+ const ink=(await iget('ink',id).catch(()=>null))||{pages:{}};
+ NV={id,n,ink,tool:'pen',col:NCOL[0],w:2.2,hand:true,hist:[],pages:[],dirty:false};
+ const el=document.createElement('div');el.id='nv';el.innerHTML=`<div class="nvt"><button class="pa" data-a="nClose" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><b class="grow">${esc(n.title)}</b><span class="mute" id="nvS">저장됨</span></div><div class="nvb" id="nvb"></div><div class="nvk" id="nvk"></div>`;
+ document.body.appendChild(el);document.body.style.overflow='hidden';nTools();toast('손가락은 넘기기, 펜은 바로 써져요');
+ const box=$('#nvb'),W=Math.min(box.clientWidth-16,900);
+ if(n.kind==='pdf'){
+  let doc;try{const lib=await loadPdfJs();const blob=await iget('files',id);doc=await lib.getDocument({data:await blob.arrayBuffer()}).promise}catch(e){toast('PDF를 열지 못했어요');return}
+  for(let i=1;i<=doc.numPages;i++){if(!NV||NV.id!==id)return;const pg=await doc.getPage(i),v1=pg.getViewport({scale:1}),sc=W/v1.width,dpr=Math.min(2,devicePixelRatio||1),vp=pg.getViewport({scale:sc*dpr});const H=v1.height*sc;const pw=nPage(i-1,W,H);const c=pw.querySelector('.pg');c.width=vp.width;c.height=vp.height;pg.render({canvasContext:c.getContext('2d'),viewport:vp})}
+  const extra=+n.xpages||0;for(let k=0;k<extra;k++)nPage(doc.numPages+k,W,W*1.414,true);
+ }else{for(let i=0;i<(n.pages||1);i++)nPage(i,W,W*1.414,true)}
+ nTools();
+}
+function nPage(i,W,H,blank){
+ const box=$('#nvb'),pw=document.createElement('div');pw.className='nvp'+(blank?' blank':'');pw.style.width=W+'px';pw.style.height=H+'px';
+ const dpr=Math.min(2,devicePixelRatio||1);pw.innerHTML=`<canvas class="pg"></canvas><canvas class="ik" width="${Math.round(W*dpr)}" height="${Math.round(H*dpr)}"></canvas><span class="pno">${i+1}</span>`;
+ box.appendChild(pw);const ik=pw.querySelector('.ik');NV.pages[i]={ik,W,H,dpr};nRedraw(i);nBind(ik,i);return pw;
+}
+function nDrawStroke(ctx,s,W,dpr){const p=s.p;if(!p.length)return;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=s.h?HCOL:s.c;ctx.lineWidth=(s.h?14:s.w)*dpr*(W/400);if(s.h)ctx.globalCompositeOperation='multiply';ctx.beginPath();ctx.moveTo(p[0]*W*dpr,p[1]*W*dpr);for(let k=2;k<p.length;k+=2)ctx.lineTo(p[k]*W*dpr,p[k+1]*W*dpr);if(p.length===2)ctx.lineTo(p[0]*W*dpr+.1,p[1]*W*dpr);ctx.stroke();ctx.restore()}
+function nRedraw(i){const pg=NV.pages[i];if(!pg)return;const ctx=pg.ik.getContext('2d');ctx.clearRect(0,0,pg.ik.width,pg.ik.height);(NV.ink.pages[i]||[]).forEach(s=>nDrawStroke(ctx,s,pg.W,pg.dpr))}
+function nBind(ik,i){
+ let cur=null;
+ const pos=e=>{const r=ik.getBoundingClientRect(),W=NV.pages[i].W;return[(e.clientX-r.left)/W,(e.clientY-r.top)/W]};
+ const drawOK=e=>e.pointerType==='pen'||e.pointerType==='mouse'||!NV.hand;
+ ik.addEventListener('pointerdown',e=>{if(!drawOK(e))return;e.preventDefault();ik.setPointerCapture(e.pointerId);const[x,y]=pos(e);
+  if(NV.tool==='erase'){cur={erase:true};nErase(i,x,y);return}
+  cur={c:NV.col,w:NV.w,h:NV.tool==='hl',p:[x,y]};});
+ ik.addEventListener('pointermove',e=>{if(!cur)return;e.preventDefault();const[x,y]=pos(e);if(cur.erase){nErase(i,x,y);return}
+  const p=cur.p,lx=p[p.length-2],ly=p[p.length-1];if(Math.hypot(x-lx,y-ly)<.002)return;p.push(x,y);const pg=NV.pages[i],ctx=pg.ik.getContext('2d');nDrawStroke(ctx,{...cur,p:[lx,ly,x,y]},pg.W,pg.dpr)});
+ const end=()=>{if(!cur)return;if(!cur.erase){(NV.ink.pages[i]=NV.ink.pages[i]||[]).push(cur);NV.hist.push({i,add:cur});if(cur.h)nRedraw(i)}cur=null;nDirty()};
+ ik.addEventListener('pointerup',end);ik.addEventListener('pointercancel',end);
+}
+function nErase(i,x,y){const a=NV.ink.pages[i]||[],R=.02;const keep=a.filter(s=>{for(let k=0;k<s.p.length;k+=2)if(Math.hypot(s.p[k]-x,s.p[k+1]-y)<R)return false;return true});if(keep.length!==a.length){const gone=a.filter(s=>!keep.includes(s));NV.ink.pages[i]=keep;NV.hist.push({i,del:gone});nRedraw(i)}}
+let nT=null;
+function nDirty(){const s=$('#nvS');if(s)s.textContent='저장 중…';clearTimeout(nT);nT=setTimeout(nSave,700)}
+async function nSave(){if(!NV)return;const {id,ink}=NV;try{await iput('ink',id,ink);const n=S.notes[id];if(n){const inked=Object.keys(ink.pages).filter(k=>(ink.pages[k]||[]).length).map(Number);put('notes',{...n,inked,upd:new Date().toISOString()})}const s=$('#nvS');if(s)s.textContent='저장됨'}catch(e){toast('필기를 저장하지 못했어요')}}
+function nTools(){
+ const k=$('#nvk');if(!k||!NV)return;
+ k.innerHTML=`<button class="nmode" data-a="nHand" aria-label="손가락 모드 바꾸기">${NV.hand?'✋ 넘기기':'✏️ 쓰기'}</button>
+ <span class="nsep"></span>
+ ${NCOL.map(c=>`<button class="nc2 ${NV.tool==='pen'&&NV.col===c?'on':''}" data-a="nCol" data-v="${c}" aria-label="펜 색"><i style="background:${c}"></i></button>`).join('')}
+ <button class="${NV.tool==='hl'?'on':''}" data-a="nTool" data-v="hl" aria-label="형광펜"><i class="hlb"></i></button>
+ <button class="${NV.tool==='erase'?'on':''}" data-a="nTool" data-v="erase" aria-label="지우개">⌫</button>
+ <button data-a="nW" aria-label="굵기">${NV.w>3?'●':'•'}</button>
+ <button data-a="nUndo" aria-label="되돌리기">↶</button>
+ <button data-a="nAddPg" aria-label="빈 페이지 추가">＋</button>`;
+ document.querySelectorAll('#nv .ik').forEach(c=>c.style.touchAction=NV.hand?'pan-y pinch-zoom':'none');
+}
+function nClose(){if(NV&&NV.dirty!==false)nSave();clearTimeout(nT);nSave();const el=$('#nv');if(el)el.remove();document.body.style.overflow='';NV=null;render(true)}
+function nEditSheet(id){const n=S.notes[id];if(!n)return;openSheet(`<h3>노트 정보</h3><label class="f" for="nTi">이름</label><input id="nTi" value="${esc(n.title)}"><label class="f" for="nAr">영역</label><select id="nAr"><option value="">고르지 않음</option>${AREA.map(a=>`<option ${a===n.area?'selected':''}>${a}</option>`).join('')}</select><div class="row" style="margin-top:12px"><button class="btn grow" data-a="nEditSave" data-v="${esc(id)}">저장</button><button class="btn g" data-a="nDel" data-v="${esc(id)}">삭제</button></div><p class="mute" style="font-size:12px;margin:10px 0 0">PDF와 필기는 이 기기에만 저장돼요. GitHub 백업에는 노트 목록만 들어가요.</p>`)}
+let pastV='note';
+function pastSeg(){return `<div class="seg" style="margin-top:12px"><button class="${pastV==='note'?'on':''}" data-a="pastV" data-v="note">기출 노트</button><button class="${pastV==='unit'?'on':''}" data-a="pastV" data-v="unit">단원 기록 · 복습</button></div>`}
 function rPast(){
+ if(pastV==='note')return pastSeg()+rNotes();
  const t=TODAY(),all=Object.values(S.units);
  const due=all.map(q=>({q,d:dueOf(q)})).filter(x=>x.d).sort((a,b)=>a.d<b.d?-1:1);
  const now=due.filter(x=>x.d<=t),soon=due.filter(x=>x.d>t).slice(0,5);
@@ -1066,8 +1166,8 @@ function rPast(){
  const dots=q=>`<span class="att">${(q.att||[]).slice(-6).map(x=>`<i class="${lvc(lvOf(x))}">${lvOf(x)}</i>`).join('')}</span>`;
  const last=q=>(q.att||[]).slice(-1)[0]||{};
  return `
+ ${pastSeg()}
  ${rPastHead()}
- ${rDrive()}
  <section class="card" style="${now.length?'background:var(--butS);border:0':''}">
   <h2>다시 볼 단원 <small>${now.length}개</small></h2>
   ${now.length?now.map(({q})=>`<div class="li" style="flex-wrap:wrap"><div class="m"><b>${esc(q.unit)}</b><span class="mute">${esc(q.area)}${q.qs?' · '+esc(q.qs):''} · 지금 이해도는?</span></div></div><div class="lvq">${[1,2,3,4,5].map(l=>`<button class="lvb l${l}" data-a="reL" data-v="${esc(q.id)}" data-l="${l}" aria-label="이해도 ${l}점">${l}</button>`).join('')}</div>`).join(''):'<p class="mute" style="margin:0">오늘 다시 볼 단원이 없어요. 이해도 3점 이하인 단원은 1주 뒤, 4점 이상이 되면 1달 뒤에 한 번 더 나와요.</p>'}
@@ -1082,7 +1182,8 @@ function rPast(){
   ${areas.length>1?`<div class="row scroll" style="flex-wrap:nowrap;margin-bottom:6px">${[['','전체'],...areas.map(a=>[a,a])].map(([k,v])=>`<button class="chip" style="border:0;min-height:36px;flex:none;${pastF===k?'background:var(--hot);color:#fff':''}" data-a="pastF" data-v="${esc(k)}">${esc(v)}</button>`).join('')}</div>`:''}
   ${list.length?list.map(q=>{const l=last(q);return `<div class="li"><div class="m"><b>${esc(q.unit)}${dots(q)}</b><span class="mute">${esc(q.area)}${l.n?` · 최근 ${+l.ok||0}/${l.n}문항`:''}${q.reason?' · '+esc(q.reason):''}</span>${q.qs?`<div style="font-size:13px">관련 문항: ${esc(q.qs)}</div>`:''}${okLink(q.link)?`<a class="dlink" href="${esc(q.link)}" target="_blank" rel="noopener">${DRV}<span>자료 열기</span></a>`:''}${q.memo?`<div style="font-size:13px;color:var(--mute)">${esc(q.memo)}</div>`:''}</div><div class="act">${EDDL('pastEdit','pastDel',q.id)}</div></div>`}).join(''):'<p class="mute">단원(개념)을 공부하고 관련 기출을 풀었다면 한 번에 기록해요. 문항 번호는 "2024 A3, 2025 B7"처럼 한 줄로 적으면 돼요.</p>'}
   <button class="btn w" style="margin-top:10px" data-a="pastNew">+ 단원별 기출 기록</button>
- </section>`;
+ </section>
+ ${rDrive()}`;
 }
 function rGuide(){
  const t=TODAY(),ph=curPh(t),md0=modeOf(t),ym=t.slice(0,7),p=phases();
@@ -1111,35 +1212,39 @@ function SETS(){return [
 ]}
 let setK=null;
 function setBody(k){
- if(k==='exam')return `<h3>시험 일정</h3><label class="f" for="sExam">1차 시험일 (공고 나오면 수정)</label><input type="date" id="sExam" data-set="exam" value="${SET.exam}"><p class="mute" style="font-size:13px">시험일을 바꾸면 기간·D-day·하루 계획이 모두 다시 계산돼요.</p>`;
- if(k==='work')return `<h3>학교 근무</h3><label class="f" for="sWork">학교 근무 마지막 날</label><input type="date" id="sWork" data-set="workEnd" value="${SET.workEnd}"><p class="mute" style="font-size:13px">이날까지는 평일 1시간·토요일 위주로, 다음 날부터 평일 하루 종일 공부로 계획돼요.</p>`;
- if(k==='sat')return `<h3>토요일 공부</h3><div class="seg"><button class="${SET.sat?'':'on'}" data-a="setSat" data-v="0">쉬기</button><button class="${SET.sat?'on':''}" data-a="setSat" data-v="1">공부하기</button></div>${SET.sat?`<label class="f" for="sSatH">토요일 공부 시간</label><input type="number" inputmode="decimal" id="sSatH" data-set="satH" min="1" max="9" value="${+SET.satH}">`:''}<p class="mute" style="font-size:13px">학교를 그만둔 뒤(1월~) 토요일에 적용돼요.</p>`;
- if(k==='cafe')return `<h3>카페 쿠폰</h3><label class="f" for="sCafe">한 주에 쓸 카페 쿠폰 (장)</label><input type="number" inputmode="numeric" id="sCafe" data-set="cafeWeek" min="0" max="7" value="${+SET.cafeWeek}"><label class="f" for="sCost">카페 1회 비용 (원)</label><input type="number" inputmode="numeric" id="sCost" data-set="cafeCost" value="${+SET.cafeCost}">`;
+ if(k==='exam')return `<label class="f" for="sExam">1차 시험일 (공고 나오면 수정)</label><input type="date" id="sExam" data-set="exam" value="${SET.exam}"><p class="mute" style="font-size:13px">시험일을 바꾸면 기간·D-day·하루 계획이 모두 다시 계산돼요.</p>`;
+ if(k==='work')return `<label class="f" for="sWork">학교 근무 마지막 날</label><input type="date" id="sWork" data-set="workEnd" value="${SET.workEnd}"><p class="mute" style="font-size:13px">이날까지는 평일 1시간·토요일 위주로, 다음 날부터 평일 하루 종일 공부로 계획돼요.</p>`;
+ if(k==='sat')return `<div class="seg"><button class="${SET.sat?'':'on'}" data-a="setSat" data-v="0">쉬기</button><button class="${SET.sat?'on':''}" data-a="setSat" data-v="1">공부하기</button></div>${SET.sat?`<label class="f" for="sSatH">토요일 공부 시간</label><input type="number" inputmode="decimal" id="sSatH" data-set="satH" min="1" max="9" value="${+SET.satH}">`:''}<p class="mute" style="font-size:13px">학교를 그만둔 뒤(1월~) 토요일에 적용돼요.</p>`;
+ if(k==='cafe')return `<label class="f" for="sCafe">한 주에 쓸 카페 쿠폰 (장)</label><input type="number" inputmode="numeric" id="sCafe" data-set="cafeWeek" min="0" max="7" value="${+SET.cafeWeek}"><label class="f" for="sCost">카페 1회 비용 (원)</label><input type="number" inputmode="numeric" id="sCost" data-set="cafeCost" value="${+SET.cafeCost}">`;
+ if(k==='ui')return `<p class="mute" style="font-size:13px;margin:0 0 8px">3월부터 4주마다 실업인정을 받으려면 구직활동 기록이 필요해요.</p><button class="btn s w" data-a="uiOpen">구직활동 기록 · 실업인정일 열기</button>`;
+ if(k==='gh')return `<button class="btn s w" data-a="moreV" data-v="gh">GitHub 백업 화면 열기</button>`;
  return '';
 }
+let moreV=null;
 function rMore(){
  const bk=Object.values(S.books),mk=Object.values(S.mocks).sort((a,b)=>a.date<b.date?-1:1);
- return `
- ${rMoreHead()}
- ${rGuide()}
+ if(!moreV)return rMoreHead();
+ const NM={guide:'학습 가이드',book:'기본서 진도',mock:'모의고사',set:'설정',gh:'GitHub 백업'};
+ const back=`<div class="mback"><button class="pa" data-a="moreV" data-v="" aria-label="메뉴로"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><b class="j">${NM[moreV]||''}</b></div>`;
+ if(moreV==='guide')return back+rGuide();
+ if(moreV==='book')return back+`
  <section class="card" id="m-book">
   <h2>기본서 진도 <small>${bk.length}권</small></h2>
   ${bk.length?bk.map(l=>{const pct=l.total?Math.min(100,l.done/l.total*100):0,u=l.unit||'쪽';return `<div class="li" style="flex-wrap:wrap"><div class="m"><b>${esc(l.name)}</b><span class="mute">${l.subject?esc(l.subject)+' · ':''}${+l.round||1}회독 · ${+l.done||0}/${+l.total||0}${esc(u)} · ${Math.round(pct)}%</span>${bookPace(l)}<div class="bar" style="margin-top:6px"><i style="width:${pct}%;background:var(--lav)"></i></div></div><div class="act">${pct>=100?`<button data-a="bookNext" data-v="${esc(l.id)}" style="background:var(--mint)">다음 회독</button>`:`<button data-a="bookInc" data-v="${esc(l.id)}" style="background:var(--lavS)">+${u==='쪽'?10:1}${esc(u)}</button>`}${EDDL('bookEdit','bookDel',l.id)}</div></div>`}).join(''):'<p class="mute">기본서가 정해지면 추가해 주세요. 전체 쪽수(또는 장 수)를 넣으면 회독 진도율이 계산돼요.</p>'}
   <button class="btn w" style="margin-top:10px" data-a="bookNew">+ 기본서 추가</button>
- </section>
+ </section>`;
+ if(moreV==='mock')return back+`
  <section class="card" id="m-mock">
   <h2>모의고사·논술 점수 <small>100점 만점</small></h2>
   ${mockChart(mk)}
   ${mk.length?mk.map(m=>{const tt=(+m.edu||0)+(+m.a||0)+(+m.b||0);return `<div class="li"><div class="m"><b>${md(m.date)} · ${tt}점</b><span class="mute">교육학 ${+m.edu||0}/20 · 전공A ${+m.a||0}/40 · 전공B ${+m.b||0}/40</span><div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,tt)}%;background:var(--pink)"></i></div></div><div class="act">${EDDL('mockEdit','mockDel',m.id)}</div></div>`}).join(''):'<p class="mute">8월 이후 모의고사를 보기 시작하면 점수를 남겨 보세요.</p>'}
   <button class="btn w" style="margin-top:10px" data-a="mockNew">+ 점수 기록</button>
- </section>
- <section class="card" id="m-set">
-  <h2>설정</h2>
-  <div class="slist">${SETS().map(([k,ic,lab,val])=>`<button data-a="setOpen" data-v="${k}"><span class="sic" style="background:${SIC[ic][0]};color:${SIC[ic][1]}"><svg viewBox="0 0 24 24">${SI[ic]}</svg></span><span class="grow">${lab}</span><span class="sv">${val}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>`).join('')}</div>
+ </section>`;
+ if(moreV==='gh')return back+rGH();
+ return back+`<section class="card" id="m-set">
+  <div class="slist">${SETS().map(([k,ic,lab,val])=>`<div class="sitem ${setK===k?'on':''}"><button data-a="setOpen" data-v="${k}" aria-expanded="${setK===k}"><span class="sic" style="background:${SIC[ic][0]};color:${SIC[ic][1]}"><svg viewBox="0 0 24 24">${SI[ic]}</svg></span><span class="grow">${lab}</span><span class="sv">${val}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>${setK===k?`<div class="sbody">${setBody(k)}</div>`:''}</div>`).join('')}</div>
   <p class="mute" style="font-size:12px;margin:10px 0 0">${mode==='db'?'기록은 내 계정에만 저장되고, 휴대폰과 컴퓨터에서 똑같이 보여요.':mode==='local'?'기록은 이 기기의 브라우저에 저장돼요.':'저장 공간에 연결하는 중이에요…'}</p>
- </section>
- <div id="m-bak"></div>
- ${rGH()}`;
+ </section>`;
 }
 let bakData=null;
 const GHAPP=!window.claude;
@@ -1214,14 +1319,13 @@ function render(force){
  $('#ddChip').textContent=dd>0?'D-'+dd:'D-DAY';
  $('#nav').innerHTML=TABS.map(k=>`<button class="${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${NAME[k]}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${NAME[k]}</button>`).join('');
  if(mode==='loading'&&tab!=='log'){$('#main').innerHTML='<div class="card"><p class="mute">기록을 불러오는 중이에요…</p></div>';return}
- if(setK&&!$('#sheet').hidden&&!($('#sp').contains(document.activeElement)&&/INPUT/.test(document.activeElement.tagName)))$('#sp').innerHTML='<div class="grab"></div>'+setBody(setK);
  $('#main').innerHTML=({home:rHome,calendar:rCal,log:rLog,past:rPast,events:rEv,more:rMore})[tab]();
 }
 $('#main').addEventListener('focusout',()=>{if(pending)setTimeout(()=>{if(!inMainFocus())render()},0)});
 
 let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
 function openSheet(h){$('#sp').innerHTML='<div class="grab"></div>'+h;$('#sheet').hidden=false}
-function closeSheet(){$('#sheet').hidden=true;setK=null}
+function closeSheet(){$('#sheet').hidden=true}
 
 const LS='imyong-planner-v1';
 function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||'null');if(o){for(const k in S)S[k]=(o.S&&o.S[k])||{};Object.assign(SET,o.SET||{})}}catch(e){}}
@@ -1308,7 +1412,7 @@ document.addEventListener('click',ev=>{
  const a=b.dataset.a,v=b.dataset.v;
  const go=k=>{tab=k;try{history.replaceState(null,'','#'+k)}catch(e){}render(true);scrollTo(0,0)};
  switch(a){
- case'tab':if(b.dataset.w)evView=b.dataset.w;closeSheet();go(v);break;
+ case'tab':if(b.dataset.w)evView=b.dataset.w;if(v==='more'&&tab==='more')moreV=null;closeSheet();go(v);break;
  case'close':closeSheet();break;
  case'calPrev':calM--;if(calM<0){calM=11;calY--}render(true);break;
  case'calNext':calM++;if(calM>11){calM=0;calY++}render(true);break;
@@ -1387,7 +1491,7 @@ document.addEventListener('click',ev=>{
  case'bakCy':SET.bakCycle=v;saveSet();break;
  case'ghDown':ghDown();break;
  case'ghEdit':ghSet=true;render(true);break;
- case'ghRenew':ghSet=true;tab='more';render(true);setTimeout(()=>{const el=document.getElementById('m-gh');if(el)el.scrollIntoView({block:'start'})},50);break;
+ case'ghRenew':ghSet=true;tab='more';moreV='gh';render(true);setTimeout(()=>{const el=document.getElementById('m-gh');if(el)el.scrollIntoView({block:'start'})},50);break;
  case'ghSave':{const rp=($('#ghR')?$('#ghR').value:ghRepo()).trim().replace(/^https:\/\/github\.com\//,'').replace(/\/$/,''),dr=($('#ghD')?$('#ghD').value:ghDir()).trim().replace(/^\/+|\/+$/g,'')||'공부기록',tk=$('#ghT').value.replace(/\s+/g,'');
   if(!/^[\w.-]+\/[\w.-]+$/.test(rp)){toast('저장소는 아이디/저장소이름 형식으로 적어 주세요');break}
   if(tk&&!/^github_pat_[A-Za-z0-9_]{20,}$/.test(tk)){toast('github_pat_로 시작하는 토큰 전체를 붙여 넣어 주세요');$('#ghT').focus();break}
@@ -1439,7 +1543,7 @@ document.addEventListener('click',ev=>{
    if(r){r.min=(r.auto?0:(+r.min||0))+m;r.auto=false;r.subj=sj;if($('#wD').checked)r.st='done'}
    toast(`${sj} ${m}분이 오늘 공부 시간에 들어갔어요`)}
   dp.timer=null;savePlan(dp);closeSheet();break}
- case'todoAll':gView='per';go('more');setTimeout(()=>{const el=document.getElementById('m-guide');if(el)el.scrollIntoView({block:'start'})},50);break;
+ case'todoAll':gView='per';moreV='guide';go('more');break;
  case'todoTog':{const o=S.todos[v]||{id:v,ph:+b.dataset.p};const nd=!o.done;put('todos',{...o,done:nd,at:nd?TODAY():''});if(nd)toast('잘했어요! 체크했어요');break}
  case'todoAdd':{const inp=$('#tIn'+v),x=inp.value.trim();if(!x){inp.focus();break}put('todos',{id:'c'+uid(),ph:+v,text:x,custom:true,done:false,made:new Date().toISOString()});break}
  case'todoDel':{const o=S.todos[v],ph0=+b.dataset.p;twoTap('td'+v,b,()=>{if(o&&o.custom)del('todos',v);else{put('todos',{...(o||{id:v,ph:ph0}),hid:true});toast('목록에서 뺐어요')}});break}
@@ -1447,6 +1551,19 @@ document.addEventListener('click',ev=>{
  case'jump':{const el=document.getElementById(v);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});break}
  case'pastF':pastF=v;render(true);break;
  case'pastNew':pastForm();break;
+ case'pastV':pastV=v;render(true);break;
+ case'nBlank':{const id='n'+uid();put('notes',{id,kind:'blank',title:'정리 노트 '+md(TODAY()),area:'',pages:2,made:new Date().toISOString(),upd:new Date().toISOString(),inked:[]});nOpen(id);break}
+ case'nOpen':nOpen(v);break;
+ case'nClose':nClose();break;
+ case'nHand':NV.hand=!NV.hand;nTools();toast(NV.hand?'손가락으로는 페이지를 넘겨요 (펜은 계속 써져요)':'이제 손가락으로도 써요');break;
+ case'nCol':NV.tool='pen';NV.col=v;nTools();break;
+ case'nTool':NV.tool=v;nTools();break;
+ case'nW':NV.w=NV.w>3?2.2:4.5;nTools();break;
+ case'nUndo':{const h=NV.hist.pop();if(!h)break;const a=NV.ink.pages[h.i]||[];if(h.add)NV.ink.pages[h.i]=a.filter(x=>x!==h.add);if(h.del)NV.ink.pages[h.i]=a.concat(h.del);nRedraw(h.i);nDirty();break}
+ case'nAddPg':{const n=S.notes[NV.id];const W=NV.pages[0]?NV.pages[0].W:Math.min($('#nvb').clientWidth-16,900);const idx=NV.pages.length;if(n.kind==='pdf')put('notes',{...n,xpages:(+n.xpages||0)+1});else put('notes',{...n,pages:(+n.pages||1)+1});const pw=nPage(idx,W,W*1.414,true);nTools();pw.scrollIntoView({behavior:'smooth'});break}
+ case'nEdit':nEditSheet(v);break;
+ case'nEditSave':{const n=S.notes[v];if(n)put('notes',{...n,title:$('#nTi').value.trim()||n.title,area:$('#nAr').value});closeSheet();break}
+ case'nDel':{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='한 번 더 누르면 삭제';break}del('notes',v);idel('files',v);idel('ink',v);idel('thumb',v);delete THUMBS[v];closeSheet();toast('노트를 지웠어요');break}
  case'pastEdit':pastForm(S.units[v]);break;
  case'segSel':[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));break;
  case'segTog':{const on=b.classList.contains('on');[...b.parentNode.children].forEach(x=>x.classList.remove('on'));if(!on)b.classList.add('on');break}
@@ -1465,7 +1582,8 @@ document.addEventListener('click',ev=>{
  case'mockSave':put('mocks',{id:$('#kId').value,date:$('#kDt').value||TODAY(),edu:$('#kE').value,a:$('#kA').value,b:$('#kB').value,memo:$('#kM').value});closeSheet();break;
  case'mockDel':twoTap('mk'+v,b,()=>{del('mocks',v);closeSheet()});break;
  case'setSat':SET.sat=v==='1';saveSet();break;
- case'setOpen':if(v==='ui'){uiSheet();break}if(v==='gh'){closeSheet();const el=document.getElementById('m-gh');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});break}setK=v;openSheet(setBody(v));break;
+ case'setOpen':setK=setK===v?null:v;render(true);break;
+ case'moreV':moreV=v||null;setK=null;if(tab!=='more'){go('more')}else{render(true);scrollTo(0,0)}break;
  case'logMove':{loadDraft(addD(draft?draft.date:TODAY(),+v));render(true);scrollTo(0,0);break}
  }
 });
@@ -1478,6 +1596,7 @@ document.addEventListener('input',ev=>{
  if(f==='note')draft.note=el.value;
 });
 document.addEventListener('change',ev=>{
+ if(ev.target.id==='nFile'){nUpload(ev.target.files[0]);ev.target.value='';return}
  if(ev.target.classList.contains('ckd')){const el=ev.target,col=el.dataset.typ,o=S[col][el.dataset.id];if(o&&el.value){const old=o.at;put(col,{...o,at:el.value});toast(`${md(el.value)}로 옮겼어요`);if(doneOn(old).length)ckSheet(old);else closeSheet()}return}
  if(ev.target.id==='dPick'){const n=ev.target.value;if(n){tDay=n===TODAY()?null:n;render(true)}return}
  if(ev.target.id==='bakIn'){const f=ev.target.files&&ev.target.files[0];ev.target.value='';if(!f)return;f.text().then(tx=>{let d;try{d=JSON.parse(tx)}catch(e){toast('백업 파일을 읽지 못했어요');return}
