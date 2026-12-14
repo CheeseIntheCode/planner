@@ -115,6 +115,7 @@ button{cursor:pointer}
 .top h1{color:var(--deep)}
 .hmini{box-shadow:var(--shadow)}.hm:nth-child(1){background:#f1ecfb}.hm:nth-child(2){background:#edf9f4}.hm:nth-child(3){background:#fff2eb}
 .pals{display:flex;gap:8px}.pals button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 4px;font:14px Jua,sans-serif;color:var(--ink);cursor:pointer}.pals button.on{border-color:var(--hot)}.pals i{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.tkv{background:var(--pinkS);border-radius:14px;padding:10px 12px;margin:10px 0}.tkv code{display:block;font:13px/1.5 ui-monospace,monospace;word-break:break-all;background:var(--card);border-radius:10px;padding:8px 10px;margin:6px 0 8px;user-select:all;-webkit-user-select:all}
 </style>
 </head>
 <body>
@@ -1279,11 +1280,13 @@ const ghRepo=()=>SET.ghRepo||'CheeseIntheCode/planner',ghDir=()=>SET.ghDir||'공
 const ghPath=f=>[...ghDir().split('/').filter(Boolean),f].map(encodeURIComponent).join('/');
 const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t.replace(/\s/g,''))));
 let ghSet=false,ghBusy=false;
+let ghShow=false;
 function rGH(){
  if(!GHAPP)return `<section class="card" id="m-gh"><h2>${GHI} GitHub 백업</h2><p class="mute" style="margin:0">GitHub로 바로 백업하는 기능은 휴대폰 앱(cheeseinthecode.github.io/planner)에서 쓸 수 있어요.</p></section>`;
  const ok=ghTok()&&!ghSet;
  if(ok)return `<section class="card ghc" id="m-gh"><h2>${GHI} GitHub 백업 <small>${SET.ghLast?'마지막 '+esc(SET.ghLast):'아직 안 함'}</small></h2>
   <p class="mute" style="margin:0 0 10px;font-size:13px">${esc(ghRepo())} 저장소의 <b>${esc(ghDir())}</b> 폴더에 날짜별 파일로 저장돼요.</p>
+  <div class="tkv"><span class="lb2" style="margin:0">내 토큰</span><code id="tkV">${ghShow?esc(ghTok()):esc(ghTok().slice(0,11))+'••••••••'+esc(ghTok().slice(-4))}</code><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn s grow" data-a="ghShow">${ghShow?'가리기':'토큰 보기'}</button><button class="btn s grow" data-a="ghCopy">복사</button></div><p class="mute" style="font-size:12px;margin:6px 0 0">다른 기기(앱·브라우저)에 같은 토큰을 붙여 넣을 때 써요. 다른 사람이나 채팅에는 보내지 마세요.</p></div>
   ${SET.ghTokDate?`<div class="tkd"><span>토큰 저장일 <b>${esc(SET.ghTokDate.replace(/-/g,'.'))}</b></span><span>만료 예정 <b>${esc((SET.ghTokExp||'').replace(/-/g,'.'))}</b>${SET.ghTokExp&&(P(SET.ghTokExp)-P(TODAY()))/864e5<=14?' <i>곧 만료</i>':''}</span></div>`:''}
   <button class="btn w" data-a="ghUp" ${ghBusy?'disabled':''}>${ghBusy?'올리는 중…':'GitHub에 백업하기'}</button>
   <button class="btn g w" style="margin-top:8px" data-a="ghDown">GitHub에서 최근 백업 불러오기</button>
@@ -1626,6 +1629,8 @@ document.addEventListener('click',ev=>{
  case'mockEdit':mockForm(S.mocks[v]);break;
  case'mockSave':put('mocks',{id:$('#kId').value,date:$('#kDt').value||TODAY(),edu:$('#kE').value,a:$('#kA').value,b:$('#kB').value,memo:$('#kM').value});closeSheet();break;
  case'mockDel':twoTap('mk'+v,b,()=>{del('mocks',v);closeSheet()});break;
+ case'ghShow':ghShow=!ghShow;render(true);if(ghShow)setTimeout(()=>{ghShow=false;if(tab==='more')render(true)},30000);break;
+ case'ghCopy':{const t=ghTok();if(!t)break;const done=()=>toast('토큰을 복사했어요');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done).catch(()=>{ghShow=true;render(true);toast('길게 눌러 직접 복사해 주세요')});else{ghShow=true;render(true);toast('길게 눌러 직접 복사해 주세요')}break}
  case'setSat':SET.sat=v==='1';saveSet();break;
  case'setPal':SET.pal=v;applyPal();saveSet();break;
  case'setOpen':setK=setK===v?null:v;render(true);break;
