@@ -24,6 +24,26 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--lav);outline-offset:2px}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.pp{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:22px 14px 12px;margin:14px 0;box-shadow:0 6px 0 var(--pinkS);background-image:radial-gradient(var(--line) 1px,transparent 1.2px);background-size:14px 14px}
+.pp .rings{position:absolute;top:-9px;left:22px;right:22px;display:flex;justify-content:space-between}.pp .rings i{width:10px;height:18px;border-radius:6px;background:var(--bg);border:2px solid var(--lav)}
+.pp .lb{display:block;font:11px Jua,sans-serif;letter-spacing:.12em;color:var(--hot);margin-bottom:2px}
+.pp-h{display:flex;gap:10px;align-items:stretch;padding-bottom:10px;border-bottom:2px dashed var(--pinkS)}
+.pp-date{flex:1}.pdv{background:none;border:0;padding:0 2px;color:var(--ink);font-size:22px;display:flex;align-items:center;gap:6px;cursor:pointer}.pdv b{font-weight:400}
+.pa{width:30px;height:30px;border-radius:10px;border:0;background:var(--pinkS);display:grid;place-items:center;cursor:pointer}.pa svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pp-dd{background:var(--hot);color:#fff;border-radius:16px;padding:8px 12px;text-align:center;min-width:92px;display:flex;flex-direction:column;justify-content:center}.pp-dd .lb{color:#ffe4eb}.pp-dd b{font-weight:400;font-size:26px;line-height:1.1}
+.pp-r{padding:8px 0;border-bottom:2px dashed var(--pinkS)}.pg2{margin:0;font-size:15px}
+.pp-st{display:flex;gap:14px;align-items:center}.pp-st .big{font-weight:400;font-size:28px;line-height:1}.pp-st small{font-size:14px;margin-left:1px}
+.pp-body{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;padding-top:8px}
+.pp-tt .grid{display:grid;grid-template-columns:18px repeat(6,1fr);border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.pp-tt .gh{font:10px/15px Jua;text-align:center;color:var(--mute);background:var(--pinkS);border-top:1px solid var(--line)}.pp-tt .gh.on{background:var(--hot);color:#fff}
+.pp-tt .grid i{height:15px;border-top:1px solid var(--line);border-left:1px dotted var(--line)}.pp-tt .grid i:nth-child(7n+4){border-left:1px solid var(--line)}.pp-tt .grid i.nw{box-shadow:inset 0 0 0 2px var(--hot)}
+.pi{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px dotted var(--line)}.pi .pd{width:8px;height:8px;border-radius:50%;flex:none}
+.pi .px{flex:1;background:none;border:0;padding:0;text-align:left;color:var(--ink);cursor:pointer;display:flex;flex-direction:column}
+.pi .pt{font-size:11px;color:var(--mute)}.pi .pt em{font-style:normal;color:#fff;background:var(--hot);border-radius:6px;padding:0 5px;font-size:10px}.pi .pn{font-size:14px;line-height:1.35}.pi .pc{font-size:11px;color:var(--hot)}
+.pi.st-done .pn{text-decoration:line-through;text-decoration-color:var(--hot);color:var(--mute)}.pi.st-skip .pn{color:var(--mute)}.pi.brk .pn,.pi.evr .pn{color:var(--mute)}.pi.now{background:var(--pinkS);border-radius:8px;padding-left:4px}
+.pi .ck2{width:30px;height:30px;flex:none}
+.padd{background:none;border:1.5px dashed var(--pink);color:var(--hot);border-radius:10px;width:100%;padding:7px;margin-top:8px;font:14px Jua;cursor:pointer}
+.pp-ph{border-bottom:0;border-top:2px dashed var(--pinkS);margin-top:10px}.pp-tools{justify-content:flex-end;gap:14px;font-size:13px}
 </style>
 </head>
 <body>
@@ -83,7 +103,8 @@ label.f{display:block;margin:10px 0 4px;font-size:14px;color:var(--mute)}
 .ddb{background:var(--hot);color:#fff;border-radius:20px;padding:8px 14px;display:flex;flex-direction:column;justify-content:center;min-width:104px}
 .ddb b{font-family:Jua;font-weight:400;font-size:34px;line-height:1.05}.ddb span{font-size:12px;opacity:.9}
 .phb{background:var(--pinkS);border-radius:20px;padding:10px 14px}
-.phb .track{margin-top:8px;gap:3px}.phb .track div{height:8px;padding:0;border-radius:9px;flex:1;opacity:1;background:var(--card)}
+.phb .track,.pp .track{margin-top:8px;gap:3px}
+.pp .track div{height:8px;padding:0;border-radius:9px;flex:1;opacity:1;background:var(--off)}.pp .track div.past{background:var(--pink)}.pp .track div.on{background:var(--hot)}.phb .track div{height:8px;padding:0;border-radius:9px;flex:1;opacity:1;background:var(--card)}
 .phb .track div.past{background:var(--pink)}.phb .track div.on{background:var(--hot)}
 .qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:4px}
 .qa button{border:0;border-radius:18px;background:var(--card);min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;padding:6px 2px}
@@ -673,6 +694,73 @@ const LVN=['','모름','어려움','보통','잘 앎','완벽'];const lvc=l=>l>=
 
 const CHK='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
 const QI={log:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/>',past:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/>',ev:'<rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>',todo:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>'};
+function rPlanner(t){
+ const T0=TODAY(),it=t===T0,d=P(t),wd=d.getDay(),ph=curPh(t),p=phases(),pi=Math.max(0,Math.min(4,ph)),inP=ph<=4;
+ const dd=Math.round((P(SET.exam)-P(T0))/864e5);
+ const favs=Object.values(S.quotes).filter(q=>q.fav).sort((a,b)=>(a.favAt||'')<(b.favAt||'')?1:-1),fq=favs[qIdx%Math.max(1,favs.length)];
+ const pl=plan(t),has=S.plans[t],evs=evRows(t),rest=pl.rest&&!has;
+ const dp=rest?{rows:[],timer:null}:dayPlan(t),tmr=dp.timer;
+ const rows=[...dp.rows,...evs].sort((a,b)=>(a.s||'99')<(b.s||'99')?-1:(a.s||'99')>(b.s||'99')?1:0);
+ const st=dp.rows.filter(r=>!brk(r)),dn=st.filter(r=>r.st==='done').length;
+ const planM=st.reduce((a,r)=>a+durMin(r),0),doneM=mins(t),pct=planM?Math.min(100,Math.round(doneM/planM*100)):0;
+ const now=new Date(),nM=now.getHours()*60+now.getMinutes();
+ const isN=r=>{if(!it||!r.s||!r.e)return false;const[a,b]=r.s.split(':').map(Number),[c,e]=r.e.split(':').map(Number);return nM>=a*60+b&&nM<c*60+e};
+ const tm=s=>{const[a,b]=s.split(':').map(Number);return a*60+b};
+ // time table grid
+ let h0=6,h1=24;rows.forEach(r=>{if(r.s)h0=Math.min(h0,Math.floor(tm(r.s)/60));if(r.e)h1=Math.max(h1,Math.ceil(tm(r.e)/60))});h1=Math.min(h1,24);
+ const cell=m=>{const r=rows.find(r=>r.s&&r.e&&tm(r.s)<=m&&m<tm(r.e));if(!r)return '';const k=slotIc(r);
+  if(r.ev)return 'background:repeating-linear-gradient(45deg,var(--off) 0 3px,transparent 3px 6px)';
+  if(brk(r))return 'background:var(--peachS)';
+  if(r.st==='done')return `background:${SIC[k][1]};opacity:.8`;
+  if(r.st==='skip')return 'background:var(--off)';
+  return `background:${SIC[k][0]}`};
+ let grid='';for(let h=h0;h<h1;h++){grid+=`<div class="gh ${it&&now.getHours()===h?'on':''}">${h>12?h-12:h}</div>`;for(let i=0;i<6;i++){const m=h*60+i*10;grid+=`<i style="${cell(m)}" class="${it&&nM>=m&&nM<m+10?'nw':''}"></i>`}}
+ const item=r=>{const b=brk(r),run=tmr&&tmr.i===r.id,k=slotIc(r),n=isN(r);const chips=[r.min&&!b?`${r.min}분`:'',r.pg?`${r.pg}쪽`:'',r.q?`${r.q}문항`:''].filter(Boolean);
+  return `<div class="pi st-${r.st||'no'} ${b?'brk':''} ${r.ev?'evr':''} ${n?'now':''}">
+   <span class="pd" style="background:${r.ev?'var(--hot)':SIC[k][1]}"></span>
+   <button class="px" data-a="${r.ev?'evEdit':'slotEdit'}" data-v="${esc(r.ev||r.id)}"><span class="pt">${r.s?esc(r.s):esc(r.lab||'')}${r.e?'–'+esc(r.e):''}${n?' <em>지금</em>':''}${r.ev?' · 일정':''}</span><span class="pn">${esc(r.text)}</span>${chips.length?`<span class="pc">${chips.join(' · ')}</span>`:''}</button>
+   ${b||r.ev?'':`${run?tmBtn(r,run,tmr):''}<button class="ck2 ${r.st||''}" data-a="slotSt" data-v="${esc(r.id)}" aria-label="완료 상태 바꾸기">${r.st==='done'?'<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg>':r.st==='skip'?'<svg viewBox="0 0 24 24"><path d="M7 12h10"/></svg>':''}</button>`}
+  </div>`};
+ const goal=favs.length?(()=>{const[e1]=qEmo(fq.text);return `<span class="te">${e1}</span> ${esc(fq.text)}`})():`<span class="mute">달력에서 좋아하는 문장에 하트를 누르면 여기 적혀요</span>`;
+ const yy=d.getFullYear(),mo=pad(d.getMonth()+1),da=pad(d.getDate());
+ return `
+ ${it?'':`<div class="todayw"><button class="todayb" data-a="dToday" aria-label="오늘로 돌아가기">${SUN}<span>오늘로 돌아가기</span></button></div>`}
+ <section class="pp">
+  <div class="rings" aria-hidden="true">${'<i></i>'.repeat(9)}</div>
+  <div class="pp-h">
+   <div class="pp-date">
+    <span class="lb">DATE</span>
+    <div class="row" style="flex-wrap:nowrap;gap:4px">
+     <button class="pa" data-a="dMove" data-v="-1" aria-label="이전 날"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+     <button class="pdv" data-a="pkOpen" aria-label="날짜 고르기"><b class="j">${yy}.${mo}.${da}</b> <i class="wd w${wd}">${DOW[wd]}</i></button>
+     <button class="pa" data-a="dMove" data-v="1" aria-label="다음 날"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button>
+    </div>
+    <span class="mute" style="font-size:12px">${it?'<span class="star">★</span> 오늘':(()=>{const g=Math.round((P(t)-P(T0))/864e5);return g<0?(-g)+'일 전':g+'일 후'})()}</span>
+   </div>
+   <div class="pp-dd"><span class="lb">D-DAY</span><b class="j">${dd>0?'D-'+dd:dd===0?'D-DAY':'끝'}</b></div>
+  </div>
+  <div class="pp-r"><span class="lb">TODAY'S GOAL</span><p class="pg2">${goal}</p></div>
+  <div class="pp-r pp-st">
+   <div><span class="lb">STUDY TIME</span><b class="j big">${Math.floor(doneM/60)}<small>H</small> ${pad(doneM%60)}<small>M</small></b></div>
+   <div class="grow"><div class="row mute" style="justify-content:space-between;font-size:12px"><span>계획 ${fh(planM)} · 완료 ${dn}/${st.length}</span><b class="j" style="font-weight:400;color:var(--hot)">${pct}%</b></div><div class="bar" style="height:9px"><i style="width:${pct}%"></i></div></div>
+  </div>
+  <div class="pp-body">
+   <div class="pp-todo">
+    <span class="lb">TO DO LIST</span>
+    ${rest&&!rows.length?`<div class="rest" style="padding:10px 0">${face(4,34)}<div style="font-size:14px">${esc(pl.msg)}</div></div>`:rows.map(item).join('')}
+    <button class="padd" data-a="slotAdd">+ 할 일 추가</button>
+   </div>
+   <div class="pp-tt"><span class="lb">TIME TABLE</span><div class="grid">${grid}</div></div>
+  </div>
+  ${pl.ev&&pl.ev.filter(e=>!e.ts).length?`<div class="note" style="margin:8px 0 0">오늘 일정: ${pl.ev.filter(e=>!e.ts).map(e=>esc(e.title)+' ('+IMP[e.imp][0]+')').join(', ')}</div>`:''}
+  <div class="pp-r pp-ph">
+   <span class="lb">PERIOD</span>
+   <div class="row" style="justify-content:space-between;gap:6px"><b class="j" style="font-weight:400">${ph<0?'곧 '+esc(p[0].n)+' 시작':ph>4?'시험 완료':esc(p[ph].n)} <span class="phd">${ph>=0&&ph<=4?`(${md(p[ph].s).replace(/\(.\)/,'')}–${md(p[ph].e).replace(/\(.\)/,'')})`:ph<0?`(${md(p[0].s).replace(/\(.\)/,'')}부터)`:''}</span></b>${inP?`<span class="mute" style="font-size:12px">기간 체크 ${(()=>{const a=todos(pi);return a.length?Math.round(a.filter(x=>x.done).length/a.length*100):0})()}%</span>`:''}</div>
+   <div class="track">${p.map((x,i)=>`<div class="${i===ph?'on':i<ph?'past':''}"></div>`).join('')}</div>
+  </div>
+  <div class="row pp-tools"><button class="lnk" data-a="planMenu">시간표 설정</button><button class="lnk" data-a="resetAsk" data-v="${t}">기록 초기화</button></div>
+ </section>`;
+}
 function rHome(){
  const t=vd(),T0=TODAY(),ph=curPh(t),p=phases(),w=week(t);
  const dd=Math.round((P(SET.exam)-P(T0))/864e5);
@@ -685,24 +773,9 @@ function rHome(){
  const favs=Object.values(S.quotes).filter(q=>q.fav).sort((a,b)=>(a.favAt||'')<(b.favAt||'')?1:-1),fq=favs[qIdx%Math.max(1,favs.length)];
  const it=t===T0;
  return `
- ${it?'':`<div class="todayw"><button class="todayb" data-a="dToday" aria-label="오늘로 돌아가기">${SUN}<span>오늘로 돌아가기</span></button></div>`}
- <div class="dbar">${(()=>{const d=P(t),wd=d.getDay(),g=Math.round((P(t)-P(T0))/864e5);return `<button class="dar l" data-a="dMove" data-v="-1" aria-label="이전 날"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button>
-  <button class="dcard" data-a="pkOpen" aria-label="날짜 고르기">
-   <svg class="mcal" viewBox="0 0 44 46" aria-hidden="true"><rect x="3" y="6" width="38" height="37" rx="9" fill="var(--card)" stroke="var(--pink)" stroke-width="2"/><path d="M3 15a9 9 0 0 1 9-9h20a9 9 0 0 1 9 9v2H3z" fill="var(--hot)"/><rect x="12" y="2" width="4" height="9" rx="2" fill="var(--lav)"/><rect x="28" y="2" width="4" height="9" rx="2" fill="var(--lav)"/><text x="22" y="36" text-anchor="middle" font-family="Jua" font-size="17" fill="var(--ink)">${d.getDate()}</text></svg>
-   <span class="dtx"><b class="j">${d.getMonth()+1}월 ${d.getDate()}일 <i class="wd w${wd}">${DOW[wd]}</i></b><span class="mute">${it?'<span class="star">★</span> 오늘이에요':(g<0?(-g)+'일 전':g+'일 후')} · 눌러서 날짜 고르기</span></span>
-  </button>
-  <button class="dar r" data-a="dMove" data-v="1" aria-label="다음 날"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button>`})()}</div>
- ${favs.length?(()=>{const[e1,e2]=qEmo(fq.text);return `<p class="tq"><span class="te">${e1}</span> ${esc(fq.text)}</p>`})():''}
- <section class="sum">
-  <div class="ddb"><span>시험까지</span><b>${dd>0?'D-'+dd:dd===0?'D-DAY':'완료'}</b></div>
-  <div class="phb">
-   <div class="row" style="justify-content:space-between"><b class="j" style="font-weight:400;font-size:19px">${ph<0?'곧 전환기 시작':ph>4?'시험 완료':esc(p[ph].n)}${ph>=0&&ph<=4?` <span class="phd">(${(()=>{const a=P(p[ph].s),b=P(p[ph].e);return `${a.getMonth()+1}/${a.getDate()}–${b.getMonth()+1}/${b.getDate()}`})()})</span>`:ph<0?` <span class="phd">(${(()=>{const a=P(p[0].s);return `${a.getMonth()+1}/${a.getDate()}부터`})()})</span>`:''}</b>${inP?`<span class="mute" style="font-size:13px">기간 체크 ${tdPct}%</span>`:''}</div>
-   <div class="track">${p.map((x,i)=>`<div class="${i===ph?'on':i<ph?'past':''}"></div>`).join('')}</div>
-  </div>
- </section>
- ${rCheck(t)}
- ${rToday(t,plan(t))}
+ ${rPlanner(t)}
  ${rPT(t)}
+ ${rCheck(t)}
  <section class="card">
   <h2>기간별 체크사항 (${inP?esc(p[pi].n):'완료'}) <small>${tdAll.length-tdOpen.length}/${tdAll.length}</small></h2>
   ${inP?loadCard(true):''}
