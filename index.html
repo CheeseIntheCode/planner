@@ -105,6 +105,7 @@ button{cursor:pointer}
 .evb{display:block;width:100%;font-size:9.5px;line-height:1.35;border-radius:4px;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:clip;color:#4b3f5c;text-align:left}.evb.k-pink{background:var(--pinkS)}.evb.k-peach{background:var(--peachS)}.evb.k-lav{background:var(--lavS)}.evb.k-but{background:var(--butS)}.evb.k-mint{background:var(--mintS)}.evb.k-hot{background:var(--pinkS)}
 .evm{font-size:9px;color:var(--mute);line-height:1}
 .cal button.h1 .evb,.cal button.h2 .evb,.cal button.h3 .evb,.cal button.h4 .evb{box-shadow:0 0 0 1px rgba(255,255,255,.7)}
+.tdt{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:auto;padding-bottom:5px;max-width:38px}.tdt i{width:6px;height:6px;border-radius:50%;border:1.2px solid var(--c);box-sizing:border-box}.tdt i.d{background:var(--c)}
 </style>
 </head>
 <body>
@@ -891,7 +892,6 @@ function calDay(ds){
  const sj=calSubj||lastSubj()||SUBJ[0],fut=ds>TODAY();
  return `<section class="card cday">
   <div class="row" style="flex-wrap:nowrap;gap:8px"><h2 class="grow" style="margin:0">${md(ds)}${ds===TODAY()?' <span class="tday" style="cursor:default">오늘</span>':''}</h2><button class="tday" data-a="calOpen" data-v="${ds}">플래너 ›</button></div>
-  <button class="padd" style="margin:6px 0 8px" data-a="evNew" data-v="${ds}">+ ${sd(ds)} 일정 추가</button>
   <p class="mute" style="margin:2px 0 8px;font-size:13px">${HOL[ds]?esc(HOL[ds])+' · ':''}${a>0?`공부 가능 ${Math.round(a*10)/10}시간`:'쉬는 날'} · 순공 <b class="j" style="font-weight:400;color:var(--ink)">${m>=60?Math.floor(m/60)+'시간 ':''}${m%60}분</b>${pq.pg||pq.q?` · ${pq.pg?pq.pg+'쪽':''} ${pq.q?pq.q+'문항':''}`:''}</p>
   ${ev.map(e=>`<div class="li"><span class="tag k-${KIND[e.kind]||'but'}"></span><div class="m"><b>${esc(e.title)}</b><span class="mute">${e.ts?esc(e.ts)+' · ':''}${esc(e.kind)} · ${IMP[e.imp]?IMP[e.imp][0]:''}</span></div><div class="act">${EDDL('evEdit','evDel',e.id)}</div></div>`).join('')}
   ${fut?'':`<div class="qr">
@@ -919,8 +919,9 @@ function rCal(){
   const cls=[m>=360?'h4':m>=180?'h3':m>=60?'h2':m>0?'h1':(HOL[ds]||(a===0&&ds>='2026-12-14'&&ds<=SET.exam&&P(ds).getDay()!==0))?'hol':'',ds===t?'today':'',P(ds).getDay()===0||HOL[ds]?'sun':''].join(' ');
   const bars=[...(HOL[ds]?[{t:HOL[ds],k:/설|추석/.test(HOL[ds])?'pink':'peach'}]:[]),...ev.map(e=>({t:e.title,k:KIND[e.kind]||'but'}))];
   const dots=[...(Object.values(S.quotes).some(q=>q.date===ds)?['hot']:[]),...(extraH(ds)?['xtra']:[])];
+  const pl0=plan(ds),trs=pl0.rest&&!S.plans[ds]?[]:dayPlan(ds).rows.filter(r=>!brk(r));
   const ckd=doneOn(ds).length,sel=ds===calSel;
-  {const pi0=curPh(ds);const sh=[pi0>=0&&pi0<=4?'inset 0 -4px 0 '+PHC[pi0]:'',ds===t?'inset 0 0 0 2px var(--hot)':'',sel?'0 0 0 2.5px var(--lav)':''].filter(Boolean).join(',');cells+=`<button class="${cls} ${sel?'sel':''}" data-a="day" data-v="${ds}" aria-label="${ds}" style="${sh?'box-shadow:'+sh:''}">${ckd?`<span class="cm" data-a="ckDay" data-v="${ds}" role="button" aria-label="체크 ${ckd}개 보기">${ckd}</span>`:''}${d}<span class="ch">${m>0?(m>=60?Math.round(m/6)/10+'h':m+'m'):''}</span>${bars.slice(0,2).map(x=>`<span class="evb k-${x.k}">${esc(x.t)}</span>`).join('')}${bars.length>2?`<span class="evm">+${bars.length-2}</span>`:''}${dots.length?`<span class="dots">${dots.map(c=>`<i class="k-${c}"></i>`).join('')}</span>`:''}</button>`;}
+  {const pi0=curPh(ds);const sh=[pi0>=0&&pi0<=4?'inset 0 -4px 0 '+PHC[pi0]:'',ds===t?'inset 0 0 0 2px var(--hot)':'',sel?'0 0 0 2.5px var(--lav)':''].filter(Boolean).join(',');cells+=`<button class="${cls} ${sel?'sel':''}" data-a="day" data-v="${ds}" aria-label="${ds}" style="${sh?'box-shadow:'+sh:''}">${ckd?`<span class="cm" data-a="ckDay" data-v="${ds}" role="button" aria-label="체크 ${ckd}개 보기">${ckd}</span>`:''}${d}<span class="ch">${m>0?(m>=60?Math.round(m/6)/10+'h':m+'m'):''}</span>${bars.slice(0,2).map(x=>`<span class="evb k-${x.k}">${esc(x.t)}</span>`).join('')}${bars.length>2?`<span class="evm">+${bars.length-2}</span>`:''}${trs.length?`<span class="tdt">${trs.slice(0,6).map(r=>`<i style="--c:${SIC[slotIc(r)][1]}" class="${r.st==='done'||+r.min>0?'d':''}"></i>`).join('')}</span>`:''}${dots.length?`<span class="dots">${dots.map(c=>`<i class="k-${c}"></i>`).join('')}</span>`:''}</button>`;}
  }
  const goals=Object.values(S.goals).filter(g=>g.month===ym),texts=goals.map(g=>g.text);
  const qs=Object.values(S.quotes).filter(q=>(q.date||'').startsWith(ym)).sort((a,b)=>a.date<b.date?1:-1);
@@ -930,7 +931,7 @@ function rCal(){
  <section class="card">
   <div class="row" style="margin-bottom:10px"><button class="btn s" data-a="calPrev" aria-label="이전 달">‹</button><h2 class="grow" style="justify-content:center;margin:0">${calY}년 ${calM+1}월</h2><button class="btn s" data-a="calNext" aria-label="다음 달">›</button></div>
   <div class="cal">${[...DOW].map((d,i)=>`<span class="hd" style="${i===0?'color:var(--hot)':''}">${d}</span>`).join('')}${cells}</div>
-  <details class="clg"><summary>색 안내</summary><div class="legend"><span><i class="k-mint"></i>공부 시간</span><span><i style="background:var(--off)"></i>쉬는 날</span><span><i class="k-peach"></i>공휴일</span><span><i class="k-pink"></i>명절</span><span><i class="k-lav"></i>가족행사</span><span><i class="k-but"></i>개인</span><span><i class="k-hot"></i>문장</span><span><i class="k-xtra"></i>추가 공부일</span><span><i class="cm0">2</i>체크한 개수</span></div><div class="mute" style="font-size:12px;margin-top:6px">칸 아래 색 줄 = 공부 기간</div>${phLegend()}</details>
+  <p class="mute" style="font-size:12px;margin:8px 0 0;text-align:center">날짜를 누르면 기록 · <b style="color:var(--hot);font-weight:400">한 번 더 누르면 일정 추가</b></p><details class="clg"><summary>색 안내</summary><div class="legend"><span><span class="tdt" style="display:inline-flex;margin:0;padding:0"><i class="d" style="--c:var(--hot)"></i><i style="--c:var(--hot)"></i></span>할 일 (채움 = 완료)</span><span><i class="k-mint"></i>공부 시간</span><span><i style="background:var(--off)"></i>쉬는 날</span><span><i class="k-peach"></i>공휴일</span><span><i class="k-pink"></i>명절</span><span><i class="k-lav"></i>가족행사</span><span><i class="k-but"></i>개인</span><span><i class="k-hot"></i>문장</span><span><i class="k-xtra"></i>추가 공부일</span><span><i class="cm0">2</i>체크한 개수</span></div><div class="mute" style="font-size:12px;margin-top:6px">칸 아래 색 줄 = 공부 기간</div>${phLegend()}</details>
  </section>
  ${calDay(calSel)}
  <details class="card qcard" ${qs.length?'':''}><summary><span class="grow">${calM+1}월의 좋아하는 문장</span><small class="mute">${qs.length}개</small><button class="tday" data-a="qNew" data-v="${ym===TODAY().slice(0,7)?TODAY():ym+'-01'}">+ 기록</button></summary>

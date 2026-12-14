@@ -1,5 +1,5 @@
 // 임용 플래너 서비스 워커: 새 버전이 있으면 받아 오고, 인터넷이 없을 때는 저장된 화면을 보여 줘요.
-const CACHE = 'imyong-planner-v29';
+const CACHE = 'imyong-planner-v30';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
