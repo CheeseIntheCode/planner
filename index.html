@@ -70,6 +70,12 @@ button{cursor:pointer}
 .its{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.its span{background:var(--mintS);border-radius:99px;padding:2px 4px 2px 10px;font-size:13px;display:flex;align-items:center;gap:2px}.its button{border:0;background:none;color:var(--mute);font-size:16px;width:24px;height:24px;cursor:pointer}
 .pqi{flex:1;display:flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:0 10px}.pqi span{font-size:13px;color:var(--mute);flex:none}.pqi input{border:0;background:none;min-height:40px;padding:0;width:100%}
 .cfs{display:flex;justify-content:space-between}.cfs button{border:0;background:none;border-radius:50%;padding:3px;opacity:.45;cursor:pointer}.cfs button.on{opacity:1;background:var(--pinkS)}
+.wkb{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px;text-align:center}.wkb .col{position:relative;height:84px;background:var(--off);border-radius:10px;overflow:hidden}.wkb .col.hol{opacity:.5}.wkb .col i{position:absolute;left:0;right:0;bottom:0;background:var(--hot);border-radius:8px 8px 0 0}.wkb .col i.tg{background:var(--pinkS)}.wkb span{font-size:12px;color:var(--mute)}.wkb span.td{color:var(--hot);font-family:Jua}.wkb small{display:block;font-size:10px;color:var(--ink);min-height:12px}
+.amap{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.amap button{border:0;border-radius:12px;padding:6px 4px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer;min-height:52px;justify-content:center}.amap button span{font-size:11px;line-height:1.2;text-align:center}.amap button b{font-weight:400;font-size:16px}.amap button.on{box-shadow:inset 0 0 0 2px var(--hot)}
+.kd>div{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dotted var(--line)}.kd>div:last-child{border:0}.kdd{font:13px Jua,sans-serif;color:var(--ink);border-radius:99px;text-align:center;padding:3px 0}.kd b{font-weight:400;font-size:15px}.kd .mute{font-size:12px}.kd .big .kdd{color:#fff}.kd .big b{font-family:Jua}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mgrid button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--ink);cursor:pointer}
+.pace{display:block;font-size:12px;color:var(--mute);margin-top:2px}.pace b{color:var(--hot);font-weight:400;font-family:Jua}
+.mch{width:100%;height:auto;margin:4px 0 6px}
 </style>
 </head>
 <body>
@@ -910,14 +916,76 @@ function reviewOf(ds){
  const ex=manMins(ds);if(ex)done.push({k:'추가 공부',t:'시간표에 없던 공부',info:ex+'분'});
  return{done,miss};
 }
+const RINGS=`<div class="rings" aria-hidden="true">${'<i></i>'.repeat(9)}</div>`;
+const studyDaysTo=(a,b)=>{let n=0;for(let d=a;d<=b;d=addD(d,1))if(avail(d)>0)n++;return n};
+// 마무리: 주간 회고
+function rWeekRev(ref){
+ const w=week(ref),mon=w.days[0].ds,sun=w.days[6].ds,mx=Math.max(60,...w.days.map(d=>Math.max(d.m,d.a*60*.8)));
+ const g={};w.days.forEach(d=>allItems(d.ds).forEach(i=>{g[i.s]=(g[i.s]||0)+(+i.m||0)}));
+ const gs=Object.entries(g).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),gt=gs.reduce((a,x)=>a+x[1],0)||1;
+ const miss=w.days.filter(d=>d.ds<=TODAY()).reduce((a,d)=>a+reviewOf(d.ds).miss.length,0);
+ const best=w.days.reduce((a,d)=>d.m>a.m?d:a,{m:0});
+ const wr=S.goals['wr-'+mon]||{};const pct=w.target?Math.min(100,Math.round(w.done/(w.target*60)*100)):0;
+ const COL=['var(--hot)','var(--lav)','var(--mint)','var(--but)','var(--peach)','#8fc3e8'];
+ return `<section class="pp">${RINGS}
+  <span class="lb">WEEKLY REVIEW</span>
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin:0;font-size:19px">${sd(mon)} – ${sd(sun)}</h2><span class="tday" style="cursor:default">${pct}% 달성</span></div>
+  <div class="wkb">${w.days.map(d=>`<div><div class="col ${d.hol?'hol':''}"><i style="height:${d.a*60*.8/mx*100}%" class="tg"></i><i style="height:${d.m/mx*100}%"></i></div><span class="${d.ds===TODAY()?'td':''}">${DOW[P(d.ds).getDay()]}</span><small>${d.m?Math.round(d.m/6)/10:''}</small></div>`).join('')}</div>
+  <div class="mst" style="margin-top:6px"><div><b class="j">${fh(w.done)}</b><span>공부함</span></div><div><b class="j">${Math.round(w.target*10)/10}h</b><span>목표</span></div><div><b class="j">${best.m?DOW[P(best.ds).getDay()]:'—'}</b><span>최고의 날</span></div><div><b class="j">${miss}개</b><span>못 한 일</span></div></div>
+  ${gs.length?`<div class="sbar" style="margin-top:10px;height:12px">${gs.map(([k,m],i)=>`<i style="width:${m/gt*100}%;background:${COL[i%6]}"></i>`).join('')}</div><div class="slg">${gs.map(([k,m],i)=>`<span style="--c:${COL[i%6]}">${esc(k)} ${fh(m)}</span>`).join('')}</div>`:''}
+  <label class="f" for="wrN" style="margin-top:10px">이번 주 돌아보기 · 다음 주 다짐</label>
+  <textarea id="wrN" data-wr="${mon}" placeholder="잘된 과목, 밀린 부분, 다음 주에 바꿀 것">${esc(wr.text||'')}</textarea>
+ </section>`;
+}
+// 기출 대시보드
+function rPastHead(){
+ const t=TODAY(),all=Object.values(S.units),now=all.filter(q=>{const d=dueOf(q);return d&&d<=t}).length;
+ const av=all.length?Math.round(all.reduce((a,q)=>a+lastLv(q),0)/all.length*10)/10:0;
+ const mon=addD(t,-((P(t).getDay()+6)%7)),wk=all.reduce((a,q)=>a+(q.att||[]).filter(x=>x.d>=mon).length,0);
+ const cells=AREA.map(a=>{const qs=all.filter(q=>q.area===a);const v=qs.length?qs.reduce((x,q)=>x+lastLv(q),0)/qs.length:0;return{a,n:qs.length,v}});
+ const bg=v=>v===0?'var(--off)':v<2?'var(--pinkS)':v<3?'var(--peachS)':v<4?'var(--butS)':v<4.5?'var(--mintS)':'var(--mint)';
+ return `<section class="pp">${RINGS}
+  <span class="lb">PAST EXAM</span>
+  <div class="mst" style="border:0;padding:0 0 8px"><div><b class="j">${all.length}</b><span>기록 단원</span></div><div><b class="j" style="${now?'color:var(--hot)':''}">${now}</b><span>오늘 복습</span></div><div><b class="j">${av||'—'}</b><span>평균 이해도</span></div><div><b class="j">${wk}</b><span>이번 주 풀이</span></div></div>
+  <span class="lb">영역 지도 · 눌러서 모아 보기</span>
+  <div class="amap">${cells.map(c=>`<button data-a="pastF" data-v="${c.n?esc(c.a):''}" style="background:${bg(c.v)}" class="${pastF===c.a?'on':''}"><span>${esc(c.a)}</span><b class="j">${c.n?Math.round(c.v*10)/10:'·'}</b></button>`).join('')}</div>
+  <div class="ttlg" style="justify-content:flex-start;margin-top:6px"><span><i style="background:var(--pinkS)"></i>1~2 약함</span><span><i style="background:var(--butS)"></i>3 보통</span><span><i style="background:var(--mint)"></i>5 완벽</span><span><i style="background:var(--off)"></i>기록 없음</span></div>
+  <button class="padd" data-a="pastNew">+ 오늘 푼 단원 기록</button>
+ </section>`;
+}
+// 일정: 주요 날짜 카운트다운
+function rEvHead(){
+ const t=TODAY(),p=phases();
+ const ms=[{d:SET.workEnd,n:'학교 근무 마지막 날',c:'var(--lav)'},...p.map((x,i)=>({d:x.s,n:x.n+' 시작',c:PHC[i]})),...Object.values(S.events).filter(e=>e.start&&e.kind==='시험').map(e=>({d:e.start,n:e.title,c:'var(--hot)'})),{d:SET.exam,n:'1차 시험',c:'var(--hot)',big:1}].filter(x=>x.d&&x.d>=t).sort((a,b)=>a.d<b.d?-1:1).slice(0,5);
+ return `<section class="pp">${RINGS}
+  <span class="lb">KEY DATES</span>
+  <div class="kd">${ms.map(x=>{const dd=Math.round((P(x.d)-P(t))/864e5);return `<div class="${x.big?'big':''}"><span class="kdd" style="background:${x.c}">${dd?'D-'+dd:'D-DAY'}</span><b>${esc(x.n)}</b><span class="mute">${md(x.d)}</span></div>`}).join('')}</div>
+ </section>`;
+}
+// 더보기: 메뉴 + 기본서 페이스
+function rMoreHead(){
+ const M=[['todo','기간별 체크','brain'],['m-guide','학습 가이드','book'],['m-book','기본서 진도','note'],['m-mock','모의고사','pen'],['m-set','설정','star'],['m-gh','GitHub 백업','code']];
+ return `<section class="pp">${RINGS}<span class="lb">MENU</span><div class="mgrid">${M.map(([h,n,k])=>`<button data-a="${h==='todo'?'todoAll':'jump'}" data-v="${h}"><span class="sic" style="background:${SIC[k][0]};color:${SIC[k][1]}"><svg viewBox="0 0 24 24">${SI[k]}</svg></span>${n}</button>`).join('')}</div></section>`;
+}
+function bookPace(l){
+ const t=TODAY(),ph=curPh(t),p=phases();if(ph<0||ph>4||!l.total)return '';
+ const left=Math.max(0,(+l.total||0)-(+l.done||0)),days=studyDaysTo(t,p[ph].e);if(!left)return '';
+ return `<span class="pace">${esc(p[ph].n)} 끝(${sd(p[ph].e)})까지 하루 <b>${Math.ceil(left/Math.max(1,days))}${esc(l.unit||'쪽')}</b> · 공부일 ${days}일</span>`;
+}
+function mockChart(mk){
+ if(mk.length<2)return '';const W=300,H=90,mx=100,xs=i=>10+i*(W-20)/(mk.length-1),ys=v=>H-10-v/mx*(H-20);
+ const tt=m=>(+m.edu||0)+(+m.a||0)+(+m.b||0);
+ return `<svg viewBox="0 0 ${W} ${H}" class="mch" aria-label="점수 변화">${[25,50,75].map(v=>`<line x1="0" x2="${W}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)" stroke-dasharray="3 3"/>`).join('')}<polyline fill="none" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round" points="${mk.map((m,i)=>xs(i)+','+ys(tt(m))).join(' ')}"/>${mk.map((m,i)=>`<circle cx="${xs(i)}" cy="${ys(tt(m))}" r="4" fill="var(--card)" stroke="var(--hot)" stroke-width="2"/><text x="${xs(i)}" y="${ys(tt(m))-8}" text-anchor="middle" font-size="10" fill="var(--ink)">${tt(m)}</text>`).join('')}</svg>`;
+}
 function rLog(){
  if(!draft)loadDraft(TODAY());
  const d=draft,ex=!!S.logs[d.date];
  const dates=[...new Set([...Object.keys(S.logs),...Object.keys(S.plans).filter(k=>planItems(k).length)])].sort().reverse().slice(0,10);
  const pi=planItems(d.date),pt=pi.reduce((a,i)=>a+i.m,0);
  return `
- <section class="card">
-  <h2>${d.date===TODAY()?'오늘':md(d.date)} 마무리 <small>${ex?'저장된 기록 수정 중':'새 기록'}</small></h2>
+ <section class="pp">${RINGS}
+  <span class="lb">DAILY REVIEW</span>
+  <h2 style="margin:0 0 4px;font-size:19px">${d.date===TODAY()?'오늘':md(d.date)} 마무리 <small>${ex?'저장된 기록 수정 중':'새 기록'}</small></h2>
   <label class="f" for="lDate">날짜</label><input type="date" id="lDate" data-f="date" value="${d.date}">
   ${(()=>{const rv=reviewOf(d.date);return `<div class="rv"><div class="rvh"><b class="j">한 일</b><span>${rv.done.length}</span></div>${rv.done.length?rv.done.map(x=>`<div class="rvi ok"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg><span class="grow">${esc(x.t)}${x.info?`<small>${esc(x.info)}</small>`:''}</span><i>${esc(x.k)}</i></div>`).join(''):'<p class="mute" style="margin:4px 0">아직 없어요.</p>'}</div>
   <div class="rv miss"><div class="rvh"><b class="j">못 한 일</b><span>${rv.miss.length}</span></div>${rv.miss.length?rv.miss.map(x=>`<div class="rvi no"><svg viewBox="0 0 24 24"><path d="M7 12h10"/></svg><span class="grow">${esc(x.t)}${x.skip?'<small>못 함으로 표시</small>':''}</span>${x.k==='시간표'&&x.id?`<button class="mini" style="background:var(--lavS)" data-a="carry" data-v="${esc(x.id)}">내일로</button>`:`<i>${esc(x.k)}</i>`}</div>`).join(''):'<p class="mute" style="margin:4px 0">다 해냈어요!</p>'}</div>`})()}
@@ -935,6 +1003,7 @@ function rLog(){
   <label class="f" for="lNote">한 줄 회고</label><textarea id="lNote" data-f="note" placeholder="오늘 잘한 점, 막힌 부분">${esc(d.note)}</textarea>
   <div class="row" style="margin-top:12px"><button class="btn grow" data-a="logSave">저장하기</button><button class="btn g" data-a="resetAsk" data-v="${d.date}">초기화</button></div>
  </section>
+ ${rWeekRev(d.date)}
  <section class="card">
   <h2>최근 기록</h2>
   ${dates.length?dates.map(ds=>{const l=S.logs[ds]||{date:ds,place:''};return `<div class="li"><span>${l.cond?face(l.cond,34):'<span style="display:inline-block;width:34px"></span>'}</span><div class="m"><b>${md(ds)} · ${fh(mins(ds))}</b><span class="mute">${esc(allItems(ds).map(i=>i.s).join(', '))}${l.place?' · '+esc(l.place):''}${dayPQ(ds).pg?` · ${dayPQ(ds).pg}쪽`:''}${dayPQ(ds).q?` · 기출 ${dayPQ(ds).q}문항`:''}</span>${l.note?`<div style="font-size:14px">${esc(l.note)}</div>`:''}</div><div class="act">${EDDL('logOn','dayReset',ds)}</div></div>`}).join(''):'<p class="mute">아직 기록이 없어요. 오늘 첫 기록을 남겨 보세요!</p>'}
@@ -951,6 +1020,7 @@ function rEv(){
  if(evView==='und'){const l=all.filter(e=>!e.start);body=(l.length?l.map(item).join(''):'<p class="mute">날짜 미정 일정이 없어요. 아직 날짜가 안 정해진 일은 여기에 먼저 적어 두세요.</p>')+`<button class="btn s w" style="margin-top:10px" data-a="evRec">+ 시험 관련 미정 일정 담기</button>`}
  if(evView==='hol'){body=Object.entries(HOL).filter(([d])=>d>=t).map(([d,n])=>`<div class="li"><span class="tag k-${/설|추석/.test(n)?'pink':'peach'}"></span><div class="m"><b>${esc(n)}</b><span class="mute">${md(d)}${[0,6].includes(P(d).getDay())?'':' · 평일 공부에서 빠져요'}</span></div></div>`).join('')}
  return `
+ ${rEvHead()}
  <section class="card">
   <h2>일정 관리</h2>
   <div class="seg">${[['up',(P(t).getMonth()+1)+'월 일정'],['und','날짜 미정'],['hol','공휴일']].map(([k,v])=>`<button class="${evView===k?'on':''}" data-a="evView" data-v="${k}">${v}</button>`).join('')}</div>
@@ -985,6 +1055,7 @@ function rPast(){
  const dots=q=>`<span class="att">${(q.att||[]).slice(-6).map(x=>`<i class="${lvc(lvOf(x))}">${lvOf(x)}</i>`).join('')}</span>`;
  const last=q=>(q.att||[]).slice(-1)[0]||{};
  return `
+ ${rPastHead()}
  ${rDrive()}
  <section class="card" style="${now.length?'background:var(--butS);border:0':''}">
   <h2>다시 볼 단원 <small>${now.length}개</small></h2>
@@ -1022,15 +1093,16 @@ function rGuide(){
 function rMore(){
  const bk=Object.values(S.books),mk=Object.values(S.mocks).sort((a,b)=>a.date<b.date?-1:1);
  return `
- <div class="row scroll" style="flex-wrap:nowrap;margin-top:12px">${[['m-guide','학습 가이드'],['m-book','기본서 진도'],['m-mock','모의고사'],['m-set','설정'],['m-gh','GitHub 백업']].map(([h,n])=>`<button data-a="jump" data-v="${h}" class="chip j" style="border:0;padding:8px 14px;flex:none;min-height:38px">${n}</button>`).join('')}</div>
+ ${rMoreHead()}
  ${rGuide()}
  <section class="card" id="m-book">
   <h2>기본서 진도 <small>${bk.length}권</small></h2>
-  ${bk.length?bk.map(l=>{const pct=l.total?Math.min(100,l.done/l.total*100):0,u=l.unit||'쪽';return `<div class="li" style="flex-wrap:wrap"><div class="m"><b>${esc(l.name)}</b><span class="mute">${l.subject?esc(l.subject)+' · ':''}${+l.round||1}회독 · ${+l.done||0}/${+l.total||0}${esc(u)} · ${Math.round(pct)}%</span><div class="bar" style="margin-top:6px"><i style="width:${pct}%;background:var(--lav)"></i></div></div><div class="act">${pct>=100?`<button data-a="bookNext" data-v="${esc(l.id)}" style="background:var(--mint)">다음 회독</button>`:`<button data-a="bookInc" data-v="${esc(l.id)}" style="background:var(--lavS)">+${u==='쪽'?10:1}${esc(u)}</button>`}${EDDL('bookEdit','bookDel',l.id)}</div></div>`}).join(''):'<p class="mute">기본서가 정해지면 추가해 주세요. 전체 쪽수(또는 장 수)를 넣으면 회독 진도율이 계산돼요.</p>'}
+  ${bk.length?bk.map(l=>{const pct=l.total?Math.min(100,l.done/l.total*100):0,u=l.unit||'쪽';return `<div class="li" style="flex-wrap:wrap"><div class="m"><b>${esc(l.name)}</b><span class="mute">${l.subject?esc(l.subject)+' · ':''}${+l.round||1}회독 · ${+l.done||0}/${+l.total||0}${esc(u)} · ${Math.round(pct)}%</span>${bookPace(l)}<div class="bar" style="margin-top:6px"><i style="width:${pct}%;background:var(--lav)"></i></div></div><div class="act">${pct>=100?`<button data-a="bookNext" data-v="${esc(l.id)}" style="background:var(--mint)">다음 회독</button>`:`<button data-a="bookInc" data-v="${esc(l.id)}" style="background:var(--lavS)">+${u==='쪽'?10:1}${esc(u)}</button>`}${EDDL('bookEdit','bookDel',l.id)}</div></div>`}).join(''):'<p class="mute">기본서가 정해지면 추가해 주세요. 전체 쪽수(또는 장 수)를 넣으면 회독 진도율이 계산돼요.</p>'}
   <button class="btn w" style="margin-top:10px" data-a="bookNew">+ 기본서 추가</button>
  </section>
  <section class="card" id="m-mock">
   <h2>모의고사·논술 점수 <small>100점 만점</small></h2>
+  ${mockChart(mk)}
   ${mk.length?mk.map(m=>{const tt=(+m.edu||0)+(+m.a||0)+(+m.b||0);return `<div class="li"><div class="m"><b>${md(m.date)} · ${tt}점</b><span class="mute">교육학 ${+m.edu||0}/20 · 전공A ${+m.a||0}/40 · 전공B ${+m.b||0}/40</span><div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,tt)}%;background:var(--pink)"></i></div></div><div class="act">${EDDL('mockEdit','mockDel',m.id)}</div></div>`}).join(''):'<p class="mute">8월 이후 모의고사를 보기 시작하면 점수를 남겨 보세요.</p>'}
   <button class="btn w" style="margin-top:10px" data-a="mockNew">+ 점수 기록</button>
  </section>
@@ -1389,6 +1461,7 @@ document.addEventListener('change',ev=>{
   openSheet(`<h3>백업 불러오기</h3><p style="margin:0 0 10px">${d.at?md(String(d.at).slice(0,10))+'에 만든 ':''}백업 파일의 ${n}개 항목을 지금 기록에 합쳐요. 같은 항목은 백업 내용으로 바뀌고, 백업에 없는 지금 기록은 그대로 남아요.</p><div class="row"><button class="btn grow" data-a="bakGo">불러오기</button><button class="btn g grow" data-a="close">취소</button></div>`)});return}
  const el=ev.target;
  if(el.dataset.f==='date'&&el.value){const keep=S.logs[el.value]?null:draft;loadDraft(el.value);if(keep){draft={...keep,id:el.value,date:el.value}}render(true)}
+ if(el.dataset.wr){const id='wr-'+el.dataset.wr;put('goals',{...(S.goals[id]||{}),id,wr:1,week:el.dataset.wr,text:el.value});toast('이번 주 회고를 저장했어요');return}
  if(el.dataset.cpq&&calSel){const dp=dayPlan(calSel);dp[el.dataset.cpq]=Math.max(0,+el.value||0);savePlan(dp);toast('저장했어요');return}
  if(el.dataset.set){const k=el.dataset.set;if(!el.value)return;SET[k]=['exam','workEnd'].includes(k)?el.value:+el.value;saveSet()}
 });
