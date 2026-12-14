@@ -14,10 +14,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff7f2,#1f1a27);--card:light-dark(#ffffff,#2a2434);--ink:light-dark(#4b3f5c,#f3edfb);--mute:light-dark(#9a8ca9,#a99bbb);--line:light-dark(#f3e6ee,#3a3246);--pink:light-dark(#ffb6c9,#e08ea6);--pinkS:light-dark(#ffe4eb,#45303b);--mint:light-dark(#9edcc3,#6fb99c);--mintS:light-dark(#ddf5eb,#22392f);--lav:light-dark(#c8bbff,#9a8ae0);--lavS:light-dark(#eee9ff,#322b47);--but:light-dark(#ffe08c,#cfae55);--butS:light-dark(#fff5d2,#3b3322);--peach:light-dark(#ffc6a6,#d9946f);--peachS:light-dark(#ffede2,#42302a);--hot:light-dark(#ff7d9f,#ff8fae);--off:light-dark(#efeaf0,#2f2a36)}
+:root{color-scheme:light dark;--bg:light-dark(#fcf4fb,#211b2b);--card:light-dark(#ffffff,#2b2438);--ink:light-dark(#5a4872,#f3edfb);--mute:light-dark(#a796ba,#ab9dc0);--line:light-dark(#f1e4f4,#3b3249);--pink:light-dark(#ffbdd6,#e293b5);--pinkS:light-dark(#ffe8f2,#47303f);--mint:light-dark(#b6e5d6,#6fb99c);--mintS:light-dark(#e6f7f1,#22392f);--lav:light-dark(#cdb9ff,#9d88e6);--lavS:light-dark(#f2ecff,#342c4a);--but:light-dark(#ffe3a3,#cfae55);--butS:light-dark(#fff7e0,#3b3322);--peach:light-dark(#ffcbd8,#d98fa6);--peachS:light-dark(#fff0f4,#432f37);--hot:light-dark(#f57fb0,#ff94c0);--off:light-dark(#f4eef7,#302a3a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(light-dark(#efe2ff,#2c2440) 1.3px,transparent 1.5px) 0 0/24px 24px,linear-gradient(170deg,light-dark(#fff1f7,#211b2b),light-dark(#f3edff,#1f1a2b)) fixed;color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.j{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.15;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -44,8 +44,8 @@ button{cursor:pointer}
 .pi .ck2{width:30px;height:30px;flex:none}
 .padd{background:none;border:1.5px dashed var(--pink);color:var(--hot);border-radius:10px;width:100%;padding:7px;margin-top:8px;font:14px Jua;cursor:pointer}
 .pp-ph{border-bottom:0;border-top:2px dashed var(--pinkS);margin-top:10px}.pp-tools{justify-content:flex-end;gap:14px;font-size:13px}
-.hmini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px}.hm{background:var(--pinkS);border:0;border-radius:14px;padding:8px 4px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.hm:nth-child(2){background:var(--lavS)}.hm:nth-child(3){background:var(--mintS)}.hm .lb2{font-size:12px;color:var(--mute)}.hm b{font-weight:400;font-size:17px}.hm small{font-size:12px;color:var(--mute)}
-.pt3{position:relative;margin:14px 0;border-radius:22px;padding:14px;background:var(--mintS);border:1.5px solid var(--line);background-image:radial-gradient(color-mix(in srgb,var(--mint) 35%,transparent) 1px,transparent 1.3px);background-size:14px 14px;box-shadow:0 6px 0 color-mix(in srgb,var(--mint) 35%,transparent)}
+.hmini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px}.hm{background:var(--pinkS);border:0;border-radius:14px;padding:8px 4px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.hm:nth-child(2){background:var(--lavS)}.hm:nth-child(3){background:var(--peachS)}.hm .lb2{font-size:12px;color:var(--mute)}.hm b{font-weight:400;font-size:17px}.hm small{font-size:12px;color:var(--mute)}
+.pt3{position:relative;margin:14px 0;border-radius:22px;padding:14px;background:var(--lavS);border:1.5px solid var(--line);background-image:radial-gradient(color-mix(in srgb,var(--lav) 45%,transparent) 1px,transparent 1.3px);background-size:14px 14px;box-shadow:0 6px 0 color-mix(in srgb,var(--lav) 40%,transparent)}
 .pt3.run{background-color:var(--pinkS);box-shadow:0 6px 0 var(--pinkS)}
 .pt3 .lb{display:block;font:11px Jua,sans-serif;letter-spacing:.12em;color:var(--hot)}
 .pt3m{display:flex;align-items:center;gap:12px}.pt3m .grow{display:flex;flex-direction:column}
@@ -107,11 +107,13 @@ button{cursor:pointer}
 .cal button.h1 .evb,.cal button.h2 .evb,.cal button.h3 .evb,.cal button.h4 .evb{box-shadow:0 0 0 1px rgba(255,255,255,.7)}
 .tdt{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:auto;padding-bottom:5px;max-width:38px}.tdt i{width:6px;height:6px;border-radius:50%;border:1.2px solid var(--c);box-sizing:border-box}.tdt i.d{background:var(--c)}
 .stp{display:flex;gap:1px;width:calc(100% - 8px);height:9px;margin-top:auto;margin-bottom:8px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px var(--card)}.stp i{opacity:.42}.stp i.d{opacity:1}
+.cal.swl{animation:swl .25s ease}.cal.swr{animation:swr .25s ease}@keyframes swl{from{opacity:.3;transform:translateX(30px)}}@keyframes swr{from{opacity:.3;transform:translateX(-30px)}}@media (prefers-reduced-motion:reduce){.cal.swl,.cal.swr{animation:none}}
+.cal{touch-action:pan-y}
 </style>
 </head>
 <body>
 <style>
-.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 8px;display:flex;align-items:center;gap:10px}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,light-dark(#fdf2f9,#211b2b) 88%,transparent);backdrop-filter:blur(8px);padding:calc(10px + env(safe-area-inset-top)) 16px 8px;display:flex;align-items:center;gap:10px}
 .top h1{font-size:24px;flex:1}
 .chip{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:3px 10px;font-size:13px;background:var(--lavS)}
 .wrap{max-width:560px;margin:0 auto;padding:0 14px calc(100px + env(safe-area-inset-bottom))}
@@ -132,7 +134,7 @@ label.f{display:block;margin:10px 0 4px;font-size:14px;color:var(--mute)}
 .seg button.on{background:var(--card);font-family:Jua;box-shadow:0 1px 0 var(--line)}
 .bar{height:12px;border-radius:99px;background:var(--off);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;background:var(--mint)}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:15px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:linear-gradient(90deg,#f7a3c7,#b9a0f5);color:#fff;padding:10px 18px;border-radius:99px;box-shadow:0 6px 16px -6px rgba(150,110,200,.6);font-size:15px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 .note{background:var(--butS);border-radius:14px;padding:10px 12px;font-size:14px;margin:10px 0}
 </style>
@@ -252,9 +254,9 @@ label.f{display:block;margin:10px 0 4px;font-size:14px;color:var(--mute)}
 .tc{display:flex;gap:4px;flex-wrap:wrap}.tc i{font-style:normal;font-size:11px;background:var(--bg);border-radius:99px;padding:1px 7px;color:var(--mute)}
 .ts.st-done .tn{color:var(--mute);text-decoration:line-through}.ts.st-skip .tn{color:var(--mute)}
 .ts.brk{opacity:.75}.ts.brk .tn{color:var(--mute)}
-.ck2{width:34px;height:34px;border-radius:50%;border:2px solid var(--mint);background:transparent;display:flex;align-items:center;justify-content:center;padding:0}
+.ck2{width:34px;height:34px;border-radius:50%;border:2px solid var(--lav);background:transparent;display:flex;align-items:center;justify-content:center;padding:0}
 .ck2 svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
-.ck2.done{background:var(--mint);border-color:var(--mint)}.ck2.skip{border-color:var(--pink);background:var(--pink)}
+.ck2.done{background:var(--lav);border-color:var(--lav)}.ck2.skip{border-color:var(--pinkS);background:var(--pinkS)}
 .ts .tb{height:34px;border-radius:12px;padding:0 8px;font-size:12px}
 .tlink{border:0;background:none;text-align:left;padding:0;font:inherit;color:inherit;min-height:36px}
 .chev{width:18px;height:18px;flex:none;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -313,8 +315,8 @@ label.f{display:block;margin:10px 0 4px;font-size:14px;color:var(--mute)}
 .tl b.now{background:var(--hot);color:#fff}.tl .nowt{font-weight:700}.tl em{font-style:normal;font-family:Jua;color:var(--hot)}
 .ck{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
 .ck:last-child{border-bottom:0}
-.ck button.box{width:28px;height:28px;border-radius:9px;border:2px solid var(--mint);background:transparent;flex:none;display:flex;align-items:center;justify-content:center;padding:0}
-.ck.done button.box{background:var(--mint)}
+.ck button.box{width:28px;height:28px;border-radius:9px;border:2px solid var(--pink);background:transparent;flex:none;display:flex;align-items:center;justify-content:center;padding:0}
+.ck.done button.box{background:var(--pink);border-color:var(--pink)}
 .ck.done span.t{text-decoration:line-through;color:var(--mute)}
 .ck .x{margin-left:auto;border:0;background:transparent;color:var(--mute);min-width:36px;min-height:36px;font-size:18px}
 </style>
@@ -324,7 +326,7 @@ label.f{display:block;margin:10px 0 4px;font-size:14px;color:var(--mute)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .cal .hd{font-size:12px;color:var(--mute);padding:4px 0}
 .cal button{aspect-ratio:1/1.1;border:0;border-radius:12px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:5px 0 0;font-size:14px;gap:2px}
-.cal button.h1{background:var(--mintS)}.cal button.h2{background:color-mix(in srgb,var(--mint) 45%,var(--card))}.cal button.h3{background:var(--mint)}.cal button.h4{background:var(--lav)}
+.cal button.h1{background:#fff0f6}.cal button.h2{background:#ffdfec}.cal button.h3{background:#f1e2ff}.cal button.h4{background:#e1ceff}
 .cal button.hol{background:var(--off);color:var(--mute)}
 .cal button.today{box-shadow:inset 0 0 0 2px var(--hot);font-family:Jua}
 .cal button.sun{color:var(--hot)}
@@ -491,7 +493,7 @@ function pickSheet(){
 function dayNav(t){const it=t===TODAY();return `<div class="dnav"><button class="ib" data-a="dMove" data-v="-1" aria-label="이전 날"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="dpick" data-a="pkOpen"><b class="j">${it?'오늘 시간표':md(t)+' 시간표'}</b><span class="mute">${it?md(t)+' · ':''}눌러서 날짜 고르기</span></button><button class="ib" data-a="dMove" data-v="1" aria-label="다음 날"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>${it?'':`<button class="lnk" style="margin:-4px 0 8px" data-a="dToday">오늘로 돌아가기</button>`}`}
 const tmBtn=(r,run,tmr)=>`<button class="tb ${run?'run':''}" data-a="${run?'tStop':'tStart'}" data-v="${esc(r.id)}" aria-label="${run?'타이머 멈추기':'타이머 시작'}">${run?`<span id="tmr">${fmtT(Date.now()-Date.parse(tmr.start))}</span>`:'<svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>'}</button>`;
 const SI={book:'<path d="M12 6.5C10 5 7 4.6 3.8 5.2v13c3.2-.6 6.2-.2 8.2 1.3 2-1.5 5-1.9 8.2-1.3v-13C17 4.6 14 5 12 6.5z" fill="#fff" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6.5v13" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 9.6c.6-.9 2-.4 1.6.6-.3.8-1.6 1.6-1.6 1.6s-1.3-.8-1.6-1.6c-.4-1 1-1.5 1.6-.6z" fill="#ff8fab"/>',pen:'<path d="M15.8 4.2l4 4L9 19l-5 1 1-5z" fill="#ffe08c" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6l4 4" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8 4.2l1.6-1.6a1.4 1.4 0 0 1 2 0l2 2a1.4 1.4 0 0 1 0 2l-1.6 1.6" fill="#ff9fb8" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15l4 4" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.4 18.1l-.4 1.9 1.9-.4z" fill="#5a4a6b"/>',brain:'<path d="M12 5.5a3.5 3.5 0 0 0-6.3 1.3A3.6 3.6 0 0 0 4.3 13a3.6 3.6 0 0 0 4 5.3A3.5 3.5 0 0 0 12 19a3.5 3.5 0 0 0 3.7-.7 3.6 3.6 0 0 0 4-5.3 3.6 3.6 0 0 0-1.4-6.2A3.5 3.5 0 0 0 12 5.5z" fill="#ffc6d5" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.02" cy="12.6" r="0.765" fill="#5a4a6b"/><circle cx="13.98" cy="12.6" r="0.765" fill="#5a4a6b"/><path d="M11.1 13.95q0.9 0.81 1.8 0" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',cap:'<path d="M2.5 9.5L12 5l9.5 4.5L12 14z" fill="#c8bbff" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 11.5v4c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3v-4" fill="#e9e2ff" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 9.5v5" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.5" cy="15.5" r="1.3" fill="#ffd24d" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',code:'<rect x="3.5" y="5" width="17" height="11.5" rx="2.2" fill="#d6ebff" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 19.5h20" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 8.8l-2.3 2 2.3 2M14.5 8.8l2.3 2-2.3 2" fill="none" stroke="#ff7d9f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',meal:'<path d="M12 3.8c1.3 0 2.2.9 3 2.2l5 8.6c1 1.8-.2 4.6-2.6 4.6H6.6c-2.4 0-3.6-2.8-2.6-4.6l5-8.6c.8-1.3 1.7-2.2 3-2.2z" fill="#fff" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="8.3" y="14.6" width="7.4" height="4.6" rx=".8" fill="#5a4a6b"/><circle cx="10.129999999999999" cy="11.2" r="0.7224999999999999" fill="#5a4a6b"/><circle cx="13.870000000000001" cy="11.2" r="0.7224999999999999" fill="#5a4a6b"/><path d="M11.15 12.475q0.85 0.765 1.7 0" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="8.94" cy="12.389999999999999" rx="0.85" ry="0.51" fill="#ff8fab" opacity=".55"/><ellipse cx="15.06" cy="12.389999999999999" rx="0.85" ry="0.51" fill="#ff8fab" opacity=".55"/>',note:'<path d="M5 4h14a1 1 0 0 1 1 1v10.5L15.5 20H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="#fff3b8" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 20v-4.5H20" fill="#ffe08c" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 8.5h9M7.5 12h6" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="4" r="1.5" fill="#ff7d9f" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',star:'<path d="M12 3.2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.5l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#ffe08c" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.24" cy="12.3" r="0.68" fill="#5a4a6b"/><circle cx="13.76" cy="12.3" r="0.68" fill="#5a4a6b"/><path d="M11.2 13.5q0.8 0.7200000000000001 1.6 0" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9.12" cy="13.42" rx="0.8" ry="0.48" fill="#ff8fab" opacity=".55"/><ellipse cx="14.88" cy="13.42" rx="0.8" ry="0.48" fill="#ff8fab" opacity=".55"/>',cal:'<rect x="4" y="5.5" width="16" height="14.5" rx="3" fill="#fff" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9.5V8.5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v1z" fill="#ff9fb8" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 3.5v3.5M15.5 3.5v3.5" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 17.2c-.2-.2-3-1.8-3-3.6 0-1 1.6-1.7 3-.4 1.4-1.3 3-.6 3 .4 0 1.8-2.8 3.4-3 3.6z" fill="#ff8fab"/>'};
-const SIC={book:['var(--lavS)','#7d6bd6'],pen:['var(--butS)','#c9961f'],brain:['var(--pinkS)','#e0668a'],cap:['var(--mintS)','#3fae8a'],code:['#e3f1fb','#4a90c2'],meal:['var(--peachS)','#d9804f'],note:['var(--off)','#8a7c99'],star:['var(--butS)','#c9961f'],cal:['var(--pinkS)','var(--hot)']};
+const SIC={book:['var(--lavS)','#b49cf7'],pen:['var(--pinkS)','#f7a3c7'],brain:['#ffe3ee','#ff8db8'],cap:['var(--mintS)','#9ed9c6'],code:['#eaf2fd','#a3c7f2'],meal:['var(--peachS)','#ffc3b0'],note:['var(--off)','#cbbbe0'],star:['var(--butS)','#ffd98f'],cal:['var(--pinkS)','var(--hot)']};
 function slotIc(r){const t=r.text||'';if(r.ev)return'cal';if(brk(r))return'meal';if(/교육학|논술|키워드/.test(t))return'cap';if(/코드|손코딩|프로그래밍/.test(t))return'code';if(/백지|복습|설명|오답/.test(t))return'brain';if(/기출|문제|실전|채점|모의/.test(t))return'pen';if(/일지|정리|분량|마무리/.test(t))return'note';if(/기본서|회독|교육과정|압축/.test(t))return'book';return'star'}
 const icoHTML=k=>`<span class="sic" style="background:${SIC[k][0]};color:${SIC[k][1]}"><svg viewBox="0 0 24 24">${SI[k]}</svg></span>`;
 function evRows(t){return userEv(t).filter(e=>e.ts).map(e=>({id:'ev-'+e.id,ev:e.id,s:e.ts,e:e.te||'',text:e.title,imp:e.imp}))}
@@ -640,7 +642,7 @@ const phases=()=>[
  {n:'심화·기출',s:'2027-05-01',e:'2027-07-31',g:'2회독 완료 · 기출 2~3회차 · 서술형',d:['요일별 순환으로 2회독 (6월 말 완료)','기출 2회차 + 틀린 문항 1주·1달 뒤 다시 풀기','서술형은 답안을 직접 쓰고 핵심어 대조','6월부터 교육학 논술 주 1회','7월 3회독 시작 + 압축노트']},
  {n:'문제풀이',s:'2027-08-01',e:'2027-09-30',g:'3회독 + 압축노트 · 연도별 실전',d:['3회독 완료 (9월 말)','기출을 연도별 1회분씩 시간 재고 풀기','자주 틀리는 유형은 변형 문제 만들기','실수 유형 기록','9월 문제집·모의고사 시작 (추석 주 제외)']},
  {n:'실전·파이널',s:'2027-10-01',e:SET.exam,g:'실전 리허설 · 압축노트 · 오답만',d:['주 1~2회 시험 시간표 그대로 실전','새 책 없이 압축노트·오답·자주 나온 개념만','실전 다음 날 오답과 실수 유형 정리','컨디션과 생활 리듬을 시험 시간에 맞추기']}];
-const PHC=['var(--but)','var(--mint)','var(--lav)','var(--peach)','var(--pink)'],PHS=['var(--butS)','var(--mintS)','var(--lavS)','var(--peachS)','var(--pinkS)'];
+const PHC=['#ffd3e5','#e2d4ff','#c9b3ff','#ffb2d2','#f28fbf'],PHS=['#fff0f6','#f4eeff','#ece4ff','#ffe6f1','#ffdcec'];
 const phLegend=()=>`<div class="legend" style="margin-top:8px">${phases().map((x,i)=>`<span><i style="background:${PHC[i]}"></i>${esc(x.n)}</span>`).join('')}</div>`;
 const curPh=t=>{const p=phases();const i=p.findIndex(x=>t>=x.s&&t<=x.e);return i<0?(t<p[0].s?-1:5):i};
 
@@ -871,7 +873,7 @@ function calMission(ym,me){
  const items=[];phs.forEach(x=>{if(x.i>4)return;const L=phaseLoad(x.i,t>x.s?t:null);if(!L)return;L.wk.forEach(w=>{if(w.k<=me&&addD(w.k,6)>=ms)w.items.forEach(it=>{if(!items.some(y=>y.id===it.id))items.push({...it,pi:x.i})})})});
  const dn=phs.flatMap(x=>x.i<=4?todos(x.i).filter(y=>y.done&&(y.at||'').startsWith(ym)).map(y=>({...y,pi:x.i})):[]);
  let days=0,av=0,done=0,evn=0;for(let d=1;d<=+me.slice(8);d++){const ds=`${ym}-${pad(d)}`,a=avail(ds);if(a>0)days++;av+=a;done+=mins(ds);evn+=userEv(ds).filter(e=>e.start===ds).length}
- const NB={book:'#fff3b8',pen:'#ffe1ea',cap:'#e6dfff',star:'#d9f3e7'};let ti=0;
+ const NB={book:'#fff0f7',pen:'#ffe2ee',cap:'#efe7ff',star:'#e6dbff'};let ti=0;
  const tile=(k,lab,txt,ck)=>{if(!txt||txt==='—')return '';const r=[-1.6,1.2,-0.8,1.5][ti++%4];const cid='mchk-'+ym,dn=ck&&S.todos[cid]&&S.todos[cid].done;
   return `<div class="memo ${dn?'dn':''}" style="background:${NB[k]};transform:rotate(${r}deg)"><span class="tape"></span><div class="mh"><svg viewBox="0 0 24 24">${SI[k]}</svg><b>${lab}</b></div><p>${esc(txt)}</p></div>`};
  const ck=(x,d)=>`<div class="ck ${d?'done':''}"><button class="box" data-a="todoTog" data-v="${esc(x.id)}" data-p="${x.pi}" aria-label="${d?'완료 취소':'완료 표시'}">${d?CHK:''}</button><span class="t">${esc(x.text)}</span></div>`;
@@ -902,6 +904,7 @@ function calDay(ds){
   <button class="padd" data-a="slotAdd">+ 공부할 일 추가</button>
  </section>`;
 }
+let swiped=0,calAnim='';
 function rCal(){
  const t=TODAY(),first=new Date(calY,calM,1),last=new Date(calY,calM+1,0).getDate(),ym=`${calY}-${pad(calM+1)}`,me=`${ym}-${pad(last)}`;
  if(!calSel||!calSel.startsWith(ym))calSel=t.startsWith(ym)?t:ym+'-01';
@@ -925,8 +928,8 @@ function rCal(){
  ${calMission(ym,me)}
  <section class="card">
   <div class="row" style="margin-bottom:10px"><button class="btn s" data-a="calPrev" aria-label="이전 달">‹</button><h2 class="grow" style="justify-content:center;margin:0">${calY}년 ${calM+1}월</h2><button class="btn s" data-a="calNext" aria-label="다음 달">›</button></div>
-  <div class="cal">${[...DOW].map((d,i)=>`<span class="hd" style="${i===0?'color:var(--hot)':''}">${d}</span>`).join('')}${cells}</div>
-  <p class="mute" style="font-size:12px;margin:8px 0 0;text-align:center">날짜를 누르면 그날 공부·일정 · <b style="color:var(--hot);font-weight:400">한 번 더 누르면 일정 추가</b></p><details class="clg"><summary>색 안내</summary><div class="legend"><span><span class="stp" style="display:inline-flex;width:28px;margin:0 4px 0 0;vertical-align:middle"><i class="d" style="flex:1;background:var(--hot)"></i><i style="flex:1;background:var(--lav)"></i></span>공부할 일 (진한 색 = 완료)</span><span><i class="k-mint"></i>공부 시간</span><span><i style="background:var(--off)"></i>쉬는 날</span><span><i class="k-peach"></i>공휴일</span><span><i class="k-pink"></i>명절</span><span><i class="k-lav"></i>가족행사</span><span><i class="k-but"></i>개인</span><span><i class="k-hot"></i>문장</span><span><i class="k-xtra"></i>추가 공부일</span><span><i class="cm0">2</i>체크한 개수</span></div><div class="mute" style="font-size:12px;margin-top:6px">칸 아래 색 줄 = 공부 기간</div>${phLegend()}</details>
+  <div class="cal ${calAnim?'sw'+calAnim:''}">${(()=>{calAnim='';return ''})()}${[...DOW].map((d,i)=>`<span class="hd" style="${i===0?'color:var(--hot)':''}">${d}</span>`).join('')}${cells}</div>
+  <p class="mute" style="font-size:12px;margin:8px 0 0;text-align:center">옆으로 밀면 다른 달 · 날짜를 누르면 그날 공부·일정 · <b style="color:var(--hot);font-weight:400">한 번 더 누르면 일정 추가</b></p><details class="clg"><summary>색 안내</summary><div class="legend"><span><span class="stp" style="display:inline-flex;width:28px;margin:0 4px 0 0;vertical-align:middle"><i class="d" style="flex:1;background:var(--hot)"></i><i style="flex:1;background:var(--lav)"></i></span>공부할 일 (진한 색 = 완료)</span><span><i class="k-mint"></i>공부 시간</span><span><i style="background:var(--off)"></i>쉬는 날</span><span><i class="k-peach"></i>공휴일</span><span><i class="k-pink"></i>명절</span><span><i class="k-lav"></i>가족행사</span><span><i class="k-but"></i>개인</span><span><i class="k-hot"></i>문장</span><span><i class="k-xtra"></i>추가 공부일</span><span><i class="cm0">2</i>체크한 개수</span></div><div class="mute" style="font-size:12px;margin-top:6px">칸 아래 색 줄 = 공부 기간</div>${phLegend()}</details>
  </section>
  ${calDay(calSel)}
 `;
@@ -1340,6 +1343,9 @@ $('#main').addEventListener('focusout',()=>{if(pending)setTimeout(()=>{if(!inMai
 let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
 function openSheet(h){$('#sp').innerHTML='<div class="grab"></div>'+h;$('#sheet').hidden=false}
 function closeSheet(){$('#sheet').hidden=true}
+let swX=null,swY=0,swT=0;
+document.addEventListener('touchstart',e=>{const c=e.target.closest&&e.target.closest('.cal');if(!c||e.touches.length>1){swX=null;return}swX=e.touches[0].clientX;swY=e.touches[0].clientY;swT=Date.now()},{passive:true});
+document.addEventListener('touchend',e=>{if(swX===null)return;const t=e.changedTouches[0],dx=t.clientX-swX,dy=t.clientY-swY;swX=null;if(Math.abs(dx)>50&&Math.abs(dy)<Math.abs(dx)*.6&&Date.now()-swT<700){swiped=Date.now();if(dx<0){calM++;if(calM>11){calM=0;calY++}}else{calM--;if(calM<0){calM=11;calY--}}calAnim=dx<0?'l':'r';render(true)}},{passive:true});
 window.addEventListener('popstate',()=>{
  if(typeof NV!=='undefined'&&NV){nClose();if(tab!=='home')try{history.pushState({t:tab},'','#'+tab)}catch(e){}return}
  if(!$('#sheet').hidden){closeSheet();if(tab!=='home')try{history.pushState({t:tab},'','#'+tab)}catch(e){}return}
@@ -1435,7 +1441,7 @@ document.addEventListener('click',ev=>{
  case'close':closeSheet();break;
  case'calPrev':calM--;if(calM<0){calM=11;calY--}render(true);break;
  case'calNext':calM++;if(calM>11){calM=0;calY++}render(true);break;
- case'day':if(calSel===v&&tab==='calendar'){evForm(null,v);break}calSel=v;render(true);setTimeout(()=>{const e=document.querySelector('.cday');if(e&&e.getBoundingClientRect().top>innerHeight-120)e.scrollIntoView({block:'nearest',behavior:'smooth'})},30);break;
+ case'day':if(Date.now()-swiped<400)break;if(calSel===v&&tab==='calendar'){evForm(null,v);break}calSel=v;render(true);setTimeout(()=>{const e=document.querySelector('.cday');if(e&&e.getBoundingClientRect().top>innerHeight-120)e.scrollIntoView({block:'nearest',behavior:'smooth'})},30);break;
  case'calSj':calSubj=v;render(true);break;
  case'calAddM':{const ds=calSel,l=S.logs[ds]?JSON.parse(JSON.stringify(S.logs[ds])):{...blank(ds)};l.items=l.items||[];const sj=calSubj||lastSubj()||SUBJ[0];const it=l.items.find(x=>x.s===sj);if(it)it.m=(+it.m||0)+(+v);else l.items.push({s:sj,m:+v});put('logs',l);if(draft&&draft.date===ds)loadDraft(ds);toast(`${sj} ${+v>=60?v/60+'시간':v+'분'} 기록했어요`);break}
  case'calDelM':{const ds=calSel,l=JSON.parse(JSON.stringify(S.logs[ds]||{}));if(!l.items)break;l.items.splice(+v,1);put('logs',l);if(draft&&draft.date===ds)loadDraft(ds);break}
