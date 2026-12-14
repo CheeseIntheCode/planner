@@ -1705,10 +1705,11 @@ render(true);
  const show=()=>{if(!standalone&&!later)B.hidden=false};
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;show()});
  if(ios&&!standalone)show();
+ if(!ios&&!standalone)setTimeout(()=>{if(!dp)show()},3000);
  document.getElementById('instGo').onclick=async()=>{
   if(dp){dp.prompt();const r=await dp.userChoice;dp=null;if(r.outcome==='accepted')B.hidden=true;return}
   if(ios){G.hidden=false;return}
-  G.querySelector('h3').textContent='홈 화면에 추가하기';G.querySelector('ol').innerHTML='<li>브라우저 오른쪽 위 메뉴(⋮)를 눌러요.</li><li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요.</li>';G.hidden=false;
+  G.querySelector('h3').textContent='홈 화면에 추가하기';const sam=/SamsungBrowser/i.test(navigator.userAgent);G.querySelector('ol').innerHTML=sam?'<li>아래쪽 메뉴(≡)를 눌러요.</li><li><b>현재 페이지 추가</b> → <b>홈 화면</b>을 눌러요.</li><li>홈 화면에 생긴 연보라 아이콘으로 열면 앱처럼 열려요.</li>':'<li>브라우저 오른쪽 위 메뉴(⋮)를 눌러요.</li><li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요.</li><li>메뉴에 안 보이면 페이지를 새로고침한 뒤 다시 열어 봐요.</li>';G.hidden=false;
  };
  document.getElementById('instX').onclick=()=>{B.hidden=true;try{localStorage.setItem('instLater',new Date().toDateString())}catch(e){}};
  document.getElementById('iosOk').onclick=()=>{G.hidden=true};
