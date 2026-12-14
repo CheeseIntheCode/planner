@@ -109,6 +109,7 @@ button{cursor:pointer}
 .stp{display:flex;gap:1px;width:calc(100% - 8px);height:9px;margin-top:auto;margin-bottom:8px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px var(--card)}.stp i{opacity:.42}.stp i.d{opacity:1}
 .cal.swl{animation:swl .25s ease}.cal.swr{animation:swr .25s ease}@keyframes swl{from{opacity:.3;transform:translateX(30px)}}@keyframes swr{from{opacity:.3;transform:translateX(-30px)}}@media (prefers-reduced-motion:reduce){.cal.swl,.cal.swr{animation:none}}
 .cal{touch-action:pan-y}
+#main.swl{animation:swl .25s ease}#main.swr{animation:swr .25s ease}@media (prefers-reduced-motion:reduce){#main.swl,#main.swr{animation:none}}
 </style>
 </head>
 <body>
@@ -929,7 +930,7 @@ function rCal(){
  <section class="card">
   <div class="row" style="margin-bottom:10px"><button class="btn s" data-a="calPrev" aria-label="이전 달">‹</button><h2 class="grow" style="justify-content:center;margin:0">${calY}년 ${calM+1}월</h2><button class="btn s" data-a="calNext" aria-label="다음 달">›</button></div>
   <div class="cal ${calAnim?'sw'+calAnim:''}">${(()=>{calAnim='';return ''})()}${[...DOW].map((d,i)=>`<span class="hd" style="${i===0?'color:var(--hot)':''}">${d}</span>`).join('')}${cells}</div>
-  <p class="mute" style="font-size:12px;margin:8px 0 0;text-align:center">옆으로 밀면 다른 달 · 날짜를 누르면 그날 공부·일정 · <b style="color:var(--hot);font-weight:400">한 번 더 누르면 일정 추가</b></p><details class="clg"><summary>색 안내</summary><div class="legend"><span><span class="stp" style="display:inline-flex;width:28px;margin:0 4px 0 0;vertical-align:middle"><i class="d" style="flex:1;background:var(--hot)"></i><i style="flex:1;background:var(--lav)"></i></span>공부할 일 (진한 색 = 완료)</span><span><i class="k-mint"></i>공부 시간</span><span><i style="background:var(--off)"></i>쉬는 날</span><span><i class="k-peach"></i>공휴일</span><span><i class="k-pink"></i>명절</span><span><i class="k-lav"></i>가족행사</span><span><i class="k-but"></i>개인</span><span><i class="k-hot"></i>문장</span><span><i class="k-xtra"></i>추가 공부일</span><span><i class="cm0">2</i>체크한 개수</span></div><div class="mute" style="font-size:12px;margin-top:6px">칸 아래 색 줄 = 공부 기간</div>${phLegend()}</details>
+  <p class="mute" style="font-size:12px;margin:8px 0 0;text-align:center">달력을 옆으로 밀면 다른 달 · 날짜를 누르면 그날 공부·일정 · <b style="color:var(--hot);font-weight:400">한 번 더 누르면 일정 추가</b></p><details class="clg"><summary>색 안내</summary><div class="legend"><span><span class="stp" style="display:inline-flex;width:28px;margin:0 4px 0 0;vertical-align:middle"><i class="d" style="flex:1;background:var(--hot)"></i><i style="flex:1;background:var(--lav)"></i></span>공부할 일 (진한 색 = 완료)</span><span><i class="k-mint"></i>공부 시간</span><span><i style="background:var(--off)"></i>쉬는 날</span><span><i class="k-peach"></i>공휴일</span><span><i class="k-pink"></i>명절</span><span><i class="k-lav"></i>가족행사</span><span><i class="k-but"></i>개인</span><span><i class="k-hot"></i>문장</span><span><i class="k-xtra"></i>추가 공부일</span><span><i class="cm0">2</i>체크한 개수</span></div><div class="mute" style="font-size:12px;margin-top:6px">칸 아래 색 줄 = 공부 기간</div>${phLegend()}</details>
  </section>
  ${calDay(calSel)}
 `;
@@ -1343,9 +1344,20 @@ $('#main').addEventListener('focusout',()=>{if(pending)setTimeout(()=>{if(!inMai
 let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
 function openSheet(h){$('#sp').innerHTML='<div class="grab"></div>'+h;$('#sheet').hidden=false}
 function closeSheet(){$('#sheet').hidden=true}
-let swX=null,swY=0,swT=0;
-document.addEventListener('touchstart',e=>{const c=e.target.closest&&e.target.closest('.cal');if(!c||e.touches.length>1){swX=null;return}swX=e.touches[0].clientX;swY=e.touches[0].clientY;swT=Date.now()},{passive:true});
-document.addEventListener('touchend',e=>{if(swX===null)return;const t=e.changedTouches[0],dx=t.clientX-swX,dy=t.clientY-swY;swX=null;if(Math.abs(dx)>50&&Math.abs(dy)<Math.abs(dx)*.6&&Date.now()-swT<700){swiped=Date.now();if(dx<0){calM++;if(calM>11){calM=0;calY++}}else{calM--;if(calM<0){calM=11;calY--}}calAnim=dx<0?'l':'r';render(true)}},{passive:true});
+let swX=null,swY=0,swT=0,swK=null;
+document.addEventListener('touchstart',e=>{swX=null;if(e.touches.length>1||!$('#sheet').hidden||document.getElementById('nv'))return;const el=e.target;if(!el.closest||!el.closest('#main'))return;
+ if(el.closest('input,textarea,select,.sjs,.scroll,.nvk,.amap'))return;
+ swK=el.closest('.cal')?'cal':el.closest('.pp-h')&&tab==='home'?'day':el.closest('.lgs')&&tab==='log'?'log':'tab';
+ swX=e.touches[0].clientX;swY=e.touches[0].clientY;swT=Date.now()},{passive:true});
+document.addEventListener('touchend',e=>{if(swX===null)return;const t=e.changedTouches[0],dx=t.clientX-swX,dy=t.clientY-swY;swX=null;
+ if(!(Math.abs(dx)>60&&Math.abs(dy)<Math.abs(dx)*.55&&Date.now()-swT<700))return;
+ swiped=Date.now();const fw=dx<0;
+ if(swK==='cal'){if(fw){calM++;if(calM>11){calM=0;calY++}}else{calM--;if(calM<0){calM=11;calY--}}calAnim=fw?'l':'r';render(true);return}
+ if(swK==='day'){const n=addD(vd(),fw?1:-1);tDay=n===TODAY()?null:n;slideMain(fw);render(true);return}
+ if(swK==='log'){loadDraft(addD(draft?draft.date:TODAY(),fw?1:-1));slideMain(fw);render(true);return}
+ const i=TABS.indexOf(tab),j=i+(fw?1:-1);if(j<0||j>=TABS.length)return;if(TABS[j]==='more')moreV=null;slideMain(fw);go(TABS[j]);
+},{passive:true});
+function slideMain(fw){const m=$('#main');m.classList.remove('swl','swr');void m.offsetWidth;m.classList.add(fw?'swl':'swr');setTimeout(()=>m.classList.remove('swl','swr'),300)}
 window.addEventListener('popstate',()=>{
  if(typeof NV!=='undefined'&&NV){nClose();if(tab!=='home')try{history.pushState({t:tab},'','#'+tab)}catch(e){}return}
  if(!$('#sheet').hidden){closeSheet();if(tab!=='home')try{history.pushState({t:tab},'','#'+tab)}catch(e){}return}
@@ -1432,10 +1444,10 @@ function daySheet(ds){
  <div class="row" style="margin-top:12px"><button class="btn grow" data-a="logOn" data-v="${ds}">${l?'기록 수정':'기록하기'}</button><button class="btn s grow" data-a="evNew" data-v="${ds}">일정 추가</button></div><button class="btn g w" style="margin-top:8px" data-a="qNew" data-v="${ds}">좋아하는 문장 기록</button>`);
 }
 
+function go(k){const was=tab;tab=k;try{if(k!=='home'&&was==='home'&&!(history.state&&history.state.t))history.pushState({t:k},'','#'+k);else history.replaceState(history.state,'','#'+k)}catch(e){}render(true);scrollTo(0,0)};
 document.addEventListener('click',ev=>{
- const b=ev.target.closest('[data-a]');if(!b)return;
+ const b=ev.target.closest('[data-a]');if(!b)return;if(Date.now()-swiped<350&&b.closest('#main'))return;
  const a=b.dataset.a,v=b.dataset.v;
- const go=k=>{const was=tab;tab=k;try{if(k!=='home'&&was==='home'&&!(history.state&&history.state.t))history.pushState({t:k},'','#'+k);else history.replaceState(history.state,'','#'+k)}catch(e){}render(true);scrollTo(0,0)};
  switch(a){
  case'tab':if(b.dataset.w)evView=b.dataset.w;if(v==='more'&&tab==='more')moreV=null;closeSheet();go(v);break;
  case'close':closeSheet();break;
