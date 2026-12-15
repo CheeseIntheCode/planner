@@ -129,6 +129,10 @@ button{cursor:pointer}
 .mday{display:flex;justify-content:space-between;align-items:baseline;padding:10px 2px 4px;border-bottom:1px solid var(--line);font-family:Jua}.mday:first-child{padding-top:0}
 .mit{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px dotted var(--line)}.mit i{width:9px;height:9px;border-radius:50%;flex:none}.mit button{border:0;background:none;text-align:left;color:var(--ink);font-size:14px;padding:0;cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.mit button b{font-weight:400}.mit .mn{font-weight:400;color:#e2789f}.mit .pl{font-weight:400;color:#3fa58a}
 .mny .mst b{font-size:15px}
+.rli{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dotted var(--line)}.rli .sic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none}.rli .sic svg{width:22px;height:22px}.rli>button.grow{border:0;background:none;text-align:left;color:var(--ink);padding:0;display:flex;flex-direction:column;cursor:pointer}.rli b{font-weight:400;font-size:14.5px;line-height:1.35}.rli small{font-size:12px}
+.radd{background:var(--bg);border-radius:16px;padding:10px;margin-top:10px}.radd input#rW{background:var(--card)}
+.mmi svg{width:26px;height:26px;display:block}
+.pa{border-radius:50%!important;background:var(--pinkS)}.pa svg{stroke:var(--deep)!important;stroke-width:2.8!important}
 </style>
 </head>
 <body>
@@ -201,8 +205,8 @@ label.f{display:block;margin:10px 0 4px;font-size:14px;color:var(--mute)}
 .cafe-row{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px}.cafe-row .mute{margin-left:auto}
 .dots2{display:flex;gap:5px}.dots2 i{width:14px;height:14px;border-radius:50%;background:var(--peach)}.dots2 i.used{background:var(--off)}
 .lnk{border:0;background:none;color:var(--hot);padding:0;font-size:14px;text-decoration:underline;min-height:auto}
-.ib{width:40px;height:40px;border:0;border-radius:12px;background:var(--off);display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none;color:var(--ink)}
-.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ib{width:40px;height:40px;border:0;border-radius:14px;background:var(--pinkS);display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none;color:var(--ink)}
+.ib svg{width:22px;height:22px}
 .ib.arm{background:var(--hot);color:#fff}
 .act{gap:6px}.ck .ib{background:transparent;color:var(--mute)}.ck .ib.arm{background:var(--hot);color:#fff}
 .als{display:flex;gap:6px;overflow-x:auto;margin:0 0 4px;padding-bottom:2px}
@@ -346,7 +350,7 @@ label.f{display:block;margin:10px 0 4px;font-size:14px;color:var(--mute)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .cal .hd{font-size:12px;color:var(--mute);padding:4px 0}
 .cal button{aspect-ratio:1/1.1;border:0;border-radius:12px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:5px 0 0;font-size:14px;gap:2px}
-.cal button.h1{background:var(--h1)}.cal button.h2{background:var(--h2)}.cal button.h3{background:var(--h3)}.cal button.h4{background:var(--h4)}
+.cal button.h1,.cal button.h2,.cal button.h3,.cal button.h4{background:var(--card)}
 .cal button.hol{background:var(--off);color:var(--mute)}
 .cal button.today{box-shadow:inset 0 0 0 2px var(--hot);font-family:Jua}
 .cal button.sun{color:var(--hot)}
@@ -476,7 +480,7 @@ function qForm(q,date){
  <div class="row" style="margin-top:12px"><button class="btn grow" data-a="qSave">저장</button>${nw?'':`<button class="btn g" data-a="qDel" data-v="${esc(q.id)}">삭제</button>`}</div>`);
 }
 let qIdx=0;
-const IC={ed:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/>',dl:'<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>',rs:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>'};
+const IC={ed:'<path d="M15.8 4.2l4 4L9 19l-5 1 1-5z" fill="#ffe08c" stroke="#5a4a6b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8 4.2l1.6-1.6a1.4 1.4 0 0 1 2 0l2 2a1.4 1.4 0 0 1 0 2l-1.6 1.6" fill="#ff9fb8" stroke="#5a4a6b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15l4 4" fill="none" stroke="#5a4a6b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.4 18.1l-.4 1.9 1.9-.4z" fill="#5a4a6b"/>',dl:'<path d="M6 8.5h12l-1 11a1.8 1.8 0 0 1-1.8 1.6H8.8A1.8 1.8 0 0 1 7 19.5z" fill="#e6ddf8" stroke="#5a4a6b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="4.5" y="5.5" width="15" height="3" rx="1.5" fill="#c9b6f0" stroke="#5a4a6b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 5.5V4h4v1.5" fill="none" stroke="#5a4a6b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="13.2" r=".9" fill="#5a4a6b"/><circle cx="14" cy="13.2" r=".9" fill="#5a4a6b"/><path d="M11 15.4q1 .8 2 0" fill="none" stroke="#5a4a6b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',rs:'<path d="M8.5 19.5L3.8 14.8a1.6 1.6 0 0 1 0-2.3l8.7-8.7a1.6 1.6 0 0 1 2.3 0l4.7 4.7a1.6 1.6 0 0 1 0 2.3L12 19.5z" fill="#ffc6d5" stroke="#5a4a6b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 9l7 7" fill="none" stroke="#5a4a6b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 19.5h8" fill="none" stroke="#5a4a6b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>'};
 const ib=(k,a,v,lab,extra)=>`<button class="ib" data-a="${a}" data-v="${esc(v)}" aria-label="${lab}" title="${lab}"${extra||''}><svg viewBox="0 0 24 24">${IC[k]}</svg></button>`;
 const EDDL=(ea,da,v)=>ib('ed',ea,v,'수정')+ib('dl',da,v,'삭제');
 function doneOn(ds){
@@ -509,7 +513,7 @@ function pickSheet(){
  <div class="cal pk">${[...DOW].map((d,i)=>`<span class="hd" style="${i===0?'color:var(--hot)':''}">${d}</span>`).join('')}${c}</div>
  ${phLegend()}<p class="mute" style="font-size:12px;margin:4px 0 0">초록 점은 공부한 날이에요.</p>
  <button class="todayb" style="margin-top:12px" data-a="pkDay" data-v="${t}">${SUN}<span>오늘로</span></button>`);
-}const vd=()=>tab==='calendar'&&typeof calSel!=='undefined'&&calSel?calSel:(tDay||TODAY());
+}const vd=()=>tab==='calendar'&&typeof calSel!=='undefined'&&calSel?calSel:tab==='log'&&typeof logD!=='undefined'&&logD?logD:(tDay||TODAY());
 function dayNav(t){const it=t===TODAY();return `<div class="dnav"><button class="ib" data-a="dMove" data-v="-1" aria-label="이전 날"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="dpick" data-a="pkOpen"><b class="j">${it?'오늘 시간표':md(t)+' 시간표'}</b><span class="mute">${it?md(t)+' · ':''}눌러서 날짜 고르기</span></button><button class="ib" data-a="dMove" data-v="1" aria-label="다음 날"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>${it?'':`<button class="lnk" style="margin:-4px 0 8px" data-a="dToday">오늘로 돌아가기</button>`}`}
 const tmBtn=(r,run,tmr)=>`<button class="tb ${run?'run':''}" data-a="${run?'tStop':'tStart'}" data-v="${esc(r.id)}" aria-label="${run?'타이머 멈추기':'타이머 시작'}">${run?`<span id="tmr">${fmtT(Date.now()-Date.parse(tmr.start))}</span>`:'<svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>'}</button>`;
 const SI={book:'<path d="M12 6.5C10 5 7 4.6 3.8 5.2v13c3.2-.6 6.2-.2 8.2 1.3 2-1.5 5-1.9 8.2-1.3v-13C17 4.6 14 5 12 6.5z" fill="#fff" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6.5v13" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 9.6c.6-.9 2-.4 1.6.6-.3.8-1.6 1.6-1.6 1.6s-1.3-.8-1.6-1.6c-.4-1 1-1.5 1.6-.6z" fill="#ff8fab"/>',pen:'<path d="M15.8 4.2l4 4L9 19l-5 1 1-5z" fill="#ffe08c" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6l4 4" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8 4.2l1.6-1.6a1.4 1.4 0 0 1 2 0l2 2a1.4 1.4 0 0 1 0 2l-1.6 1.6" fill="#ff9fb8" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15l4 4" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.4 18.1l-.4 1.9 1.9-.4z" fill="#5a4a6b"/>',brain:'<path d="M12 5.5a3.5 3.5 0 0 0-6.3 1.3A3.6 3.6 0 0 0 4.3 13a3.6 3.6 0 0 0 4 5.3A3.5 3.5 0 0 0 12 19a3.5 3.5 0 0 0 3.7-.7 3.6 3.6 0 0 0 4-5.3 3.6 3.6 0 0 0-1.4-6.2A3.5 3.5 0 0 0 12 5.5z" fill="#ffc6d5" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.02" cy="12.6" r="0.765" fill="#5a4a6b"/><circle cx="13.98" cy="12.6" r="0.765" fill="#5a4a6b"/><path d="M11.1 13.95q0.9 0.81 1.8 0" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',cap:'<path d="M2.5 9.5L12 5l9.5 4.5L12 14z" fill="#c8bbff" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 11.5v4c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3v-4" fill="#e9e2ff" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 9.5v5" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.5" cy="15.5" r="1.3" fill="#ffd24d" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',code:'<rect x="3.5" y="5" width="17" height="11.5" rx="2.2" fill="#d6ebff" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 19.5h20" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 8.8l-2.3 2 2.3 2M14.5 8.8l2.3 2-2.3 2" fill="none" stroke="#ff7d9f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',meal:'<path d="M12 3.8c1.3 0 2.2.9 3 2.2l5 8.6c1 1.8-.2 4.6-2.6 4.6H6.6c-2.4 0-3.6-2.8-2.6-4.6l5-8.6c.8-1.3 1.7-2.2 3-2.2z" fill="#fff" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="8.3" y="14.6" width="7.4" height="4.6" rx=".8" fill="#5a4a6b"/><circle cx="10.129999999999999" cy="11.2" r="0.7224999999999999" fill="#5a4a6b"/><circle cx="13.870000000000001" cy="11.2" r="0.7224999999999999" fill="#5a4a6b"/><path d="M11.15 12.475q0.85 0.765 1.7 0" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="8.94" cy="12.389999999999999" rx="0.85" ry="0.51" fill="#ff8fab" opacity=".55"/><ellipse cx="15.06" cy="12.389999999999999" rx="0.85" ry="0.51" fill="#ff8fab" opacity=".55"/>',note:'<path d="M5 4h14a1 1 0 0 1 1 1v10.5L15.5 20H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" fill="#fff3b8" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 20v-4.5H20" fill="#ffe08c" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 8.5h9M7.5 12h6" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="4" r="1.5" fill="#ff7d9f" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',star:'<path d="M12 3.2l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.5l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#ffe08c" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.24" cy="12.3" r="0.68" fill="#5a4a6b"/><circle cx="13.76" cy="12.3" r="0.68" fill="#5a4a6b"/><path d="M11.2 13.5q0.8 0.7200000000000001 1.6 0" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9.12" cy="13.42" rx="0.8" ry="0.48" fill="#ff8fab" opacity=".55"/><ellipse cx="14.88" cy="13.42" rx="0.8" ry="0.48" fill="#ff8fab" opacity=".55"/>',cal:'<rect x="4" y="5.5" width="16" height="14.5" rx="3" fill="#fff" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9.5V8.5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v1z" fill="#ff9fb8" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 3.5v3.5M15.5 3.5v3.5" fill="none" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 17.2c-.2-.2-3-1.8-3-3.6 0-1 1.6-1.7 3-.4 1.4-1.3 3-.6 3 .4 0 1.8-2.8 3.4-3 3.6z" fill="#ff8fab"/>'};
@@ -574,7 +578,7 @@ function rCheck(t){
  const lb=SET.lastBackup,hasD=Object.keys(S.logs).length+Object.keys(S.plans).length>0,bak=hasD&&(!lb||(P(t)-P(lb))/864e5>=14);
  const auto=[];
  const isT=t===TODAY();
- if(avail(t)>0||S.logs[t])auto.push({done:!!S.logs[t],text:(isT?'오늘':md(t))+' 마무리 기록 (컨디션·회고)',a:'logOn',v:t});
+ if(avail(t)>0||S.logs[t])auto.push({done:mins(t)>0,text:(isT?'오늘':md(t))+' 공부 기록하기',a:'logOn',v:t});
  if(isT&&dueN)auto.push({done:false,text:`다시 볼 단원 ${dueN}개 (기출)`,a:'tab',v:'past'});
  {const u=uiCyc(t);if(u){if(u.noday)auto.push({done:false,text:'실업급여 · 실업인정일 등록하기',a:'uiOpen',v:''});else{const ok=u.acts.length>=u.n,dl=Math.round((P(u.nx)-P(t))/864e5);auto.push({done:ok,text:`실업급여 구직활동 ${Math.min(u.acts.length,u.n)}/${u.n}회 · ${md(u.nx)} 인정일까지`+(ok?'':dl<=7?` (D-${dl})`:''),a:'uiOpen',v:''});if(u.nx===t)auto.push({done:u.rec,text:'오늘 실업인정 신청 (고용24)',a:'uiOpen',v:''})}}}
  if(isT&&GHAPP&&SET.ghTokExp&&(P(SET.ghTokExp)-P(t))/864e5<=14)auto.push({done:false,text:`GitHub 토큰 다시 만들기 (${md(SET.ghTokExp)} 만료)`,a:'ghRenew',v:''});
@@ -651,7 +655,7 @@ function todoBlock(i,limit){
  ${limit?(l.length&&dn===l.length?'<p class="mute">이번 기간 할 일을 모두 끝냈어요!</p>':''):`<div class="row" style="margin-top:8px"><input id="tIn${i}" class="grow" placeholder="할 일 직접 추가" style="width:auto"><button class="btn s" data-a="todoAdd" data-v="${i}">추가</button></div>`}`;
 }
 let mode='loading',db=null,base='',pending=false;
-const TABS=['home','calendar','log','past','events','more'];
+const TABS=['home','log','events','calendar','past','more'];
 let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
 try{if(tab!=='home'){history.replaceState(null,'','#home');history.pushState({t:tab},'','#'+tab)}}catch(e){}
 let calY=new Date().getFullYear(),calM=new Date().getMonth(),evView='up',draft=null,gView='rule',pastF='';
@@ -732,7 +736,7 @@ function planItems(ds){const p=S.plans[ds];const o={};if(p)(p.rows||[]).forEach(
 const manMins=ds=>{const l=S.logs[ds];return l?(l.items||[]).reduce((a,i)=>a+(+i.m||0),0):0};
 const mins=ds=>manMins(ds)+planItems(ds).reduce((a,i)=>a+i.m,0);
 const allItems=ds=>{const o={};[...planItems(ds),...((S.logs[ds]||{}).items||[])].forEach(i=>{if(+i.m>0)o[i.s]=(o[i.s]||0)+(+i.m)});return Object.entries(o).map(([s,m])=>({s,m}))};
-const dayPQ=ds=>{const p=S.plans[ds];let pg=0,q=0;if(p){(p.rows||[]).forEach(r=>{pg+=+r.pg||0;q+=+r.q||0});pg+=+p.xpg||0;q+=+p.xq||0}return{pg,q}};
+const dayPQ=ds=>{const p=S.plans[ds];let pg=0,q=0;if(p){(p.rows||[]).forEach(r=>{pg+=+r.pg||0;q+=+r.q||0});pg+=+p.xpg||0;q+=+p.xq||0}((S.logs[ds]||{}).items||[]).forEach(i=>{pg+=+i.pg||0;q+=+i.q||0});return{pg,q}};
 const durMin=r=>{if(!r.s||!r.e)return 0;const[a,b]=r.s.split(':').map(Number),[c,d]=r.e.split(':').map(Number);return Math.max(0,c*60+d-a*60-b)};
 function week(ref){
  const d=P(ref);d.setDate(d.getDate()-((d.getDay()+6)%7));
@@ -1030,18 +1034,18 @@ function rCal(){
   const dots=[...(extraH(ds)?['xtra']:[])];
   const pl0=plan(ds),trs=pl0.rest&&!S.plans[ds]?[]:dayPlan(ds).rows.filter(r=>!brk(r));
   const ckd=doneOn(ds).length,sel=ds===calSel;
-  {const pi0=curPh(ds);const sh=[pi0>=0&&pi0<=4?'inset 0 -4px 0 '+PHC[pi0]:'',ds===t?'inset 0 0 0 2px var(--hot)':'',sel?'0 0 0 2.5px var(--lav)':''].filter(Boolean).join(',');cells+=`<button class="${cls} ${sel?'sel':''}" data-a="day" data-v="${ds}" aria-label="${ds}" style="${sh?'box-shadow:'+sh:''}">${ckd?`<span class="cm" data-a="ckDay" data-v="${ds}" role="button" aria-label="체크 ${ckd}개 보기">${ckd}</span>`:''}${d}<span class="ch">${m>0?(m>=60?Math.round(m/6)/10+'h':m+'m'):''}</span>${bars.length?`<span class="stk">${bars.slice(0,2).map((x,i)=>`<svg viewBox="0 0 24 24" style="transform:rotate(${i?10:-8}deg)">${x.s}</svg>`).join('')}</span><span class="evb k-${bars[0].k}">${esc(bars[0].t)}</span>${bars.length>1?`<span class="evm">+${bars.length-1}</span>`:''}`:''}${trs.length?`<span class="stp">${trs.map(r=>`<i style="flex:${Math.max(20,durMin(r))};background:${SIC[slotIc(r)][1]}" class="${r.st==='done'||+r.min>0?'d':''}"></i>`).join('')}</span>`:''}${dots.length?`<span class="dots">${dots.map(c=>`<i class="k-${c}"></i>`).join('')}</span>`:''}</button>`;}
+  {const pi0=curPh(ds);const sh=[pi0>=0&&pi0<=4?'inset 0 -4px 0 '+PHC[pi0]:'',ds===t?'inset 0 0 0 2px var(--hot)':'',sel?'0 0 0 2.5px var(--lav)':''].filter(Boolean).join(',');cells+=`<button class="${cls} ${sel?'sel':''}" data-a="day" data-v="${ds}" aria-label="${ds}" style="${sh?'box-shadow:'+sh:''}">${ckd?`<span class="cm" data-a="ckDay" data-v="${ds}" role="button" aria-label="체크 ${ckd}개 보기">${ckd}</span>`:''}${d}<span class="ch">${m>0?(m>=60?Math.round(m/6)/10+'h':m+'m'):''}</span>${bars.length?`<span class="stk">${bars.slice(0,2).map((x,i)=>`<svg viewBox="0 0 24 24" style="transform:rotate(${i?10:-8}deg)">${x.s}</svg>`).join('')}</span><span class="evb k-${bars[0].k}">${esc(bars[0].t)}</span>${bars.length>1?`<span class="evm">+${bars.length-1}</span>`:''}`:''}${dots.length?`<span class="dots">${dots.map(c=>`<i class="k-${c}"></i>`).join('')}</span>`:''}</button>`;}
  }
  const goals=Object.values(S.goals).filter(g=>g.month===ym),texts=goals.map(g=>g.text);
  const qs=Object.values(S.quotes).filter(q=>(q.date||'').startsWith(ym)).sort((a,b)=>a.date<b.date?1:-1);
  const phs=phases().filter(x=>x.s<=`${ym}-31`&&x.e>=`${ym}-01`).map(x=>x.n);
  const mo0=MONTHS.find(x=>x.m===ym);
  return `
- <details class="mmd" ${calGoalOpen?'open':''}><summary data-a="calGoal"><span class="mmi">🎯</span><b>${calM+1}월 목표</b><span class="mute grow">${mo0?esc(mo0.t):''}</span><span class="mute">${calGoalOpen?'접기':'보기'}</span></summary>${calGoalOpen?calMission(ym,me):''}</details>
+ <details class="mmd" ${calGoalOpen?'open':''}><summary data-a="calGoal"><span class="mmi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4.5a5 5 0 0 1-10 0z" fill="#ffe08c" stroke="#5a4a6b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 5.5H4.8a2.3 2.3 0 0 0 2.6 4.3M17 5.5h2.2a2.3 2.3 0 0 1-2.6 4.3" fill="none" stroke="#5a4a6b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 13.5v3M8.5 20h7l-1-3.5h-5z" fill="#c9b6f0" stroke="#5a4a6b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.4" cy="7.6" r=".8" fill="#5a4a6b"/><circle cx="13.6" cy="7.6" r=".8" fill="#5a4a6b"/><path d="M11.2 9.4q.8.7 1.6 0" fill="none" stroke="#5a4a6b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>${calM+1}월 목표</b><span class="mute grow">${mo0?esc(mo0.t):''}</span><span class="mute">${calGoalOpen?'접기':'보기'}</span></summary>${calGoalOpen?calMission(ym,me):''}</details>
  <section class="card calc">
   <div class="row" style="margin-bottom:10px"><button class="btn s" data-a="calPrev" aria-label="이전 달">‹</button><h2 class="grow" style="justify-content:center;margin:0">${calY}년 ${calM+1}월</h2><button class="btn s" data-a="calNext" aria-label="다음 달">›</button></div>
   <div class="cal ${calAnim?'sw'+calAnim:''}">${(()=>{calAnim='';return ''})()}${[...DOW].map((d,i)=>`<span class="hd" style="${i===0?'color:var(--hot)':''}">${d}</span>`).join('')}${cells}</div>
-  <p class="mute" style="font-size:12px;margin:8px 0 0;text-align:center">달력을 옆으로 밀면 다른 달 · 날짜를 누르면 그날 공부·일정 · <b style="color:var(--hot);font-weight:400">한 번 더 누르면 일정 추가</b></p><details class="clg"><summary>색 안내</summary><div class="legend">${Object.keys(KIND).map(k=>`<span><svg viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:middle">${STK[k]}</svg>${k}</span>`).join('')}<span><span class="stp" style="display:inline-flex;width:28px;margin:0 4px 0 0;vertical-align:middle"><i class="d" style="flex:1;background:var(--hot)"></i><i style="flex:1;background:var(--lav)"></i></span>공부할 일 (진한 색 = 완료)</span><span><i class="k-mint"></i>공부 시간</span><span><i style="background:var(--off)"></i>쉬는 날</span><span><i class="k-peach"></i>공휴일</span><span><i class="k-pink"></i>명절</span><span><i class="k-lav"></i>가족행사</span><span><i class="k-but"></i>개인</span><span><i class="k-hot"></i>문장</span><span><i class="k-xtra"></i>추가 공부일</span><span><i class="cm0">2</i>체크한 개수</span></div><div class="mute" style="font-size:12px;margin-top:6px">칸 아래 색 줄 = 공부 기간</div>${phLegend()}</details>
+  <p class="mute" style="font-size:12px;margin:8px 0 0;text-align:center">달력을 옆으로 밀면 다른 달 · 날짜를 누르면 그날 공부·일정 · <b style="color:var(--hot);font-weight:400">한 번 더 누르면 일정 추가</b></p><details class="clg"><summary>색 안내</summary><div class="legend">${Object.keys(KIND).map(k=>`<span><svg viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:middle">${STK[k]}</svg>${k}</span>`).join('')}<span><i class="k-mint"></i>공부 시간</span><span><i style="background:var(--off)"></i>쉬는 날</span><span><i class="k-peach"></i>공휴일</span><span><i class="k-pink"></i>명절</span><span><i class="k-lav"></i>가족행사</span><span><i class="k-but"></i>개인</span><span><i class="k-hot"></i>문장</span><span><i class="k-xtra"></i>추가 공부일</span><span><i class="cm0">2</i>체크한 개수</span></div><div class="mute" style="font-size:12px;margin-top:6px">칸 아래 색 줄 = 공부 기간</div>${phLegend()}</details>
  </section>
  ${calDay(calSel)}
 `;
@@ -1073,10 +1077,9 @@ function rWeekRev(ref){
   <span class="lb">WEEKLY REVIEW</span>
   <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin:0;font-size:19px">${sd(mon)} – ${sd(sun)}</h2><span class="tday" style="cursor:default">${pct}% 달성</span></div>
   <div class="wkb">${w.days.map(d=>`<div><div class="col ${d.hol?'hol':''}"><i style="height:${d.a*60*.8/mx*100}%" class="tg"></i><i style="height:${d.m/mx*100}%"></i></div><span class="${d.ds===TODAY()?'td':''}">${DOW[P(d.ds).getDay()]}</span><small>${d.m?Math.round(d.m/6)/10:''}</small></div>`).join('')}</div>
-  <div class="mst" style="margin-top:6px"><div><b class="j">${fh(w.done)}</b><span>공부함</span></div><div><b class="j">${Math.round(w.target*10)/10}h</b><span>목표</span></div><div><b class="j">${best.m?DOW[P(best.ds).getDay()]:'—'}</b><span>최고의 날</span></div><div><b class="j">${miss}개</b><span>못 한 일</span></div></div>
+  <div class="mst" style="margin-top:6px"><div><b class="j">${fh(w.done)}</b><span>공부함</span></div><div><b class="j">${Math.round(w.target*10)/10}h</b><span>목표</span></div><div><b class="j">${best.m?DOW[P(best.ds).getDay()]:'—'}</b><span>최고의 날</span></div><div><b class="j">${w.days.reduce((a,d)=>a+dayPQ(d.ds).pg,0)}쪽</b><span>읽은 쪽</span></div></div>
   ${gs.length?`<div class="sbar" style="margin-top:10px;height:12px">${gs.map(([k,m],i)=>`<i style="width:${m/gt*100}%;background:${COL[i%6]}"></i>`).join('')}</div><div class="slg">${gs.map(([k,m],i)=>`<span style="--c:${COL[i%6]}">${esc(k)} ${fh(m)}</span>`).join('')}</div>`:''}
-  <label class="f" for="wrN" style="margin-top:10px">이번 주 돌아보기 · 다음 주 다짐</label>
-  <textarea id="wrN" data-wr="${mon}" placeholder="잘된 과목, 밀린 부분, 다음 주에 바꿀 것">${esc(wr.text||'')}</textarea>
+
  </section>`;
 }
 // 기출 대시보드
@@ -1119,47 +1122,44 @@ function mockChart(mk){
  const tt=m=>(+m.edu||0)+(+m.a||0)+(+m.b||0);
  return `<svg viewBox="0 0 ${W} ${H}" class="mch" aria-label="점수 변화">${[25,50,75].map(v=>`<line x1="0" x2="${W}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)" stroke-dasharray="3 3"/>`).join('')}<polyline fill="none" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round" points="${mk.map((m,i)=>xs(i)+','+ys(tt(m))).join(' ')}"/>${mk.map((m,i)=>`<circle cx="${xs(i)}" cy="${ys(tt(m))}" r="4" fill="var(--card)" stroke="var(--hot)" stroke-width="2"/><text x="${xs(i)}" y="${ys(tt(m))-8}" text-anchor="middle" font-size="10" fill="var(--ink)">${tt(m)}</text>`).join('')}</svg>`;
 }
+// ── 기록: 공부량·공부한 것 ──
+let recSj=null,logD=null;
 function rLog(){
- if(!draft)loadDraft(TODAY());
- const d=draft,ex=!!S.logs[d.date],it=d.date===TODAY();
- const dates=[...new Set([...Object.keys(S.logs),...Object.keys(S.plans).filter(k=>planItems(k).length)])].sort().reverse().slice(0,5);
- const m=mins(d.date),x=dayPQ(d.date),rv=reviewOf(d.date),xi=d.items.filter(i=>+i.m>0);
+ const t=TODAY();if(!logD)logD=t;const ds=logD,it=ds===t;
+ const l=S.logs[ds]||{},its=l.items||[],p=S.plans[ds],rows=p?(p.rows||[]).filter(r=>!brk(r)&&(+r.min>0||r.st==='done')):[];
+ const m=mins(ds),x=dayPQ(ds),sj=recSj||lastSubj()||SUBJ[0];
+ const g=allItems(ds).sort((a,b)=>b.m-a.m),gt=g.reduce((a,i)=>a+i.m,0)||1;
+ const COL=['#b8a4ec','#f4abc8','#9fd9c4','#a5caf2','#ffbfa3','#ffd98f'];
+ const fm=n=>n>=60?Math.floor(n/60)+'시간'+(n%60?' '+n%60+'분':''):n+'분';
  return `
  <section class="pp lgs">${RINGS}
-  <span class="lb">DAILY REVIEW</span>
+  <span class="lb">STUDY LOG</span>
   <div class="row" style="flex-wrap:nowrap;gap:6px;margin-bottom:8px">
    <button class="pa" data-a="logMove" data-v="-1" aria-label="이전 날"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button>
-   <h2 class="grow" style="margin:0;font-size:19px;justify-content:center">${it?'오늘':md(d.date)} 마무리</h2>
+   <h2 class="grow" style="margin:0;font-size:19px;justify-content:center">${it?'오늘':md(ds)}의 공부</h2>
    <button class="pa" data-a="logMove" data-v="1" aria-label="다음 날"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button>
   </div>
-  <div class="lst"><div><b class="j">${Math.floor(m/60)}<small>h</small> ${m%60}<small>m</small></b><span>순공</span></div><div><b class="j">${x.pg}</b><span>쪽</span></div><div><b class="j">${x.q}</b><span>문항</span></div><div><b class="j">${rv.done.length}<small>/${rv.done.length+rv.miss.length}</small></b><span>한 일</span></div></div>
+  <div class="lst" style="grid-template-columns:repeat(3,1fr)"><div><b class="j">${Math.floor(m/60)}<small>h</small> ${m%60}<small>m</small></b><span>공부 시간</span></div><div><b class="j">${x.pg}</b><span>쪽</span></div><div><b class="j">${x.q}</b><span>문항</span></div></div>
+  ${g.length?`<div class="sbar" style="height:12px">${g.map((i,k)=>`<i style="width:${i.m/gt*100}%;background:${COL[k%6]}"></i>`).join('')}</div><div class="slg">${g.map((i,k)=>`<span style="--c:${COL[k%6]}">${esc(i.s)} ${fm(i.m)}</span>`).join('')}</div>`:''}
 
-  ${rv.miss.length?`<span class="lb2">못 한 일 · 내일로 넘기기</span>${rv.miss.map(y=>`<div class="lmi"><span class="grow">${esc(y.t)}</span>${y.k==='시간표'&&y.id?`<button class="tday" data-a="carry" data-v="${esc(y.id)}">내일로</button>`:''}</div>`).join('')}`:rv.done.length?`<p class="lok">✓ 계획한 일을 다 해냈어요!</p>`:''}
-  ${rv.done.length?`<details class="ldn"><summary>한 일 ${rv.done.length}개 보기</summary>${rv.done.map(y=>`<div class="lmi"><span class="grow">${esc(y.t)}</span><small class="mute">${esc(y.info||'')}</small></div>`).join('')}</details>`:''}
+  <span class="lb2" style="margin-top:12px">공부한 것</span>
+  ${rows.map(r=>`<div class="rli"><span class="sic" style="background:${SIC[slotIc(r)][0]}"><svg viewBox="0 0 24 24">${SI[slotIc(r)]}</svg></span><button class="grow" data-a="slotEdit" data-v="${esc(r.id)}"><b>${esc(r.text)}</b><small class="mute">시간표 · ${+r.min?fm(+r.min):'완료'}${r.pg?' · '+r.pg+'쪽':''}${r.q?' · '+r.q+'문항':''}</small></button></div>`).join('')}
+  ${its.map((i,k)=>`<div class="rli"><span class="sic" style="background:var(--lavS)"><svg viewBox="0 0 24 24">${SI.note}</svg></span><button class="grow" data-a="recEdit" data-v="${k}"><b>${esc(i.what||i.s)}</b><small class="mute">${esc(i.s)} · ${fm(+i.m||0)}${i.pg?' · '+i.pg+'쪽':''}${i.q?' · '+i.q+'문항':''}</small></button>${ib('dl','recDel',String(k),'삭제')}</div>`).join('')}
+  ${!rows.length&&!its.length?`<p class="mute" style="margin:0 0 4px;font-size:14px">아직 기록이 없어요. 타이머로 재거나 아래에서 바로 적어요.</p>`:''}
 
-  <span class="lb2" style="margin-top:12px">컨디션</span>
-  <div class="cfs">${[1,2,3,4,5].map(n=>`<button class="${d.cond===n?'on':''}" data-a="cond" data-v="${n}" aria-label="${CL[n-1]}">${face(n,34)}</button>`).join('')}</div>
-  <div class="sjs" style="margin-top:8px">${['집','카페','도서관','기타'].map(p=>`<button class="${d.place===p?'on':''}" data-a="place" data-v="${p}">${p}</button>`).join('')}${d.place==='카페'?`<label class="pqi" style="flex:none;width:130px"><input type="number" inputmode="numeric" data-f="cost" value="${+d.cost||0}" aria-label="카페 비용"><span>원</span></label>`:''}</div>
-
-  <span class="lb2" style="margin-top:10px">한 줄 회고</span>
-  <textarea id="lNote" data-f="note" placeholder="오늘 잘한 점, 막힌 부분" style="min-height:64px">${esc(d.note)}</textarea>
-
-  <details class="ldn" ${xi.length?'open':''}><summary>시간표 밖에서 한 공부 ${xi.length?'· '+fh(xi.reduce((a,i)=>a+(+i.m||0),0)):''}</summary>
-   ${d.items.map((it2,i)=>`<div class="sub"><select data-f="s" data-i="${i}" aria-label="과목">${SUBJ.map(s=>`<option ${s===it2.s?'selected':''}>${s}</option>`).join('')}</select><input type="number" inputmode="numeric" min="0" step="10" data-f="m" data-i="${i}" value="${+it2.m||''}" placeholder="분" aria-label="분"><button class="ib" data-a="row-" data-v="${i}" aria-label="삭제">×</button></div>`).join('')}
-   <button class="padd" data-a="row+">+ 과목 시간 추가</button>
-  </details>
-
-  <div class="row" style="margin-top:12px;flex-wrap:nowrap"><button class="btn grow" data-a="logSave">${ex?'수정 저장':'마무리 저장'}</button>${ib('rs','resetAsk',d.date,'기록 초기화',' style="width:48px;height:48px"')}</div>
+  <div class="radd">
+   <span class="lb2">공부 기록 추가</span>
+   <div class="sjs">${SUBJ.map(s=>`<button class="${s===sj?'on':''}" data-a="recSj" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+   <input id="rW" placeholder="무엇을 했나요? (예: 운영체제 3장 스케줄링)">
+   <div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:6px"><label class="pqi"><input type="number" inputmode="numeric" id="rM" placeholder="0"><span>분</span></label><label class="pqi"><input type="number" inputmode="numeric" id="rP" placeholder="0"><span>쪽</span></label><label class="pqi"><input type="number" inputmode="numeric" id="rQ" placeholder="0"><span>문항</span></label></div>
+   <div class="row" style="gap:6px;margin-top:6px;flex-wrap:nowrap">${[[30,'30분'],[60,'1시간'],[90,'1시간 반'],[120,'2시간']].map(([n,lb])=>`<button class="tday grow" style="padding:6px 0" data-a="recQuick" data-v="${n}">${lb}</button>`).join('')}</div>
+   <button class="btn w" style="margin-top:8px" data-a="recAdd">기록하기</button>
+  </div>
  </section>
- ${rWeekRev(d.date)}
- ${(()=>{const qs2=Object.values(S.quotes).filter(q=>(q.date||'').startsWith(TODAY().slice(0,7))).sort((a,b)=>a.date<b.date?1:-1);return ` <details class="card qcard"><summary><span class="grow">${Number(TODAY().slice(5,7))}월의 좋아하는 문장</span><small class="mute">${qs2.length}개</small><button class="tday" data-a="qNew" data-v="${TODAY()}">+ 기록</button></summary>
-  ${qs2.length?qs2.map(qItem).join(''):'<p class="mute" style="margin:6px 0 0;font-size:14px">마음에 남은 문장을 적어 보세요. 하트를 누르면 홈에 보여요.</p>'}
- </details>`})()}
- <section class="card">
-  <h2>최근 기록</h2>
-  ${dates.length?dates.map(ds=>{const l=S.logs[ds]||{date:ds,place:''};return `<div class="li"><span>${l.cond?face(l.cond,34):'<span style="display:inline-block;width:34px"></span>'}</span><div class="m"><b>${md(ds)} · ${fh(mins(ds))}</b><span class="mute">${esc(allItems(ds).map(i=>i.s).join(', '))}${l.place?' · '+esc(l.place):''}${dayPQ(ds).pg?` · ${dayPQ(ds).pg}쪽`:''}${dayPQ(ds).q?` · 기출 ${dayPQ(ds).q}문항`:''}</span>${l.note?`<div style="font-size:14px">${esc(l.note)}</div>`:''}</div><div class="act">${EDDL('logOn','dayReset',ds)}</div></div>`}).join(''):'<p class="mute">아직 기록이 없어요. 오늘 첫 기록을 남겨 보세요!</p>'}
- </section>`;
+ ${rWeekRev(ds)}
+ ${(()=>{const qs2=Object.values(S.quotes).filter(q=>(q.date||'').startsWith(TODAY().slice(0,7))).sort((a,b)=>a.date<b.date?1:-1);return `<details class="card qcard"><summary><span class="grow">${Number(TODAY().slice(5,7))}월의 좋아하는 문장</span><small class="mute">${qs2.length}개</small><button class="tday" data-a="qNew" data-v="${TODAY()}">+ 기록</button></summary>${qs2.length?qs2.map(qItem).join(''):'<p class="mute" style="margin:6px 0 0;font-size:14px">마음에 남은 문장을 적어 보세요. 하트를 누르면 홈에 보여요.</p>'}</details>`})()}`;
 }
+function recEditSheet(k){const l=S.logs[logD]||{},i=(l.items||[])[+k];if(!i)return;openSheet(`<h3>공부 기록 고치기</h3><label class="f" for="reS">과목</label><select id="reS">${SUBJ.map(s=>`<option ${s===i.s?'selected':''}>${s}</option>`).join('')}</select><label class="f" for="reW">한 것</label><input id="reW" value="${esc(i.what||'')}"><div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:10px"><label class="pqi"><input type="number" inputmode="numeric" id="reM" value="${+i.m||''}"><span>분</span></label><label class="pqi"><input type="number" inputmode="numeric" id="reP" value="${+i.pg||''}"><span>쪽</span></label><label class="pqi"><input type="number" inputmode="numeric" id="reQ" value="${+i.q||''}"><span>문항</span></label></div><button class="btn w" style="margin-top:12px" data-a="recSave" data-v="${k}">저장</button>`)}
 
 function rEv(){
  const t=TODAY(),all=Object.values(S.events);
@@ -1474,7 +1474,7 @@ document.addEventListener('touchend',e=>{if(swX===null)return;const t=e.changedT
  if(swK==='cal'){if(fw){calM++;if(calM>11){calM=0;calY++}}else{calM--;if(calM<0){calM=11;calY--}}calAnim=fw?'l':'r';render(true);return}
  if(swK==='money'){const[y,m]=monM.split('-').map(Number);const d=new Date(y,m-1+(fw?1:-1),1);monM=d.getFullYear()+'-'+pad(d.getMonth()+1);slideMain(fw);render(true);return}
  if(swK==='day'){const n=addD(vd(),fw?1:-1);tDay=n===TODAY()?null:n;slideMain(fw);render(true);return}
- if(swK==='log'){loadDraft(addD(draft?draft.date:TODAY(),fw?1:-1));slideMain(fw);render(true);return}
+ if(swK==='log'){logD=addD(logD||TODAY(),fw?1:-1);slideMain(fw);render(true);return}
  const i=TABS.indexOf(tab),j=i+(fw?1:-1);if(j<0||j>=TABS.length)return;if(TABS[j]==='more')moreV=null;slideMain(fw);go(TABS[j]);
 },{passive:true});
 function slideMain(fw){const m=$('#main');m.classList.remove('swl','swr');void m.offsetWidth;m.classList.add(fw?'swl':'swr');setTimeout(()=>m.classList.remove('swl','swr'),300)}
@@ -1584,7 +1584,7 @@ document.addEventListener('click',ev=>{
  case'goalAdd':{const x=$('#gIn').value.trim();if(!x){$('#gIn').focus();break}const id=uid();put('goals',{id,month:`${calY}-${pad(calM+1)}`,text:x,done:false});break}
  case'goalTog':{const g=S.goals[v];if(g)put('goals',{...g,done:!g.done,at:!g.done?TODAY():''});break}
  case'goalDel':twoTap('g'+v,b,()=>del('goals',v));break;
- case'logOn':closeSheet();loadDraft(v);go('log');break;
+ case'logOn':closeSheet();logD=v||TODAY();go('log');break;
  case'row+':draft.items.push({s:SUBJ[0],m:30});render(true);break;
  case'row-':draft.items.splice(+v,1);render(true);break;
  case'stp':{const[k,n]=v.split(':');draft[k]=Math.max(0,(+draft[k]||0)+(+n));render(true);break}
@@ -1757,11 +1757,17 @@ document.addEventListener('click',ev=>{
  case'monEdit':monEditSheet(v);break;
  case'monSave':{const m=S.money[v];if(!m)break;put('money',{...m,amt:+$('#meA').value||0,cat:$('#meC').value,memo:$('#meM').value.trim(),date:$('#meD').value||m.date});closeSheet();toast('고쳤어요');break}
  case'monDel':{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='한 번 더 누르면 삭제';break}del('money',v);closeSheet();toast('지웠어요');break}
+ case'recSj':recSj=v;{const w=$('#rW')?$('#rW').value:'',mm=$('#rM')?$('#rM').value:'';render(true);if($('#rW'))$('#rW').value=w;if($('#rM'))$('#rM').value=mm}break;
+ case'recQuick':{const e=$('#rM');if(e)e.value=v;break}
+ case'recAdd':{const mm=+$('#rM').value||0,pg=+$('#rP').value||0,q=+$('#rQ').value||0,w=$('#rW').value.trim();if(!mm&&!pg&&!q&&!w){toast('공부한 것이나 시간을 적어 주세요');break}const ds=logD||TODAY(),l=S.logs[ds]?JSON.parse(JSON.stringify(S.logs[ds])):{...blank(ds)};l.items=l.items||[];const sj=recSj||lastSubj()||SUBJ[0];l.items.push({s:sj,m:mm,what:w,pg,q});put('logs',l);toast(`${sj} 기록했어요 ✏️`);break}
+ case'recDel':{const ds=logD||TODAY(),l=JSON.parse(JSON.stringify(S.logs[ds]||{}));if(!l.items)break;l.items.splice(+v,1);put('logs',l);break}
+ case'recEdit':recEditSheet(v);break;
+ case'recSave':{const ds=logD||TODAY(),l=JSON.parse(JSON.stringify(S.logs[ds]||{}));const i=l.items&&l.items[+v];if(!i)break;Object.assign(i,{s:$('#reS').value,what:$('#reW').value.trim(),m:+$('#reM').value||0,pg:+$('#reP').value||0,q:+$('#reQ').value||0});put('logs',l);closeSheet();toast('고쳤어요');break}
  case'setSat':SET.sat=v==='1';saveSet();break;
  case'setPal':SET.pal=v;applyPal();saveSet();break;
  case'setOpen':setK=setK===v?null:v;render(true);break;
  case'moreV':moreV=v||null;setK=null;if(tab!=='more'){go('more')}else{render(true);scrollTo(0,0)}break;
- case'logMove':{loadDraft(addD(draft?draft.date:TODAY(),+v));render(true);scrollTo(0,0);break}
+ case'logMove':{logD=addD(logD||TODAY(),+v);render(true);break}
  }
 });
 document.addEventListener('input',ev=>{
