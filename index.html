@@ -191,6 +191,9 @@ button{cursor:pointer}
 .ppck .lb small{letter-spacing:0;color:var(--mute);font-size:11px;margin-left:4px}.ppck .ck{padding:6px 0;font-size:14px}.ppck .ck .box{width:24px;height:24px;border-radius:8px}.ppck .ck .ib{width:30px;height:30px}.ppck .ck .ib svg{width:18px;height:18px}.padd.sm{padding:5px;margin-top:6px;font-size:13px}
 .cfs2{position:absolute;top:2px;right:1px;width:17px;height:17px;transform:rotate(10deg);z-index:2;filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)}
 .qmd{margin-top:8px}.qmd .qlist{padding:0 14px 12px}
+.dtag b{font-weight:400;font-size:14px;color:var(--deep);background:var(--card);border-radius:99px;padding:1px 7px;box-shadow:inset 0 0 0 1.5px var(--pinkS)}
+.pp-tt .grid i.hrt{background:var(--g2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5c-.5-.4-8-5.2-8-10.4C4 7.4 6 5.6 8.3 5.6c1.6 0 2.9.9 3.7 2.2.8-1.3 2.1-2.2 3.7-2.2 2.3 0 4.3 1.8 4.3 4.5 0 5.2-7.5 10-8 10.4z' fill='%23f48fb8'/%3E%3C/svg%3E") center/80% no-repeat}
+.nowt{letter-spacing:0;color:var(--deep)}.nowt b{font-weight:400;font-size:13px}
 </style>
 </head>
 <body>
@@ -484,8 +487,8 @@ const fh=m=>{const h=m/60;return (Math.round(h*10)/10)+'h'};
 
 const HOL={'2026-12-25':'성탄절','2027-01-01':'신정','2027-02-06':'설 연휴','2027-02-07':'설날','2027-02-08':'설 연휴','2027-02-09':'대체공휴일(설)','2027-03-01':'삼일절','2027-05-01':'노동절','2027-05-03':'대체공휴일(노동절)','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일','2027-07-17':'제헌절','2027-07-19':'대체공휴일(제헌절)','2027-08-15':'광복절','2027-08-16':'대체공휴일(광복절)','2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴','2027-10-03':'개천절','2027-10-04':'대체공휴일(개천절)','2027-10-09':'한글날','2027-10-11':'대체공휴일(한글날)'};
 const SUBJ=['프로그래밍','자료구조','알고리즘','컴퓨터구조','운영체제','네트워크','데이터베이스','소프트웨어공학','이산수학·이론','인공지능','정보교육론','교육학','기출·문제풀이','모의고사','복습·기타'];
-const KIND={'약속':'rose','가족행사':'lav','생일':'rose','여행':'sky','휴식':'lav','집안일':'but','공휴일':'red','시험':'mint','개인':'lav','명절':'red'};
-const KGRP={'약속':['약속','가족행사','여행'],'생일':['생일'],'개인':['휴식','집안일'],'공휴일':['공휴일'],'시험':['시험']};const grpOf=k=>Object.keys(KGRP).find(g=>KGRP[g].includes(k))||(k==='명절'?'공휴일':'개인');
+const KIND={'일':'sky','약속':'rose','가족행사':'lav','생일':'rose','여행':'sky','휴식':'lav','집안일':'but','공휴일':'red','시험':'mint','개인':'lav','명절':'red'};
+const KGRP={'약속':['약속','가족행사','여행'],'생일':['생일'],'개인':['휴식','집안일','일'],'공휴일':['공휴일'],'시험':['시험']};const grpOf=k=>Object.keys(KGRP).find(g=>KGRP[g].includes(k))||(k==='명절'?'공휴일':'개인');
 const IMP={off:['쉼',0],am:['오전만',.5],eve:['저녁 일정',.8],none:['영향 없음',1]};
 const REP={none:'반복 없음',week:'매주',year:'매년'};
 const AREA=['프로그래밍','자료구조','알고리즘','컴퓨터구조','운영체제','네트워크','데이터베이스','소프트웨어공학','이산수학·이론','인공지능','정보교육론','교육학'];
@@ -691,6 +694,7 @@ function ptCredit(dp,t,ms){
  else{const l=S.logs[t]?JSON.parse(JSON.stringify(S.logs[t])):{...blank(t)};l.items=l.items||[];const sj=lastSubj()||'복습·기타';const it=l.items.find(x=>x.s===sj);if(it)it.m=(+it.m||0)+m;else l.items.push({s:sj,m});put('logs',l);if(draft&&draft.date===t)loadDraft(t)}
  return m;
 }
+setInterval(()=>{const nt=document.getElementById('nowT');if(nt)nt.textContent=hmOf(new Date());},20000);
 setInterval(()=>{const p0=S.plans[TODAY()];if(p0&&p0.pt){const f=document.getElementById('ptf');if(f&&p0.pt.run)f.textContent=fmtL(ptMs(p0.pt));const g=+p0.pt.goal||0;if(p0.pt.run&&g&&!p0.pt.rang&&ptMs(p0.pt)>=g*60000){p0.pt.rang=true;try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}fire('ptPause');toast(`🎉 ${g}분 집중 완료! 잠깐 쉬어요`);if(!$('#sheet').hidden&&$('.tmbig'))tmSheet()}}
  const e=document.getElementById('ptm');if(!e)return;const p=S.plans[TODAY()];if(p&&p.pt&&p.pt.run){e.textContent=fmtL(ptMs(p.pt));const m=liveMins(TODAY()),a=document.getElementById('ppTot'),b=document.getElementById('ptTot');if(a&&vd()===TODAY())a.innerHTML=`${Math.floor(m/60)}<small>H</small> ${pad(m%60)}<small>M</small>`;if(b)b.textContent=`${Math.floor(m/60)}시간 ${m%60}분`}},1000);
 setInterval(()=>{const el=document.getElementById('tmr');if(!el)return;const dp=S.plans[TODAY()];if(dp&&dp.timer)el.textContent=fmtT(Date.now()-Date.parse(dp.timer.start))},1000);
@@ -878,6 +882,7 @@ const STK={
  'lantern':`<path d="M12 4.5c-3.5 0-6.5 2.8-6.5 7s3 7 6.5 7 6.5-2.8 6.5-7-3-7-6.5-7z" fill="#ffc0d4" ${O2}/><path d="M12 4.5c-1.6 1.8-2.4 4.2-2.4 7s.8 5.2 2.4 7M12 4.5c1.6 1.8 2.4 4.2 2.4 7s-.8 5.2-2.4 7" fill="none" ${O2}/><path d="M12 2v2.5M10.5 20.5h3M12 18.5v3.5" fill="none" ${O2}/>`,
  'hangul':`<rect x="4" y="4" width="16" height="16" rx="4" fill="#d3e6fa" ${O2}/><path d="M8 8.5h7.5v7" fill="none" stroke="#7c6cc4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.6 5.6l.4.9.9.4-.9.4-.4.9-.4-.9-.9-.4.9-.4z" fill="#ffb3cb"/>`,
  'flag':`<rect x="2.5" y="5" width="19" height="14" rx="2" fill="#fff" ${O2}/><g transform="rotate(-34 12 12)"><path d="M8.6 12a3.4 3.4 0 0 1 6.8 0 1.7 1.7 0 0 1-3.4 0 1.7 1.7 0 0 0-3.4 0z" fill="#f27b8a"/><path d="M8.6 12a3.4 3.4 0 0 0 6.8 0 1.7 1.7 0 0 0-3.4 0 1.7 1.7 0 0 1-3.4 0z" fill="#7aa6e8"/></g><g transform="translate(5.6 8.2) rotate(56)" stroke="#4a3f63" stroke-width=".75" stroke-linecap="round"><path d="M-1.3 -1.1h2.6M-1.3 0h2.6M-1.3 1.1h2.6"/></g><g transform="translate(18.4 15.8) rotate(56)" stroke="#4a3f63" stroke-width=".75" stroke-linecap="round"><path d="M-1.3 -1.1h2.6M-1.3 0h2.6M-1.3 1.1h2.6"/></g><g transform="translate(18.4 8.2) rotate(-56)" stroke="#4a3f63" stroke-width=".75" stroke-linecap="round"><path d="M-1.3 -1.1h2.6M-1.3 0h2.6M-1.3 1.1h2.6"/></g><g transform="translate(5.6 15.8) rotate(-56)" stroke="#4a3f63" stroke-width=".75" stroke-linecap="round"><path d="M-1.3 -1.1h2.6M-1.3 0h2.6M-1.3 1.1h2.6"/></g><path d="M1.5 4v16.5" fill="none" stroke="#c9a77a" stroke-width="1.3" stroke-linecap="round"/><circle cx="1.5" cy="3.6" r="1" fill="#ffd36b" ${O2}/>`,
+ '일':`<path d="M4 11.5L12 6l8 5.5V20H4z" fill="#d3e6fa" ${O2}/><path d="M2.8 12.3L12 5.8l9.2 6.5" fill="none" ${O2}/><rect x="10" y="15" width="4" height="5" rx=".8" fill="#ffd9a8" ${O2}/><rect x="6" y="13" width="2.6" height="2.4" rx=".5" fill="#fff" ${O2}/><rect x="15.4" y="13" width="2.6" height="2.4" rx=".5" fill="#fff" ${O2}/><circle cx="12" cy="10.6" r="1.6" fill="#fff" ${O2}/><path d="M12 10v.8l.5.3" fill="none" stroke="#5a4a6b" stroke-width=".8" stroke-linecap="round"/><path d="M12 5.8V2.5" fill="none" ${O2}/><path d="M12 2.5h3.6l-1 1 1 1H12z" fill="#ffb3cb" ${O2}/>`,
  '시험':`<path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="#fff" ${O2}/><path d="M15 3v4h4" fill="#e6ddf8" ${O2}/><path d="M8 12h4M8 15h6M8 18h3" fill="none" stroke="#c9b6f0" stroke-width="1.3" stroke-linecap="round"/><circle cx="15.5" cy="15.5" r="3.6" fill="none" stroke="#f2709c" stroke-width="1.6"/><path d="M14 15.6l1.1 1.1 2-2.2" fill="none" stroke="#f2709c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`,
  '여행':`<path d="M3.5 13l17-6.5-4 12.5-4.5-4-3 3v-4.5z" fill="#cfe4fb" ${O2}/><path d="M9 13.5l11.5-7" fill="none" ${O2}/>`,
 };
@@ -887,11 +892,11 @@ const holStk=n=>{if(!n)return '';if(HOLSTK[n])return STK[HOLSTK[n]];if(/성탄|�
 const stkOf=(kind,hol)=>kind==='명절'?STK['공휴일']:kind==='개인'?STK['고양이']:STK[kind]||(hol?STK['공휴일']:STK['휴식']);
 // ── 오늘의 공부 ──
 function todayStudy(t,rows,rest){
- if(rest)return `<div class="pp-r tds"><span class="lb">TODAY</span><p class="tdl">오늘은 <b>쉬는 날</b> 🌙 푹 쉬어요</p></div>`;
+ if(rest)return `<div class="pp-r tds"><span class="lb">TODAY${t===TODAY()?` <span class="nowt">· <b id="nowT">${hmOf(new Date())}</b></span>`:''}</span><p class="tdl">오늘은 <b>쉬는 날</b> 🌙 푹 쉬어요</p></div>`;
  const g=[];rows.filter(r=>!brk(r)).forEach(r=>{const k=slotIc(r);let x=g.find(y=>y.k===k);if(!x){x={k,n:0,d:0};g.push(x)}x.n++;if(r.st==='done'||+r.min>0)x.d++});
  if(!g.length)return '';
  const nm=g.slice(0,3).map(x=>SLAB[x.k]).join(' · ');
- return `<div class="pp-r tds"><span class="lb">TODAY</span><p class="tdl">오늘은 <b>${nm}</b> 하는 날</p><div class="tdc">${g.map(x=>`<span class="${x.d>=x.n?'ok':''}"><svg viewBox="0 0 24 24">${SI[x.k]}</svg>${SLAB[x.k]} <small>${x.d}/${x.n}</small></span>`).join('')}</div></div>`;
+ return `<div class="pp-r tds"><span class="lb">TODAY${t===TODAY()?` <span class="nowt">· <b id="nowT">${hmOf(new Date())}</b></span>`:''}</span><p class="tdl">오늘은 <b>${nm}</b> 하는 날</p><div class="tdc">${g.map(x=>`<span class="${x.d>=x.n?'ok':''}"><svg viewBox="0 0 24 24">${SI[x.k]}</svg>${SLAB[x.k]} <small>${x.d}/${x.n}</small></span>`).join('')}</div></div>`;
 }
 // ── 타이머 시트·버튼 ──
 const HCLK='<svg class="hic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17.5" r="11" fill="#fff" stroke="#5a4a6b" stroke-width="1.6"/><path d="M12.5 4.5h7M16 4.5v2.5M24.5 8.5l1.8-1.8" fill="none" stroke="#5a4a6b" stroke-width="1.6" stroke-linecap="round"/><path d="M16 11.5v6l3.5 2.2" fill="none" stroke="var(--hot)" stroke-width="2" stroke-linecap="round"/><ellipse cx="9.8" cy="21" rx="1.6" ry="1" fill="#ffb3cb"/><ellipse cx="22.2" cy="21" rx="1.6" ry="1" fill="#ffb3cb"/></svg>',HCHK='<svg class="hic" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="6" width="20" height="23" rx="4" fill="#fff" stroke="#5a4a6b" stroke-width="1.6"/><rect x="11" y="3.5" width="10" height="5" rx="2.3" fill="#e6ddf8" stroke="#5a4a6b" stroke-width="1.4"/><path d="M11 17.5l3.3 3.3 6.7-7" fill="none" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9.8" cy="24.5" rx="1.6" ry="1" fill="#ffb3cb"/><ellipse cx="22.2" cy="24.5" rx="1.6" ry="1" fill="#ffb3cb"/></svg>';
@@ -924,13 +929,13 @@ function tmSheet(){
 const fire=a=>{const b=document.createElement('button');b.dataset.a=a;b.hidden=true;document.body.appendChild(b);b.click();b.remove()};
 // ── 카페 쿠폰 ──
 function weekRange(t){const mon=addD(t,-((P(t).getDay()+6)%7));return[mon,addD(mon,6)]}
-function cafeOf(t){const[a,b]=weekRange(t);return Object.values(S.money).filter(m=>m.cat==='카페'&&m.type!=='in'&&m.date>=a&&m.date<=b).sort((x,y)=>x.date<y.date?-1:1)}
+function cafeOf(t){const a=t.slice(0,7)+'-01',b=t.slice(0,7)+'-31';return Object.values(S.money).filter(m=>m.cat==='카페'&&m.type!=='in'&&m.date>=a&&m.date<=b).sort((x,y)=>x.date<y.date?-1:1)}
 function cafeSheet(){
  const t=TODAY(),n=+SET.cafeWeek||0,used=cafeOf(t);
- openSheet(`<h3>이번 주 카페 쿠폰 ☕</h3>
+ openSheet(`<h3>${Number(t.slice(5,7))}월 카페 쿠폰 ☕</h3>
  <div class="cups">${Array.from({length:Math.max(n,used.length)},(_,i)=>{const u=used[i];return `<button class="cup ${u?'u':''}" ${u?`data-a="monEdit" data-v="${esc(u.id)}"`:''} aria-label="${u?'쓴 쿠폰':'남은 쿠폰'}"><svg viewBox="0 0 24 24">${STK['약속']}</svg><small>${u?sd(u.date)+'<br>'+won(u.amt):'남음'}</small></button>`}).join('')}</div>
- <p class="mute" style="font-size:13px;margin:6px 0 10px">${Math.max(0,n-used.length)}장 남았어요 · 쓴 쿠폰을 누르면 고칠 수 있어요</p>
- ${used.length<n?`<span class="lb2">쿠폰 쓰기</span><div class="row" style="gap:6px;flex-wrap:nowrap"><input type="date" id="cfD" value="${t}" class="grow" style="width:auto"><label class="pqi" style="flex:1"><input type="number" inputmode="numeric" id="cfA" value="${+SET.cafeCost||''}" placeholder="금액"><span>원</span></label></div><input id="cfM" placeholder="카페 이름 (선택)" style="margin-top:6px"><button class="btn w" style="margin-top:8px" data-a="cafeUse">쿠폰 사용 · 가계부에 기록</button>`:'<p class="lok" style="text-align:center">이번 주 쿠폰을 다 썼어요!</p>'}`);
+ <p class="mute" style="font-size:13px;margin:6px 0 10px">${Math.max(0,n-used.length)}장 남았어요 · 매달 1일에 ${n}장으로 다시 채워져요</p>
+ ${used.length<n?`<span class="lb2">쿠폰 쓰기</span><div class="row" style="gap:6px;flex-wrap:nowrap"><input type="date" id="cfD" value="${t}" class="grow" style="width:auto"><label class="pqi" style="flex:1"><input type="number" inputmode="numeric" id="cfA" value="${+SET.cafeCost||''}" placeholder="금액"><span>원</span></label></div><input id="cfM" placeholder="카페 이름 (선택)" style="margin-top:6px"><button class="btn w" style="margin-top:8px" data-a="cafeUse">쿠폰 사용 · 가계부에 기록</button>`:'<p class="lok" style="text-align:center">이번 달 쿠폰을 다 썼어요!</p>'}`);
 }
 // ── 가계부 ──
 const won=n=>(+n||0).toLocaleString('ko-KR')+'원';
@@ -980,13 +985,13 @@ function rPlanner(t){
  let h0=6,h1=24;rows.forEach(r=>{if(r.s)h0=Math.min(h0,Math.floor(tm(r.s)/60));if(r.e)h1=Math.max(h1,Math.ceil(tm(r.e)/60))});h1=Math.min(h1,24);
  const ss=[...(dp.sess||[])];if(it&&dp.pt&&dp.pt.run&&dp.pt.start)ss.push({s:hmOf(new Date(dp.pt.start)),e:hmOf(now),i:dp.pt.i});
  const sesC=x=>{const r=dp.rows.find(y=>y.id===x.i);return r?SIC[slotIc(r)][1]:SIC.star[1]};
- const cell=m=>{const se=ss.find(x=>tm(x.s)<=m+9&&m<tm(x.e)+(x.s===x.e?1:0));if(se)return `background:${sesC(se)}`;const r=rows.find(r=>r.s&&r.e&&tm(r.s)<=m&&m<tm(r.e));if(!r)return '';const k=slotIc(r);
+ const cell=m=>{const se=ss.find(x=>tm(x.s)<=m+9&&m<tm(x.e)+(x.s===x.e?1:0));if(se)return 'hrt';const r=rows.find(r=>r.s&&r.e&&tm(r.s)<=m&&m<tm(r.e));if(!r)return '';const k=slotIc(r);
   if(r.ev)return 'background:repeating-linear-gradient(45deg,var(--off) 0 3px,transparent 3px 6px)';
   if(brk(r))return 'background:var(--peachS)';
   if(r.st==='done')return `background:color-mix(in srgb,${SIC[k][1]} 45%,transparent)`;
   if(r.st==='skip')return 'background:var(--off)';
   return `background:${SIC[k][0]}`};
- let grid='';for(let h=h0;h<h1;h++){grid+=`<div class="gh ${it&&now.getHours()===h?'on':''}">${h>12?h-12:h}</div>`;for(let i=0;i<6;i++){const m=h*60+i*10;grid+=`<i style="${cell(m)}" class="${it&&nM>=m&&nM<m+10?'nw':''}"></i>`}}
+ let grid='';for(let h=h0;h<h1;h++){grid+=`<div class="gh ${it&&now.getHours()===h?'on':''}">${h>12?h-12:h}</div>`;for(let i=0;i<6;i++){const m=h*60+i*10;const cs=cell(m);grid+=`<i style="${cs==='hrt'?'':cs}" class="${cs==='hrt'?'hrt ':''}${it&&nM>=m&&nM<m+10?'nw':''}"></i>`}}
  const item=r=>{const b=brk(r),run=tmr&&tmr.i===r.id,k=slotIc(r),n=isN(r);const chips=[r.min&&!b?`${r.min}분`:'',r.pg?`${r.pg}쪽`:'',r.q?`${r.q}문항`:''].filter(Boolean);
   return `<div class="pi st-${r.st||'no'} ${b?'brk':''} ${r.ev?'evr':''} ${n?'now':''}">
    <span class="pd" style="background:${r.ev?'var(--hot)':SIC[k][1]}"></span>
@@ -1007,7 +1012,7 @@ function rPlanner(t){
    <div class="dd2"><span>D-DAY</span><b class="j">${dd>0?'D-'+dd:dd===0?'D-DAY':'끝'}</b></div>
   </div>
   ${todayStudy(t,dp.rows,rest&&!rows.length)}
-  ${(()=>{const w=week(t),left=Math.max(0,(+SET.cafeWeek||0)-w.cafe),pc=w.target?Math.min(100,Math.round(w.done/(w.target*60)*100)):0;return `<div class="wkc2"><button class="wk2p" data-a="tab" data-v="calendar"><svg viewBox="0 0 24 24" aria-hidden="true">${SPEN.s}</svg>이번 주 <b class="j">${fh(w.done)}</b><small>/${Math.round(w.target*10)/10}h</small><i style="--p:${pc}%"></i></button><button class="wk2p cf" data-a="cafeOpen"><svg viewBox="0 0 24 24" aria-hidden="true">${STK['카페']}</svg>쿠폰 <b class="j">${left}</b><small>장</small></button></div>`})()}
+  ${(()=>{const w=week(t),left=Math.max(0,(+SET.cafeWeek||0)-cafeOf(TODAY()).length),pc=w.target?Math.min(100,Math.round(w.done/(w.target*60)*100)):0;return `<div class="wkc2"><button class="wk2p" data-a="tab" data-v="calendar"><svg viewBox="0 0 24 24" aria-hidden="true">${SPEN.s}</svg>이번 주 <b class="j">${fh(w.done)}</b><small>/${Math.round(w.target*10)/10}h</small><i style="--p:${pc}%"></i></button><button class="wk2p cf" data-a="cafeOpen"><svg viewBox="0 0 24 24" aria-hidden="true">${STK['카페']}</svg>쿠폰 <b class="j">${left}</b><small>장</small></button></div>`})()}
   ${rCheck(t)}
   ${favs.length?`<div class="pp-r"><span class="lb">TODAY'S GOAL</span><p class="pg2">${goal}</p></div>`:''}
   <div class="pp-r pp-st">
@@ -1021,7 +1026,7 @@ function rPlanner(t){
     ${rest&&!rows.length?`<div class="rest" style="padding:10px 0">${face(4,34)}<div style="font-size:14px">${esc(pl.msg)}</div></div>`:rows.map(item).join('')}
     <button class="padd" data-a="slotAdd">+ 할 일 추가</button>
    </div>
-   <div class="pp-tt"><span class="lb">TIME TABLE</span><div class="grid">${grid}</div><div class="ttlg"><span><i style="background:var(--lavS);border:1px solid var(--line)"></i>계획</span><span><i style="background:var(--hot)"></i>순공</span></div></div>
+   <div class="pp-tt"><span class="lb">TIME TABLE</span><div class="grid">${grid}</div><div class="ttlg"><span><i style="background:var(--lavS);border:1px solid var(--line)"></i>계획</span><span><i style="background:transparent;color:#f48fb8;width:auto;height:auto;font-style:normal">♥</i>순공</span></div></div>
   </div>
   ${pl.ev&&pl.ev.filter(e=>!e.ts).length?`<div class="note" style="margin:8px 0 0">오늘 일정: ${pl.ev.filter(e=>!e.ts).map(e=>esc(e.title)+' ('+IMP[e.imp][0]+')').join(', ')}</div>`:''}
   <div class="pp-r pp-ph">
@@ -1037,7 +1042,7 @@ function rHome(){
  const dd=Math.round((P(SET.exam)-P(T0))/864e5);
  const logs=Object.values(S.logs).filter(l=>l.date<=t).sort((a,b)=>a.date<b.date?1:-1);
  const low=logs.length>=2&&logs[0].cond<=2&&logs[1].cond<=2;
- const left=Math.max(0,(+SET.cafeWeek||0)-w.cafe);
+ const left=Math.max(0,(+SET.cafeWeek||0)-cafeOf(TODAY()).length);
  const mx=Math.max(1,...w.days.map(d=>Math.max(d.a*60,d.m)));
  const pi=Math.max(0,Math.min(4,ph)),inP=ph<=4;
  const tdAll=inP?todos(pi):[],tdOpen=tdAll.filter(x=>!x.done),tdPct=tdAll.length?Math.round((tdAll.length-tdOpen.length)/tdAll.length*100):0;
@@ -1414,7 +1419,7 @@ function SETS(){return [
  ['exam','cal','시험 일정',`${sd(SET.exam)} 시험`],
  ['work','note','학교 근무',`${sd(SET.workEnd)}까지`],
  ['sat','star','토요일 공부',SET.sat?`${+SET.satH}시간`:'쉬기'],
- ['cafe','meal','카페 쿠폰',`주 ${+SET.cafeWeek}장`],
+ ['cafe','meal','카페 쿠폰',`매달 ${+SET.cafeWeek}장`],
  ['budget','note','한 달 예산',SET.budget?won(SET.budget):'없음'],
  ['ui','pen','실업급여 구직활동',SET.uiDay?`${+SET.uiN||1}회/4주`:'등록 전'],
  ['gh','code','GitHub 백업',GHAPP?(ghTok()?'연결됨':'연결 전'):'휴대폰 앱'],
@@ -1424,7 +1429,7 @@ function setBody(k){
  if(k==='exam')return `<label class="f" for="sExam">1차 시험일 (공고 나오면 수정)</label><input type="date" id="sExam" data-set="exam" value="${SET.exam}"><p class="mute" style="font-size:13px">시험일을 바꾸면 기간·D-day·하루 계획이 모두 다시 계산돼요.</p>`;
  if(k==='work')return `<label class="f" for="sWork">학교 근무 마지막 날</label><input type="date" id="sWork" data-set="workEnd" value="${SET.workEnd}"><p class="mute" style="font-size:13px">이날까지는 평일 1시간·토요일 위주로, 다음 날부터 평일 하루 종일 공부로 계획돼요.</p>`;
  if(k==='sat')return `<div class="seg"><button class="${SET.sat?'':'on'}" data-a="setSat" data-v="0">쉬기</button><button class="${SET.sat?'on':''}" data-a="setSat" data-v="1">공부하기</button></div>${SET.sat?`<label class="f" for="sSatH">토요일 공부 시간</label><input type="number" inputmode="decimal" id="sSatH" data-set="satH" min="1" max="9" value="${+SET.satH}">`:''}<p class="mute" style="font-size:13px">학교를 그만둔 뒤(1월~) 토요일에 적용돼요.</p>`;
- if(k==='cafe')return `<label class="f" for="sCafe">한 주에 쓸 카페 쿠폰 (장)</label><input type="number" inputmode="numeric" id="sCafe" data-set="cafeWeek" min="0" max="7" value="${+SET.cafeWeek}"><label class="f" for="sCost">카페 1회 비용 (원)</label><input type="number" inputmode="numeric" id="sCost" data-set="cafeCost" value="${+SET.cafeCost}">`;
+ if(k==='cafe')return `<label class="f" for="sCafe">한 달에 쓸 카페 쿠폰 (매달 1일에 다시 채워져요)</label><input type="number" inputmode="numeric" id="sCafe" data-set="cafeWeek" min="0" max="7" value="${+SET.cafeWeek}"><label class="f" for="sCost">카페 1회 비용 (원)</label><input type="number" inputmode="numeric" id="sCost" data-set="cafeCost" value="${+SET.cafeCost}">`;
  if(k==='budget')return `<label class="f" for="sBud">한 달 생활비 예산 (원)</label><input type="number" inputmode="numeric" id="sBud" data-set="budget" value="${+SET.budget||''}" placeholder=""><p class="mute" style="font-size:13px">가계부에서 이번 달 남은 예산을 보여 줘요.</p>`;
  if(k==='pal')return `<div class="pals">${[['lav','보라','#c9b6f0','#f4effc'],['pink','핑크','#ffbcd0','#fff4f7'],['ivory','아이보리','#e6d4b5','#fbf8f1']].map(([id,n,c1,c2])=>`<button class="${(SET.pal||'lav')===id?'on':''}" data-a="setPal" data-v="${id}"><i style="background:linear-gradient(135deg,${c1},${c2})"></i>${n}</button>`).join('')}</div>`;
  if(k==='ui')return `<p class="mute" style="font-size:13px;margin:0 0 8px">3월부터 4주마다 실업인정을 받으려면 구직활동 기록이 필요해요.</p><button class="btn s w" data-a="uiOpen">구직활동 기록 · 실업인정일 열기</button>`;
@@ -1580,7 +1585,7 @@ function resetDay(ds){
 }
 function twoTap(key,btn,fn){if(pend[key]){delete pend[key];fn();return}if(btn.classList.contains('ib')){pend[key]=1;btn.classList.add('arm');toast('한 번 더 누르면 삭제돼요');setTimeout(()=>{delete pend[key];btn.classList.remove('arm')},3000);return}pend[key]=1;btn.textContent='한 번 더 누르면 삭제';setTimeout(()=>{delete pend[key];if(btn.isConnected)btn.textContent='삭제'},3000)}
 
-const KDEF={'약속':'eve','가족행사':'off','생일':'eve','공휴일':'off','여행':'off','휴식':'off','집안일':'none','개인':'none','시험':'none'};
+const KDEF={'일':'none','약속':'eve','가족행사':'off','생일':'eve','공휴일':'off','여행':'off','휴식':'off','집안일':'none','개인':'none','시험':'none'};
 function ksubHTML(g,k){const l=KGRP[g];return l.length>1?l.map(x=>`<button type="button" class="${x===k?'on':''}" data-a="kPick" data-v="${x}"><svg viewBox="0 0 24 24">${STK[x]}</svg>${x==='약속'?'만남':x}</button>`).join(''):''}
 function evForm(e,preDate){
  e=e||{id:uid(),title:'',kind:'약속',start:preDate||'',end:'',imp:KDEF['약속'],rep:'none',memo:''};
