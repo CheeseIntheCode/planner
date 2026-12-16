@@ -185,6 +185,10 @@ button{cursor:pointer}
 .wkp svg{width:26px;height:26px;grid-row:span 2}.wkp span{font-size:11.5px;color:var(--mute)}.wkp b{font-weight:400;font-size:16px;white-space:nowrap}.wkp small{font-size:11px;color:var(--mute)}
 .wkp i{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:linear-gradient(90deg,var(--a1),var(--hot));border-radius:0 4px 4px 0}
 .phck{border:0;background:var(--pinkS);color:var(--hot);font:12.5px Jua,sans-serif;border-radius:99px;padding:3px 10px;cursor:pointer;white-space:nowrap}
+.wkc2{display:flex;gap:6px;padding:6px 0 8px;border-bottom:2px dashed var(--pinkS)}
+.wk2p{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:4px;border:0;border-radius:99px;background:var(--pinkS);padding:3px 11px 4px 5px;font-size:12px;color:var(--mute);cursor:pointer;white-space:nowrap}.wk2p.cf{background:var(--lavS)}
+.wk2p svg{width:19px;height:19px}.wk2p b{font-weight:400;font-size:14px;color:var(--ink)}.wk2p small{font-size:11px}.wk2p i{position:absolute;left:0;bottom:0;height:2.5px;width:var(--p);background:var(--hot);opacity:.6}
+.ppck .lb small{letter-spacing:0;color:var(--mute);font-size:11px;margin-left:4px}.ppck .ck{padding:6px 0;font-size:14px}.ppck .ck .box{width:24px;height:24px;border-radius:8px}.ppck .ck .ib{width:30px;height:30px}.ppck .ck .ib svg{width:18px;height:18px}.padd.sm{padding:5px;margin-top:6px;font-size:13px}
 </style>
 </head>
 <body>
@@ -636,14 +640,14 @@ function rCheck(t){
  if(isT&&GHAPP&&SET.ghTokExp&&(P(SET.ghTokExp)-P(t))/864e5<=14)auto.push({done:false,text:`GitHub 토큰 다시 만들기 (${md(SET.ghTokExp)} 만료)`,a:'ghRenew',v:''});
  if(isT&&GHAPP){const cy=SET.bakCycle||'day',due=cy==='day'||(cy==='fri'&&P(t).getDay()===5)||(cy==='fri'&&SET.lastBackup&&(P(t)-P(SET.lastBackup))/864e5>=7);if(cy!=='off'&&(due||SET.lastBackup===t))auto.push({done:SET.lastBackup===t,text:'GitHub에 공부 기록 백업하기',a:'bakOut',v:''})}
  const dl=dailyOn(t),all=auto.length+dl.length,dn=auto.filter(x=>x.done).length+dl.filter(x=>(x.done||{})[t]).length;
- return `<section class="card">
-  <h2>${HCHK}${isT?'오늘 ':md(t)+' '}체크리스트 <small>${dn}/${all}</small></h2>
+ return `<div class="pp-r ppck">
+  <span class="lb">CHECK LIST <small>${dn}/${all}</small></span>
   ${auto.map(x=>`<div class="ck ${x.done?'done':''}"><button class="box" data-a="${x.a}" data-v="${esc(x.v)}" aria-label="${x.done?'완료됨 · 열기':'하러 가기'}">${x.done?CHK:''}</button><button class="t tlink" data-a="${x.a}" data-v="${esc(x.v)}">${esc(x.text)}</button><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></div>`).join('')}
   ${dl.map(x=>{const d=!!(x.done||{})[t];return `<div class="ck ${d?'done':''}"><button class="box" data-a="dTog" data-v="${esc(x.id)}" aria-label="완료 표시">${d?CHK:''}</button><span class="t">${esc(x.text)}${x.rep?' <span class="mute" style="font-size:12px;text-decoration:none;display:inline-block">매일</span>':''}</span>${ib('dl','dDel',x.id,'삭제')}</div>`}).join('')}
   
   ${chkAdd?`<div class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="dIn" class="grow" placeholder="체크할 일" style="width:auto"><button class="btn s" data-a="dAdd" style="padding:0 12px">추가</button></div>
-  <label class="row mute" style="gap:6px;margin-top:6px;font-size:13px"><input type="checkbox" id="dRep" style="width:18px;min-height:18px"> 매일 반복</label>`:`<button class="padd" data-a="chkAddOn">+ 체크할 일 추가</button>`}
- </section>`;
+  <label class="row mute" style="gap:6px;margin-top:6px;font-size:13px"><input type="checkbox" id="dRep" style="width:18px;min-height:18px"> 매일 반복</label>`:`<button class="padd sm" data-a="chkAddOn">+ 체크할 일</button>`}
+ </div>`;
 }
 const CLK='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="var(--card)" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const PI={play:'<path d="M8 5l11 7-11 7z" fill="currentColor"/>',pause:'<path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/>',stop:'<rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/>'};
@@ -1001,7 +1005,8 @@ function rPlanner(t){
    <div class="dd2"><span>D-DAY</span><b class="j">${dd>0?'D-'+dd:dd===0?'D-DAY':'끝'}</b></div>
   </div>
   ${todayStudy(t,dp.rows,rest&&!rows.length)}
-  ${(()=>{const w=week(t),left=Math.max(0,(+SET.cafeWeek||0)-w.cafe),pc=w.target?Math.min(100,Math.round(w.done/(w.target*60)*100)):0;return `<div class="wkc"><button class="wkp" data-a="tab" data-v="calendar"><svg viewBox="0 0 24 24" aria-hidden="true">${SPEN.s}</svg><span>이번 주</span><b class="j">${fh(w.done)}<small> / ${Math.round(w.target*10)/10}h</small></b><i style="--p:${pc}%"></i></button><button class="wkp cf" data-a="cafeOpen"><svg viewBox="0 0 24 24" aria-hidden="true">${STK['카페']}</svg><span>카페 쿠폰</span><b class="j">${left}<small>장 남음</small></b></button></div>`})()}
+  ${(()=>{const w=week(t),left=Math.max(0,(+SET.cafeWeek||0)-w.cafe),pc=w.target?Math.min(100,Math.round(w.done/(w.target*60)*100)):0;return `<div class="wkc2"><button class="wk2p" data-a="tab" data-v="calendar"><svg viewBox="0 0 24 24" aria-hidden="true">${SPEN.s}</svg>이번 주 <b class="j">${fh(w.done)}</b><small>/${Math.round(w.target*10)/10}h</small><i style="--p:${pc}%"></i></button><button class="wk2p cf" data-a="cafeOpen"><svg viewBox="0 0 24 24" aria-hidden="true">${STK['카페']}</svg>쿠폰 <b class="j">${left}</b><small>장</small></button></div>`})()}
+  ${rCheck(t)}
   ${favs.length?`<div class="pp-r"><span class="lb">TODAY'S GOAL</span><p class="pg2">${goal}</p></div>`:''}
   <div class="pp-r pp-st">
    <div><span class="lb">STUDY TIME</span><b class="j big" id="ppTot">${Math.floor(doneM/60)}<small>H</small> ${pad(doneM%60)}<small>M</small></b></div>
@@ -1038,7 +1043,6 @@ function rHome(){
  const it=t===T0;
  return `
  ${rPlanner(t)}
- ${rCheck(t)}
  ${inP?(()=>{const L=phaseLoad(pi,t>p[pi].s?t:null);return L&&(L.lvl==='tight'||L.lvl==='add')?loadCard(true):''})():''}
  ${low&&left?`<div class="note">이틀 연속 컨디션이 낮았어요. 오늘은 쿠폰 쓰고 카페에서 가볍게 공부해 봐요.</div>`:''}`;
 }
