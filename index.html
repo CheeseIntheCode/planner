@@ -195,6 +195,7 @@ button{cursor:pointer}
 .pp-tt .grid i.hrt{background:var(--g2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5c-.5-.4-8-5.2-8-10.4C4 7.4 6 5.6 8.3 5.6c1.6 0 2.9.9 3.7 2.2.8-1.3 2.1-2.2 3.7-2.2 2.3 0 4.3 1.8 4.3 4.5 0 5.2-7.5 10-8 10.4z' fill='%23f48fb8'/%3E%3C/svg%3E") center/80% no-repeat}
 .nowt{letter-spacing:0;color:var(--deep)}.nowt b{font-weight:400;font-size:13px}
 .nav{max-width:560px;margin:0 auto;border-radius:22px 22px 0 0}.nav button{font-size:12.5px}
+.fold{margin-top:4px}.fold>summary{list-style:none;cursor:pointer;font-size:12.5px;color:var(--mute);padding:5px 2px;display:flex;align-items:center;gap:4px}.fold>summary::-webkit-details-mark{display:none}.fold>summary::before{content:'›';display:inline-block;transition:transform .2s;color:var(--hot)}.fold[open]>summary::before{transform:rotate(90deg)}
 </style>
 </head>
 <body>
@@ -648,8 +649,10 @@ function rCheck(t){
  const dl=dailyOn(t),all=auto.length+dl.length,dn=auto.filter(x=>x.done).length+dl.filter(x=>(x.done||{})[t]).length;
  return `<div class="pp-r ppck">
   <span class="lb">CHECK LIST <small>${dn}/${all}</small></span>
-  ${auto.map(x=>`<div class="ck ${x.done?'done':''}"><button class="box" data-a="${x.a}" data-v="${esc(x.v)}" aria-label="${x.done?'완료됨 · 열기':'하러 가기'}">${x.done?CHK:''}</button><button class="t tlink" data-a="${x.a}" data-v="${esc(x.v)}">${esc(x.text)}</button><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></div>`).join('')}
-  ${dl.map(x=>{const d=!!(x.done||{})[t];return `<div class="ck ${d?'done':''}"><button class="box" data-a="dTog" data-v="${esc(x.id)}" aria-label="완료 표시">${d?CHK:''}</button><span class="t">${esc(x.text)}${x.rep?' <span class="mute" style="font-size:12px;text-decoration:none;display:inline-block">매일</span>':''}</span>${ib('dl','dDel',x.id,'삭제')}</div>`}).join('')}
+  ${(()=>{const A=x=>`<div class="ck ${x.done?'done':''}"><button class="box" data-a="${x.a}" data-v="${esc(x.v)}" aria-label="${x.done?'완료됨 · 열기':'하러 가기'}">${x.done?CHK:''}</button><button class="t tlink" data-a="${x.a}" data-v="${esc(x.v)}">${esc(x.text)}</button><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></div>`;
+   const D=x=>{const d=!!(x.done||{})[t];return `<div class="ck ${d?'done':''}"><button class="box" data-a="dTog" data-v="${esc(x.id)}" aria-label="완료 표시">${d?CHK:''}</button><span class="t">${esc(x.text)}${x.rep?' <span class="mute" style="font-size:12px;text-decoration:none;display:inline-block">매일</span>':''}</span>${ib('dl','dDel',x.id,'삭제')}</div>`};
+   const ao=auto.filter(x=>!x.done),ad=auto.filter(x=>x.done),lo=dl.filter(x=>!(x.done||{})[t]),ld=dl.filter(x=>!!(x.done||{})[t]);
+   return ao.map(A).join('')+lo.map(D).join('')+(ad.length+ld.length?`<details class="fold"><summary>끝낸 일 ${ad.length+ld.length}개</summary>${ad.map(A).join('')}${ld.map(D).join('')}</details>`:'')})()}
   
   ${chkAdd?`<div class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="dIn" class="grow" placeholder="체크할 일" style="width:auto"><button class="btn s" data-a="dAdd" style="padding:0 12px">추가</button></div>
   <label class="row mute" style="gap:6px;margin-top:6px;font-size:13px"><input type="checkbox" id="dRep" style="width:18px;min-height:18px"> 매일 반복</label>`:`<button class="padd sm" data-a="chkAddOn">+ 체크할 일</button>`}
@@ -1024,7 +1027,7 @@ function rPlanner(t){
   <div class="pp-body">
    <div class="pp-todo">
     <span class="lb">TO DO LIST</span>
-    ${rest&&!rows.length?`<div class="rest" style="padding:10px 0">${face(4,34)}<div style="font-size:14px">${esc(pl.msg)}</div></div>`:rows.map(item).join('')}
+    ${rest&&!rows.length?`<div class="rest" style="padding:10px 0">${face(4,34)}<div style="font-size:14px">${esc(pl.msg)}</div></div>`:(()=>{const fin=r=>!r.ev&&(r.st==='done'||r.st==='skip');const op=rows.filter(r=>!fin(r)),dn2=rows.filter(fin);return op.map(item).join('')+(op.length?'':'<p class="lok" style="margin:6px 0">오늘 할 일을 다 끝냈어요 🎉</p>')+(dn2.length?`<details class="fold"><summary>끝낸 일 ${dn2.length}개</summary>${dn2.map(item).join('')}</details>`:'')})()}
     <button class="padd" data-a="slotAdd">+ 할 일 추가</button>
    </div>
    <div class="pp-tt"><span class="lb">TIME TABLE</span><div class="grid">${grid}</div><div class="ttlg"><span><i style="background:var(--lavS);border:1px solid var(--line)"></i>계획</span><span><i style="background:transparent;color:#f48fb8;width:auto;height:auto;font-style:normal">♥</i>순공</span></div></div>
