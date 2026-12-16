@@ -173,6 +173,7 @@ button{cursor:pointer}
 .lseg button{font-family:Jua}
 .seg2{display:flex;gap:6px;margin:10px 2px 0}.seg2 button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:5px 14px;font:14px Jua,sans-serif;color:var(--ink);cursor:pointer}.seg2 button.on{background:var(--hot);border-color:var(--hot);color:#fff}
 .nup{font-family:Jua}
+.rsel{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:0 4px 0 12px;margin-bottom:6px}.rsel span{font:13px Jua,sans-serif;color:var(--hot);flex:none}.rsel select{border:0;background:transparent;min-height:42px;padding:0 4px;font-size:15px}
 </style>
 </head>
 <body>
@@ -1170,7 +1171,7 @@ function mockChart(mk){
 const RCAT=[['교과내용학','book','#b8a4ec','#f1ecfb'],['교과교육학','note','#8fd3bd','#edf9f4'],['교육학','cap','#f4abc8','#fdeef5'],['기출문제','pen','#ffb79c','#fff2eb']];
 const rcOf=(s,txt)=>{const x=(s||'')+' '+(txt||'');if(RCAT.some(c=>c[0]===s))return s;if(/기출/.test(x))return '기출문제';if(/교과교육|교수.?학습|교육과정|평가|교재 연구/.test(x))return '교과교육학';if(/교육학|교육심리|교육행정|교육사회/.test(x))return '교육학';return '교과내용학'};
 const rcInfo=c=>RCAT.find(x=>x[0]===c)||RCAT[0];
-const RSUB=['프로그래밍','자료구조','알고리즘','컴구OS','NW','DB','SW공학','이산수학','AI'];const RSUBMAP={'컴퓨터구조':'컴구OS','운영체제':'컴구OS','네트워크':'NW','데이터베이스':'DB','소프트웨어공학':'SW공학','이산수학·이론':'이산수학','인공지능':'AI'};let recSub=null;
+const RSUB=['프로그래밍','자료구조','알고리즘','컴구OS','NW','DB','SW공학','이산수학','AI'];const RFULL={'프로그래밍':'프로그래밍 (C/L)','자료구조':'자료구조','알고리즘':'알고리즘','컴구OS':'컴퓨터구조·운영체제','NW':'네트워크','DB':'데이터베이스','SW공학':'소프트웨어공학','이산수학':'이산수학','AI':'인공지능'};const RSUBMAP={'컴퓨터구조':'컴구OS','운영체제':'컴구OS','네트워크':'NW','데이터베이스':'DB','소프트웨어공학':'SW공학','이산수학·이론':'이산수학','인공지능':'AI'};let recSub=null;
 const subOf=i=>{const v=i.sub||i.s||'';const n=RSUBMAP[v]||v;return RSUB.includes(n)?n:''};
 let recSj=null,logD=null;
 function logSeg(){return `<div class="seg lseg" style="margin-top:12px"><button class="${logV!=='past'?'on':''}" data-a="logV" data-v="study">공부 기록</button><button class="${logV==='past'?'on':''}" data-a="logV" data-v="past">기출</button></div>`}
@@ -1192,11 +1193,11 @@ function rLog(){
    <button class="pa" data-a="logMove" data-v="1" aria-label="다음 날"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button>
   </div>
   <div class="lst" style="grid-template-columns:repeat(3,1fr)"><div><b class="j">${Math.floor(m/60)}<small>h</small> ${m%60}<small>m</small></b><span>공부 시간</span></div><div><b class="j">${x.pg}</b><span>쪽</span></div><div><b class="j">${x.q}</b><span>문항</span></div></div>
-  <div class="rcs">${RCAT.map(([c,k,col,bg])=>`<div style="background:${bg}"><svg viewBox="0 0 24 24">${SI[k]}</svg><span>${c}${c==='교과내용학'?(()=>{const sb=[...new Set(its.filter(i=>rcOf(i.s,i.what)==='교과내용학'&&subOf(i)).map(subOf))];return sb.length?' · '+sb.slice(0,2).join(', '):''})():''}</span><b class="j">${tot[c]?fm(tot[c]):'—'}</b><i style="width:${(tot[c]||0)/tt*100}%;background:${col}"></i></div>`).join('')}</div>
+  <div class="rcs">${RCAT.map(([c,k,col,bg])=>`<div style="background:${bg}"><svg viewBox="0 0 24 24">${SI[k]}</svg><span>${c}${c==='교과내용학'?(()=>{const sb=[...new Set(its.filter(i=>rcOf(i.s,i.what)==='교과내용학'&&subOf(i)).map(subOf))].map(x=>RFULL[x]||x);return sb.length?' · '+sb.slice(0,2).join(', '):''})():''}</span><b class="j">${tot[c]?fm(tot[c]):'—'}</b><i style="width:${(tot[c]||0)/tt*100}%;background:${col}"></i></div>`).join('')}</div>
 
   <div class="radd">
    <div class="rcp">${RCAT.map(([c,k,col,bg])=>`<button class="${c===cat?'on':''}" style="${c===cat?`background:${bg};border-color:${col}`:''}" data-a="recSj" data-v="${c}"><svg viewBox="0 0 24 24">${SI[k]}</svg>${c}</button>`).join('')}</div>
-   ${cat==='교과내용학'?(()=>{if(recSub===null){const last=Object.values(S.logs).sort((a,b)=>a.date<b.date?1:-1).flatMap(z=>(z.items||[]).map(subOf)).find(Boolean);recSub=last||''}const SH={'프로그래밍':'C/L'};const sm={};Object.values(S.logs).forEach(z=>(z.items||[]).forEach(i=>{const b=subOf(i);if(b)sm[b]=(sm[b]||0)+(+i.m||0)}));return `<div class="rsg">${RSUB.map(x=>`<button class="${x===recSub?'on':''}" data-a="recSub" data-v="${x}" title="${x}" aria-label="${x}">${SH[x]||x}${sm[x]?`<small>${Math.round(sm[x]/6)/10}h</small>`:''}</button>`).join('')}</div>`})():''}
+   ${cat==='교과내용학'?(()=>{if(recSub===null){const last=Object.values(S.logs).sort((a,b)=>a.date<b.date?1:-1).flatMap(z=>(z.items||[]).map(subOf)).find(Boolean);recSub=last||''}const SH={'프로그래밍':'C/L'};const sm={};Object.values(S.logs).forEach(z=>(z.items||[]).forEach(i=>{const b=subOf(i);if(b)sm[b]=(sm[b]||0)+(+i.m||0)}));return `<label class="rsel"><span>과목</span><select id="rSub" data-rsub="1" aria-label="교과내용학 과목"><option value="" ${!recSub?'selected':''}>과목 고르기</option>${RSUB.map(x=>`<option value="${x}" ${x===recSub?'selected':''}>${RFULL[x]||x}${sm[x]?` · ${Math.round(sm[x]/6)/10}h`:''}</option>`).join('')}</select></label>`})():''}
    <input id="rW" placeholder="무엇을 했나요?" enterkeyhint="done">
    ${recent.length?`<div class="sjs" style="margin-top:6px">${recent.map(w=>`<button data-a="recFill" data-v="${esc(w)}">${esc(w)}</button>`).join('')}</div>`:''}
    <div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:6px"><label class="pqi"><input type="number" inputmode="numeric" id="rM" placeholder="0"><span>분</span></label><label class="pqi"><input type="number" inputmode="numeric" id="rP" placeholder="0"><span>쪽</span></label><label class="pqi"><input type="number" inputmode="numeric" id="rQ" placeholder="0"><span>문항</span></label></div>
@@ -1205,13 +1206,13 @@ function rLog(){
   </div>
 
   <span class="lb2" style="margin-top:12px">공부한 것 ${rows.length+its.length?`<small class="mute">${rows.length+its.length}개</small>`:''}</span>
-  ${its.map((i,k)=>({i,k})).reverse().map(({i,k})=>`<div class="rli">${ico(rcOf(i.s,i.what))}<button class="grow" data-a="recEdit" data-v="${k}"><b>${esc(i.what||rcOf(i.s,i.what))}</b><small class="mute">${rcOf(i.s,i.what)}${subOf(i)?' · '+subOf(i):''}${+i.m?' · '+fm(+i.m):''}${i.pg?' · '+i.pg+'쪽':''}${i.q?' · '+i.q+'문항':''}</small></button>${ib('dl','recDel',String(k),'삭제')}</div>`).join('')}
+  ${its.map((i,k)=>({i,k})).reverse().map(({i,k})=>`<div class="rli">${ico(rcOf(i.s,i.what))}<button class="grow" data-a="recEdit" data-v="${k}"><b>${esc(i.what||rcOf(i.s,i.what))}</b><small class="mute">${rcOf(i.s,i.what)}${subOf(i)?' · '+(RFULL[subOf(i)]||subOf(i)):''}${+i.m?' · '+fm(+i.m):''}${i.pg?' · '+i.pg+'쪽':''}${i.q?' · '+i.q+'문항':''}</small></button>${ib('dl','recDel',String(k),'삭제')}</div>`).join('')}
   ${rows.map(r=>`<div class="rli">${ico(rcOf(r.subj,r.text))}<button class="grow" data-a="slotEdit" data-v="${esc(r.id)}"><b>${esc(r.text)}</b><small class="mute">시간표 · ${rcOf(r.subj,r.text)}${+r.min?' · '+fm(+r.min):''}${r.pg?' · '+r.pg+'쪽':''}${r.q?' · '+r.q+'문항':''}</small></button></div>`).join('')}
   ${!rows.length&&!its.length?`<p class="mute" style="margin:0;font-size:14px">아직 기록이 없어요. 타이머로 재면 자동으로 들어오고, 위에서 바로 적을 수도 있어요.</p>`:''}
  </section>
  ${(()=>{const qs2=Object.values(S.quotes).filter(q=>(q.date||'').startsWith(TODAY().slice(0,7))).sort((a,b)=>a.date<b.date?1:-1);return `<details class="card qcard"><summary><span class="grow">${Number(TODAY().slice(5,7))}월의 좋아하는 문장</span><small class="mute">${qs2.length}개</small><button class="tday" data-a="qNew" data-v="${TODAY()}">+ 기록</button></summary>${qs2.length?qs2.map(qItem).join(''):'<p class="mute" style="margin:6px 0 0;font-size:14px">마음에 남은 문장을 적어 보세요. 하트를 누르면 홈에 보여요.</p>'}</details>`})()}`;
 }
-function recEditSheet(k){const l=S.logs[logD]||{},i=(l.items||[])[+k];if(!i)return;openSheet(`<h3>공부 기록 고치기</h3><label class="f" for="reS">분류</label><select id="reS">${RCAT.map(([c])=>`<option ${c===rcOf(i.s,i.what)?'selected':''}>${c}</option>`).join('')}</select><label class="f" for="reB">세부 과목 (교과내용학)</label><select id="reB"><option value="">없음</option>${RSUB.map(x=>`<option ${x===subOf(i)?'selected':''}>${x}</option>`).join('')}</select><label class="f" for="reW">한 것</label><input id="reW" value="${esc(i.what||'')}"><div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:10px"><label class="pqi"><input type="number" inputmode="numeric" id="reM" value="${+i.m||''}"><span>분</span></label><label class="pqi"><input type="number" inputmode="numeric" id="reP" value="${+i.pg||''}"><span>쪽</span></label><label class="pqi"><input type="number" inputmode="numeric" id="reQ" value="${+i.q||''}"><span>문항</span></label></div><button class="btn w" style="margin-top:12px" data-a="recSave" data-v="${k}">저장</button>`)}
+function recEditSheet(k){const l=S.logs[logD]||{},i=(l.items||[])[+k];if(!i)return;openSheet(`<h3>공부 기록 고치기</h3><label class="f" for="reS">분류</label><select id="reS">${RCAT.map(([c])=>`<option ${c===rcOf(i.s,i.what)?'selected':''}>${c}</option>`).join('')}</select><label class="f" for="reB">세부 과목 (교과내용학)</label><select id="reB"><option value="">없음</option>${RSUB.map(x=>`<option value="${x}" ${x===subOf(i)?'selected':''}>${RFULL[x]||x}</option>`).join('')}</select><label class="f" for="reW">한 것</label><input id="reW" value="${esc(i.what||'')}"><div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:10px"><label class="pqi"><input type="number" inputmode="numeric" id="reM" value="${+i.m||''}"><span>분</span></label><label class="pqi"><input type="number" inputmode="numeric" id="reP" value="${+i.pg||''}"><span>쪽</span></label><label class="pqi"><input type="number" inputmode="numeric" id="reQ" value="${+i.q||''}"><span>문항</span></label></div><button class="btn w" style="margin-top:12px" data-a="recSave" data-v="${k}">저장</button>`)}
 
 function rEv(){
  const t=TODAY(),all=Object.values(S.events);
@@ -1854,6 +1855,7 @@ document.addEventListener('change',ev=>{
   openSheet(`<h3>백업 불러오기</h3><p style="margin:0 0 10px">${d.at?md(String(d.at).slice(0,10))+'에 만든 ':''}백업 파일의 ${n}개 항목을 지금 기록에 합쳐요. 같은 항목은 백업 내용으로 바뀌고, 백업에 없는 지금 기록은 그대로 남아요.</p><div class="row"><button class="btn grow" data-a="bakGo">불러오기</button><button class="btn g grow" data-a="close">취소</button></div>`)});return}
  const el=ev.target;
  if(el.dataset.f==='date'&&el.value){const keep=S.logs[el.value]?null:draft;loadDraft(el.value);if(keep){draft={...keep,id:el.value,date:el.value}}render(true)}
+ if(el.dataset.rsub){recSub=el.value;const keep=['rW','rM','rP','rQ'].map(id=>$('#'+id)?$('#'+id).value:'');render(true);['rW','rM','rP','rQ'].forEach((id,k)=>{if($('#'+id))$('#'+id).value=keep[k]});return}
  if(el.dataset.wr){const id='wr-'+el.dataset.wr;put('goals',{...(S.goals[id]||{}),id,wr:1,week:el.dataset.wr,text:el.value});toast('이번 주 회고를 저장했어요');return}
  if(el.dataset.cpq&&calSel){const dp=dayPlan(calSel);dp[el.dataset.cpq]=Math.max(0,+el.value||0);savePlan(dp);toast('저장했어요');return}
  if(el.dataset.set){const k=el.dataset.set;if(!el.value)return;SET[k]=['exam','workEnd'].includes(k)?el.value:+el.value;saveSet()}
