@@ -179,6 +179,12 @@ button{cursor:pointer}
 .pkc button::after{bottom:3px!important}
 .ctb{margin-left:6px;vertical-align:middle}.ctb svg{width:28px;height:28px}
 .tback svg,.pkt svg{animation:tsw 3s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.tback svg,.pkt svg{animation:none}}
+.hic{width:34px;height:34px;flex:none}.hh{display:flex;align-items:center;gap:6px}
+.wkc{display:grid;grid-template-columns:1.35fr 1fr;gap:6px;padding:8px 0;border-bottom:2px dashed var(--pinkS)}
+.wkp{position:relative;overflow:hidden;display:grid;grid-template-columns:26px 1fr;grid-template-rows:auto auto;column-gap:6px;align-items:center;text-align:left;border:0;border-radius:14px;padding:7px 10px 9px;background:var(--pinkS);color:var(--ink);cursor:pointer}.wkp.cf{background:var(--lavS)}
+.wkp svg{width:26px;height:26px;grid-row:span 2}.wkp span{font-size:11.5px;color:var(--mute)}.wkp b{font-weight:400;font-size:16px;white-space:nowrap}.wkp small{font-size:11px;color:var(--mute)}
+.wkp i{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:linear-gradient(90deg,var(--a1),var(--hot));border-radius:0 4px 4px 0}
+.phck{border:0;background:var(--pinkS);color:var(--hot);font:12.5px Jua,sans-serif;border-radius:99px;padding:3px 10px;cursor:pointer;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -631,7 +637,7 @@ function rCheck(t){
  if(isT&&GHAPP){const cy=SET.bakCycle||'day',due=cy==='day'||(cy==='fri'&&P(t).getDay()===5)||(cy==='fri'&&SET.lastBackup&&(P(t)-P(SET.lastBackup))/864e5>=7);if(cy!=='off'&&(due||SET.lastBackup===t))auto.push({done:SET.lastBackup===t,text:'GitHub에 공부 기록 백업하기',a:'bakOut',v:''})}
  const dl=dailyOn(t),all=auto.length+dl.length,dn=auto.filter(x=>x.done).length+dl.filter(x=>(x.done||{})[t]).length;
  return `<section class="card">
-  <h2>${isT?'오늘 ':md(t)+' '}체크리스트 <small>${dn}/${all}</small></h2>
+  <h2>${HCHK}${isT?'오늘 ':md(t)+' '}체크리스트 <small>${dn}/${all}</small></h2>
   ${auto.map(x=>`<div class="ck ${x.done?'done':''}"><button class="box" data-a="${x.a}" data-v="${esc(x.v)}" aria-label="${x.done?'완료됨 · 열기':'하러 가기'}">${x.done?CHK:''}</button><button class="t tlink" data-a="${x.a}" data-v="${esc(x.v)}">${esc(x.text)}</button><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></div>`).join('')}
   ${dl.map(x=>{const d=!!(x.done||{})[t];return `<div class="ck ${d?'done':''}"><button class="box" data-a="dTog" data-v="${esc(x.id)}" aria-label="완료 표시">${d?CHK:''}</button><span class="t">${esc(x.text)}${x.rep?' <span class="mute" style="font-size:12px;text-decoration:none;display:inline-block">매일</span>':''}</span>${ib('dl','dDel',x.id,'삭제')}</div>`}).join('')}
   
@@ -882,6 +888,7 @@ function todayStudy(t,rows,rest){
  return `<div class="pp-r tds"><span class="lb">TODAY</span><p class="tdl">오늘은 <b>${nm}</b> 하는 날</p><div class="tdc">${g.map(x=>`<span class="${x.d>=x.n?'ok':''}"><svg viewBox="0 0 24 24">${SI[x.k]}</svg>${SLAB[x.k]} <small>${x.d}/${x.n}</small></span>`).join('')}</div></div>`;
 }
 // ── 타이머 시트·버튼 ──
+const HCLK='<svg class="hic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17.5" r="11" fill="#fff" stroke="#5a4a6b" stroke-width="1.6"/><path d="M12.5 4.5h7M16 4.5v2.5M24.5 8.5l1.8-1.8" fill="none" stroke="#5a4a6b" stroke-width="1.6" stroke-linecap="round"/><path d="M16 11.5v6l3.5 2.2" fill="none" stroke="var(--hot)" stroke-width="2" stroke-linecap="round"/><ellipse cx="9.8" cy="21" rx="1.6" ry="1" fill="#ffb3cb"/><ellipse cx="22.2" cy="21" rx="1.6" ry="1" fill="#ffb3cb"/></svg>',HCHK='<svg class="hic" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="6" width="20" height="23" rx="4" fill="#fff" stroke="#5a4a6b" stroke-width="1.6"/><rect x="11" y="3.5" width="10" height="5" rx="2.3" fill="#e6ddf8" stroke="#5a4a6b" stroke-width="1.4"/><path d="M11 17.5l3.3 3.3 6.7-7" fill="none" stroke="var(--hot)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="9.8" cy="24.5" rx="1.6" ry="1" fill="#ffb3cb"/><ellipse cx="22.2" cy="24.5" rx="1.6" ry="1" fill="#ffb3cb"/></svg>';
 let tmGoal=0;
 function tmFab(){
  let f=document.getElementById('tmFab');if(!f){f=document.createElement('button');f.id='tmFab';f.dataset.a='tmOpen';f.setAttribute('aria-label','순공 타이머');document.body.appendChild(f)}
@@ -895,14 +902,14 @@ function tmSheet(){
  const tk=sel==='etc'?{text:'추가 공부'}:(dp.rows.find(r=>r.id===sel)||{text:'추가 공부'});
  const list=`<div class="tks">${tasks.map(r=>`<button class="tk ${sel===r.id?'on':''} ${r.st==='done'?'dn':''}" data-a="tmTask" data-v="${esc(r.id)}"><span>${esc(r.text)}</span><small>${r.min||0}분${r.s?' · '+esc(r.s):''}</small></button>`).join('')}<button class="tk ${sel==='etc'?'on':''}" data-a="tmTask" data-v="etc"><span>추가 공부 (시간표 밖)</span><small>기록에 들어가요</small></button></div>`;
  if(!pt){
-  openSheet(`<h3>순공 타이머 ⏰</h3>
+  openSheet(`<h3 class="hh">${HCLK}순공 타이머</h3>
   <span class="lb2">무엇을 공부할까요?</span>${list}
   <span class="lb2" style="margin-top:10px">어떻게 잴까요?</span>
   <div class="tmm">${[[0,'자유롭게'],[25,'25분 집중'],[50,'50분 집중'],[90,'90분']].map(([n,l])=>`<button class="${tmGoal===n?'on':''}" data-a="tmGoal" data-v="${n}">${l}</button>`).join('')}</div>
   <p class="mute" style="font-size:12px;margin:6px 0 10px">${tmGoal?`${tmGoal}분이 되면 알려 주고 잠깐 쉬기로 바뀌어요.`:'끝내기를 누를 때까지 계속 재요.'}</p>
   <button class="btn w" data-a="tmStart">▶ 시작하기</button>`);return}
  const g=+pt.goal||0,ms=ptMs(pt);
- openSheet(`<h3>${pt.run?'집중하는 중 ✏️':'잠깐 쉬는 중 ☕'}</h3>
+ openSheet(`<h3 class="hh">${HCLK}${pt.run?'집중하는 중':'잠깐 쉬는 중'}</h3>
   <div class="tmbig"><span id="ptm" class="ptm on">${fmtL(ms)}</span>${g?`<small class="mute">목표 ${g}분</small>`:''}</div>
   <p style="text-align:center;margin:0 0 10px"><b>${esc(tk.text)}</b></p>
   <div class="row" style="gap:8px;flex-wrap:nowrap">${pt.run?`<button class="btn s grow" data-a="tmPause">잠깐 쉬기</button>`:`<button class="btn s grow" data-a="tmResume">다시 시작</button>`}<button class="btn grow" data-a="tmStop">끝내기</button></div>
@@ -994,6 +1001,7 @@ function rPlanner(t){
    <div class="dd2"><span>D-DAY</span><b class="j">${dd>0?'D-'+dd:dd===0?'D-DAY':'끝'}</b></div>
   </div>
   ${todayStudy(t,dp.rows,rest&&!rows.length)}
+  ${(()=>{const w=week(t),left=Math.max(0,(+SET.cafeWeek||0)-w.cafe),pc=w.target?Math.min(100,Math.round(w.done/(w.target*60)*100)):0;return `<div class="wkc"><button class="wkp" data-a="tab" data-v="calendar"><svg viewBox="0 0 24 24" aria-hidden="true">${SPEN.s}</svg><span>이번 주</span><b class="j">${fh(w.done)}<small> / ${Math.round(w.target*10)/10}h</small></b><i style="--p:${pc}%"></i></button><button class="wkp cf" data-a="cafeOpen"><svg viewBox="0 0 24 24" aria-hidden="true">${STK['카페']}</svg><span>카페 쿠폰</span><b class="j">${left}<small>장 남음</small></b></button></div>`})()}
   ${favs.length?`<div class="pp-r"><span class="lb">TODAY'S GOAL</span><p class="pg2">${goal}</p></div>`:''}
   <div class="pp-r pp-st">
    <div><span class="lb">STUDY TIME</span><b class="j big" id="ppTot">${Math.floor(doneM/60)}<small>H</small> ${pad(doneM%60)}<small>M</small></b></div>
@@ -1011,7 +1019,7 @@ function rPlanner(t){
   ${pl.ev&&pl.ev.filter(e=>!e.ts).length?`<div class="note" style="margin:8px 0 0">오늘 일정: ${pl.ev.filter(e=>!e.ts).map(e=>esc(e.title)+' ('+IMP[e.imp][0]+')').join(', ')}</div>`:''}
   <div class="pp-r pp-ph">
    <span class="lb">PERIOD</span>
-   <div class="row" style="justify-content:space-between;gap:6px"><b class="j" style="font-weight:400">${ph<0?'곧 '+esc(p[0].n)+' 시작':ph>4?'시험 완료':esc(p[ph].n)} <span class="phd">${ph>=0&&ph<=4?`(${md(p[ph].s).replace(/\(.\)/,'')}–${md(p[ph].e).replace(/\(.\)/,'')})`:ph<0?`(${md(p[0].s).replace(/\(.\)/,'')}부터)`:''}</span></b>${inP?`<span class="mute" style="font-size:12px">기간 체크 ${(()=>{const a=todos(pi);return a.length?Math.round(a.filter(x=>x.done).length/a.length*100):0})()}%</span>`:''}</div>
+   <div class="row" style="justify-content:space-between;gap:6px"><b class="j" style="font-weight:400">${ph<0?'곧 '+esc(p[0].n)+' 시작':ph>4?'시험 완료':esc(p[ph].n)} <span class="phd">${ph>=0&&ph<=4?`(${md(p[ph].s).replace(/\(.\)/,'')}–${md(p[ph].e).replace(/\(.\)/,'')})`:ph<0?`(${md(p[0].s).replace(/\(.\)/,'')}부터)`:''}</span></b>${inP?`<button class="phck" data-a="todoAll">${(()=>{const a=todos(pi),o=a.filter(x=>!x.done).length;return o?`체크 ${o}개 남음 ›`:'체크 완료 ✓'})()}</button><span hidden>${(()=>{const a=todos(pi);return a.length?Math.round(a.filter(x=>x.done).length/a.length*100):0})()}%</span>`:''}</div>
    <div class="track">${p.map((x,i)=>`<div class="${i===ph?'on':i<ph?'past':''}"></div>`).join('')}</div>
   </div>
   <div class="row pp-tools"><button class="ptl" data-a="planMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="#e3d9ff" stroke="#5a4a6b" stroke-width="1.5"/><path d="M12 7.8V12l2.8 1.8" fill="none" stroke="#5a4a6b" stroke-width="1.6" stroke-linecap="round"/><circle cx="18.5" cy="5.5" r="2.4" fill="#ff9fb8" stroke="#5a4a6b" stroke-width="1.2"/></svg>시간표 설정</button><button class="ptl" data-a="resetAsk" data-v="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 19.5L3.8 14.8a1.6 1.6 0 0 1 0-2.3l8.7-8.7a1.6 1.6 0 0 1 2.3 0l4.7 4.7a1.6 1.6 0 0 1 0 2.3L12 19.5z" fill="#ffc6d5" stroke="#5a4a6b" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 9l7 7" stroke="#5a4a6b" stroke-width="1.5"/><path d="M12 19.5h8" stroke="#5a4a6b" stroke-width="1.5" stroke-linecap="round"/></svg>기록 지우기</button></div>
@@ -1031,11 +1039,6 @@ function rHome(){
  return `
  ${rPlanner(t)}
  ${rCheck(t)}
- <section class="card hmini">
-  <button class="hm" data-a="todoAll"><span class="lb2">${inP?esc(p[pi].n):'기간'} 체크</span><b class="j">${tdOpen.length?tdOpen.length+'개 남음':'완료!'}</b></button>
-  <button class="hm" data-a="tab" data-v="calendar"><span class="lb2">이번 주</span><b class="j">${fh(w.done)} <small>/ ${Math.round(w.target*10)/10}h</small></b></button>
-  <button class="hm" data-a="cafeOpen"><span class="lb2">카페 쿠폰</span><b class="j">${left}장</b></button>
- </section>
  ${inP?(()=>{const L=phaseLoad(pi,t>p[pi].s?t:null);return L&&(L.lvl==='tight'||L.lvl==='add')?loadCard(true):''})():''}
  ${low&&left?`<div class="note">이틀 연속 컨디션이 낮았어요. 오늘은 쿠폰 쓰고 카페에서 가볍게 공부해 봐요.</div>`:''}`;
 }
