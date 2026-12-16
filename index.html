@@ -144,6 +144,11 @@ button{cursor:pointer}
 .rcs span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .calc .stk{position:static;display:flex;justify-content:center;margin:1px 0 0}.calc .stk svg{width:22px;height:22px;margin:0 -3px}
 .calc .cal button::after{content:"";position:absolute;left:7px;right:7px;bottom:4px;height:3px;border-radius:3px;background:var(--pc,transparent)}
+.calc .cal button.red{color:#f08a8a}.calc .cal button.red.sun{color:#f08a8a}
+.evb.k-red{background:#ffe5e5}.tag.k-red{background:#ffadad}.legend .k-red{background:#ffadad}
+.cal .ch{min-height:0}.cal .spn{width:17px;height:17px;display:block;margin:1px auto 0}
+.kpick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.kpick button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font:13px Jua,sans-serif;color:var(--ink);cursor:pointer}.kpick svg{width:32px;height:32px;filter:drop-shadow(0 1px 1px rgba(90,74,107,.2))}.kpick button.on{border-color:var(--hot);background:var(--pinkS);transform:scale(1.04)}
+.evx summary{font-size:13px}
 </style>
 </head>
 <body>
@@ -437,7 +442,7 @@ const fh=m=>{const h=m/60;return (Math.round(h*10)/10)+'h'};
 
 const HOL={'2026-12-25':'성탄절','2027-01-01':'신정','2027-02-06':'설 연휴','2027-02-07':'설날','2027-02-08':'설 연휴','2027-02-09':'대체공휴일(설)','2027-03-01':'삼일절','2027-05-01':'노동절','2027-05-03':'대체공휴일(노동절)','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일','2027-07-17':'제헌절','2027-07-19':'대체공휴일(제헌절)','2027-08-15':'광복절','2027-08-16':'대체공휴일(광복절)','2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴','2027-10-03':'개천절','2027-10-04':'대체공휴일(개천절)','2027-10-09':'한글날','2027-10-11':'대체공휴일(한글날)'};
 const SUBJ=['프로그래밍','자료구조','알고리즘','컴퓨터구조','운영체제','네트워크','데이터베이스','소프트웨어공학','이산수학·이론','인공지능','정보교육론','교육학','기출·문제풀이','모의고사','복습·기타'];
-const KIND={'약속':'rose','가족행사':'lav','명절':'pink','공휴일':'peach','여행':'sky','개인':'but','시험':'mint'};
+const KIND={'약속':'rose','가족행사':'lav','공휴일':'red','여행':'sky','개인':'but','시험':'mint','명절':'red'};
 const IMP={off:['쉼',0],am:['오전만',.5],eve:['저녁 일정',.8],none:['영향 없음',1]};
 const REP={none:'반복 없음',week:'매주',year:'매년'};
 const AREA=['프로그래밍','자료구조','알고리즘','컴퓨터구조','운영체제','네트워크','데이터베이스','소프트웨어공학','이산수학·이론','인공지능','정보교육론','교육학'];
@@ -556,7 +561,7 @@ function slotForm(r){
  const nw=!r;r=r||{id:uid(),s:'',e:'',text:'',subj:'',st:'',min:0};
  openSheet(`<h3>${nw?'시간대 추가':'시간대 고치기'}</h3><input type="hidden" id="zId" value="${esc(r.id)}">
  <div class="row"><div class="grow"><label class="f" for="zS">시작</label><input type="time" id="zS" value="${esc(r.s)}"></div><div class="grow"><label class="f" for="zE">끝</label><input type="time" id="zE" value="${esc(r.e)}"></div></div>
- <label class="f" for="zT">할 일</label><input id="zT" value="${esc(r.text)}" placeholder="예: 운영체제 기본서 3장">
+ <label class="f" for="zT">할 일</label><input id="zT" value="${esc(r.text)}" placeholder="">
  <label class="f" for="zJ">과목 (타이머 기록에 쓰여요)</label><select id="zJ"><option value="">고르지 않음</option>${SUBJ.map(s=>`<option ${s===r.subj?'selected':''}>${s}</option>`).join('')}</select>
  ${nw?'':`<label class="f" for="zM">이 시간대에 실제로 공부한 시간 (분)</label><input type="number" inputmode="numeric" id="zM" value="${+r.min||0}">`}
  ${r.pg||r.q?`<p class="mute" style="font-size:13px;margin:8px 0 0">타이머로 기록한 분량: ${[r.pg?r.pg+'쪽':'',r.q?r.q+'문항':''].filter(Boolean).join(' · ')}</p>`:''}
@@ -580,7 +585,7 @@ function uiSheet(){
  ${u.acts.map(x=>`<div class="li"><div class="m"><b>${esc(x.m)}</b><span class="mute">${md(x.d)}</span></div><div class="act">${ib('dl','uiDel',x.id,'삭제')}</div></div>`).join('')||'<p class="mute" style="margin:0 0 6px">이번 회차 기록이 아직 없어요.</p>'}
  ${u.nx<=addD(t,7)?`<button class="btn s w" style="margin:6px 0" data-a="uiRec" data-v="${u.nx}">${u.rec?'✓ 실업인정 신청 완료 (취소)':md(u.nx)+' 실업인정 신청 완료 표시'}</button>`:''}`;
  openSheet(`<h3>실업급여 구직활동</h3>${head}
- ${u.noday?'':`<input id="uiM" placeholder="한 일 (예: A사 입사지원, 고용센터 프로그램)" style="margin-top:6px"><div class="row" style="flex-wrap:nowrap;margin-top:6px"><input type="date" id="uiD" value="${t}" class="grow" style="width:auto"><button class="btn s" data-a="uiAdd" style="padding:0 16px">기록</button></div><p class="mute" style="font-size:12px;margin:6px 0 10px">증빙(지원 화면 캡처, 확인서 등)은 따로 챙겨 두세요. 인정되는 활동과 횟수는 고용센터 안내를 따라 주세요.</p>`}
+ ${u.noday?'':`<input id="uiM" placeholder="한 일" style="margin-top:6px"><div class="row" style="flex-wrap:nowrap;margin-top:6px"><input type="date" id="uiD" value="${t}" class="grow" style="width:auto"><button class="btn s" data-a="uiAdd" style="padding:0 16px">기록</button></div><p class="mute" style="font-size:12px;margin:6px 0 10px">증빙(지원 화면 캡처, 확인서 등)은 따로 챙겨 두세요. 인정되는 활동과 횟수는 고용센터 안내를 따라 주세요.</p>`}
  ${cfg}`);
 }
 let chkAdd=false;
@@ -600,7 +605,7 @@ function rCheck(t){
   ${auto.map(x=>`<div class="ck ${x.done?'done':''}"><button class="box" data-a="${x.a}" data-v="${esc(x.v)}" aria-label="${x.done?'완료됨 · 열기':'하러 가기'}">${x.done?CHK:''}</button><button class="t tlink" data-a="${x.a}" data-v="${esc(x.v)}">${esc(x.text)}</button><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></div>`).join('')}
   ${dl.map(x=>{const d=!!(x.done||{})[t];return `<div class="ck ${d?'done':''}"><button class="box" data-a="dTog" data-v="${esc(x.id)}" aria-label="완료 표시">${d?CHK:''}</button><span class="t">${esc(x.text)}${x.rep?' <span class="mute" style="font-size:12px;text-decoration:none;display:inline-block">매일</span>':''}</span>${ib('dl','dDel',x.id,'삭제')}</div>`}).join('')}
   
-  ${chkAdd?`<div class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="dIn" class="grow" placeholder="체크할 일 (예: 단어 카드 보기)" style="width:auto"><button class="btn s" data-a="dAdd" style="padding:0 12px">추가</button></div>
+  ${chkAdd?`<div class="row" style="margin-top:8px;flex-wrap:nowrap"><input id="dIn" class="grow" placeholder="체크할 일" style="width:auto"><button class="btn s" data-a="dAdd" style="padding:0 12px">추가</button></div>
   <label class="row mute" style="gap:6px;margin-top:6px;font-size:13px"><input type="checkbox" id="dRep" style="width:18px;min-height:18px"> 매일 반복</label>`:`<button class="padd" data-a="chkAddOn">+ 체크할 일 추가</button>`}
  </section>`;
 }
@@ -814,12 +819,13 @@ const STK={
  '약속':`<path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="#ffd3e2" ${O2}/><path d="M16 10.5h1.5a2 2 0 0 1 0 4H16" fill="none" ${O2}/><path d="M10.5 15.2c-.2-.2-2.3-1.4-2.3-2.7 0-.8 1.2-1.3 2.3-.3 1.1-1 2.3-.5 2.3.3 0 1.3-2.1 2.5-2.3 2.7z" fill="#f2709c"/><path d="M8.5 4.5c-.6 1 .6 1.6 0 2.6M12 4c-.6 1 .6 1.6 0 2.6" fill="none" ${O2}/>`,
  '가족행사':`<rect x="4" y="11" width="16" height="9" rx="2" fill="#fff1cf" ${O2}/><path d="M4 13.5q2 2 4 0t4 0 4 0 4 0" fill="#ffb6cf" ${O2}/><rect x="11" y="6" width="2" height="5" rx="1" fill="#c9b6f0" ${O2}/><path d="M12 2.8c1 1 1 2 0 2.4-1-.4-1-1.4 0-2.4z" fill="#ffcc4d"/>`,
  '명절':`<path d="M7 9.5h10l1.5 7.5a3.5 3.5 0 0 1-3.4 4H8.9a3.5 3.5 0 0 1-3.4-4z" fill="#ffb6cf" ${O2}/><path d="M7 9.5Q12 7 17 9.5" fill="none" ${O2}/><path d="M9 7.5l-1.5-3M15 7.5l1.5-3" fill="none" stroke="#ffc94d" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="15" r="2.2" fill="#ffe08c" ${O2}/>`,
- '공휴일':`<ellipse cx="12" cy="9.5" rx="5.5" ry="6.5" fill="#ffc0b0" ${O2}/><path d="M12 16v5" fill="none" ${O2}/><path d="M11 16h2l-1 1.5z" fill="#5a4a6b"/><path d="M9.5 7q1-2 2.5-2" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>`,
+ '공휴일':`<path d="M12 3.5c3.3 0 5.5 2.6 5.5 5.8 0 3.6-2.8 6.4-5.5 6.4S6.5 12.9 6.5 9.3c0-3.2 2.2-5.8 5.5-5.8z" fill="#ffadad" ${O2}/><path d="M11 15.6h2l-1 1.4z" fill="#ff8f8f"/><path d="M12 17c-1 1.5 1 2.5 0 4" fill="none" ${O2}/><path d="M9.6 7.5q.8-1.6 2.2-1.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="10.4" cy="10.2" r=".8" fill="#5a4a6b"/><circle cx="13.6" cy="10.2" r=".8" fill="#5a4a6b"/><path d="M11.3 11.8q.7.6 1.4 0" fill="none" ${O2}/>`,
  '개인':`<path d="M12 12L5.5 8.5v7zM12 12l6.5-3.5v7z" fill="#ffe08c" ${O2}/><circle cx="12" cy="12" r="2.2" fill="#ffc94d" ${O2}/><path d="M11 14l-2 6M13 14l2 6" fill="none" ${O2}/>`,
  '시험':`<path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="#fff" ${O2}/><path d="M15 3v4h4" fill="#e6ddf8" ${O2}/><path d="M8 12h4M8 15h6M8 18h3" fill="none" stroke="#c9b6f0" stroke-width="1.3" stroke-linecap="round"/><circle cx="15.5" cy="15.5" r="3.6" fill="none" stroke="#f2709c" stroke-width="1.6"/><path d="M14 15.6l1.1 1.1 2-2.2" fill="none" stroke="#f2709c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`,
  '여행':`<path d="M3.5 13l17-6.5-4 12.5-4.5-4-3 3v-4.5z" fill="#cfe4fb" ${O2}/><path d="M9 13.5l11.5-7" fill="none" ${O2}/>`,
 };
-const stkOf=(kind,hol)=>STK[kind]||(hol?(/설|추석/.test(hol)?STK['명절']:STK['공휴일']):STK['개인']);
+const SPEN={p:'<path d="M16.5 3.5l4 4L9 19l-5 1 1-5z" fill="#ffe08c" stroke="#5a4a6b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 3.5l1.3-1.3a1.3 1.3 0 0 1 1.9 0l2.1 2.1a1.3 1.3 0 0 1 0 1.9L20.5 7.5" fill="#ffb3cb" stroke="#5a4a6b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15l4 4" fill="none" stroke="#5a4a6b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 18.3l-.5 1.7 1.7-.5z" fill="#5a4a6b"/>',s:'<path d="M15.5 3.2l5.3 5.3-9.6 9.6-5.3-5.3z" fill="#d9ccff" stroke="#5a4a6b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 4.8l1.9-1.9a1.2 1.2 0 0 1 1.7 0l.3.3a1.2 1.2 0 0 1 0 1.7L20 6.8" fill="#fff" stroke="#5a4a6b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.2 6.4L12 11.6" fill="none" stroke="#a58bf0" stroke-width="1.6" stroke-linecap="round"/><path d="M5.9 12.8l5.3 5.3-3 1.6-3.9-3.9z" fill="#eef0f6" stroke="#5a4a6b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.3 15.8l-1.3 5.2 5.2-1.3" fill="none" stroke="#5a4a6b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14.4" cy="9.8" r=".9" fill="#5a4a6b"/><circle cx="16.2" cy="8" r=".9" fill="#5a4a6b"/>',f:'<path d="M14.5 3.5l6 6-7.6 7.6-6-6z" fill="#ffc6d8" stroke="#5a4a6b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.9 11.1l6 6-3.2 1.3-4.1-4.1z" fill="#ffe08c" stroke="#5a4a6b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.6 14.3L3 21l6.7-2.6" fill="#ffd36b" stroke="#5a4a6b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 21l3.6-3.6" fill="none" stroke="#5a4a6b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.2" cy="16.8" r=".9" fill="#5a4a6b"/><path d="M17.2 6.2c-.3-.4-1-.2-.9.4.1.5 1 1 1 1s.9-.5 1-1c.1-.6-.6-.8-.9-.4z" fill="#f2709c"/><path d="M20.2 3.2l.5 1 1 .5-1 .5-.5 1-.5-1-1-.5 1-.5z" fill="#c9b6f0"/>'};
+const stkOf=(kind,hol)=>kind==='명절'?STK['공휴일']:STK[kind]||(hol?STK['공휴일']:STK['개인']);
 // ── 오늘의 공부 ──
 function todayStudy(t,rows,rest){
  if(rest)return `<div class="pp-r tds"><span class="lb">TODAY</span><p class="tdl">오늘은 <b>쉬는 날</b> 🌙 푹 쉬어요</p></div>`;
@@ -1040,12 +1046,12 @@ function rCal(){
   const ds=`${ym}-${pad(d)}`,a=avail(ds),m=mins(ds),ev=userEv(ds);
   if(a>0)days++;av+=a;done+=m;
   if(S.logs[ds]&&S.logs[ds].place==='카페')spend+=+S.logs[ds].cost||0;
-  const cls=[m>=360?'h4':m>=180?'h3':m>=60?'h2':m>0?'h1':(HOL[ds]||(a===0&&ds>='2026-12-14'&&ds<=SET.exam&&P(ds).getDay()!==0))?'hol':'',ds===t?'today':'',P(ds).getDay()===0||HOL[ds]?'sun':''].join(' ');
-  const bars=[...(HOL[ds]?[{t:HOL[ds],k:/설|추석/.test(HOL[ds])?'pink':'peach',s:stkOf('',HOL[ds])}]:[]),...ev.map(e=>({t:e.title,k:KIND[e.kind]||'but',s:stkOf(e.kind)}))];
+  const cls=[m>=360?'h4':m>=180?'h3':m>=60?'h2':m>0?'h1':(HOL[ds]||(a===0&&ds>='2026-12-14'&&ds<=SET.exam&&P(ds).getDay()!==0))?'hol':'',ds===t?'today':'',P(ds).getDay()===0?'sun':'',HOL[ds]||ev.some(e=>e.kind==='공휴일'||e.kind==='명절')?'red':''].join(' ');
+  const bars=[...(HOL[ds]?[{t:HOL[ds],k:'red',s:stkOf('',HOL[ds])}]:[]),...ev.map(e=>({t:e.title,k:KIND[e.kind]||'but',s:stkOf(e.kind)}))];
   const dots=[...(extraH(ds)?['xtra']:[])];
   const pl0=plan(ds),trs=pl0.rest&&!S.plans[ds]?[]:dayPlan(ds).rows.filter(r=>!brk(r));
   const ckd=doneOn(ds).length,sel=ds===calSel;
-  {const pi0=curPh(ds);const pc=pi0>=0&&pi0<=4?PHC[pi0]:'';const sh=[ds===t?'inset 0 0 0 2px var(--hot)':'',sel?'0 0 0 2.5px var(--lav)':''].filter(Boolean).join(',');cells+=`<button class="${cls} ${sel?'sel':''}" data-a="day" data-v="${ds}" aria-label="${ds}" style="${pc?'--pc:'+pc+';':''}${sh?'box-shadow:'+sh:''}">${ckd?`<span class="cm" data-a="ckDay" data-v="${ds}" role="button" aria-label="체크 ${ckd}개 보기">${ckd}</span>`:''}${d}<span class="ch">${m>0?(m>=60?Math.round(m/6)/10+'h':m+'m'):''}</span>${bars.length?`<span class="stk">${bars.slice(0,2).map((x,i)=>`<svg viewBox="0 0 24 24" style="transform:rotate(${i?10:-8}deg)">${x.s}</svg>`).join('')}</span><span class="evb k-${bars[0].k}">${esc(bars[0].t)}</span>${bars.length>1?`<span class="evm">+${bars.length-1}</span>`:''}`:''}${dots.length?`<span class="dots">${dots.map(c=>`<i class="k-${c}"></i>`).join('')}</span>`:''}</button>`;}
+  {const pi0=curPh(ds);const pc=pi0>=0&&pi0<=4?PHC[pi0]:'';const sh=[ds===t?'inset 0 0 0 2px var(--hot)':'',sel?'0 0 0 2.5px var(--lav)':''].filter(Boolean).join(',');cells+=`<button class="${cls} ${sel?'sel':''}" data-a="day" data-v="${ds}" aria-label="${ds}" style="${pc?'--pc:'+pc+';':''}${sh?'box-shadow:'+sh:''}">${ckd?`<span class="cm" data-a="ckDay" data-v="${ds}" role="button" aria-label="체크 ${ckd}개 보기">${ckd}</span>`:''}${d}<span class="ch">${m>0?`<svg viewBox="0 0 24 24" class="spn" aria-label="${m>=180?'3시간 이상':m>=60?'1시간 이상':'1시간 미만'}">${SPEN[m>=180?'f':m>=60?'s':'p']}</svg>`:''}</span><span class="ch0" hidden>${m>0?(m>=60?Math.round(m/6)/10+'h':m+'m'):''}</span>${bars.length?`<span class="stk">${bars.slice(0,2).map((x,i)=>`<svg viewBox="0 0 24 24" style="transform:rotate(${i?10:-8}deg)">${x.s}</svg>`).join('')}</span><span class="evb k-${bars[0].k}">${esc(bars[0].t)}</span>${bars.length>1?`<span class="evm">+${bars.length-1}</span>`:''}`:''}${dots.length?`<span class="dots">${dots.map(c=>`<i class="k-${c}"></i>`).join('')}</span>`:''}</button>`;}
  }
  const goals=Object.values(S.goals).filter(g=>g.month===ym),texts=goals.map(g=>g.text);
  const qs=Object.values(S.quotes).filter(q=>(q.date||'').startsWith(ym)).sort((a,b)=>a.date<b.date?1:-1);
@@ -1056,7 +1062,7 @@ function rCal(){
  <section class="card calc">
   <div class="row" style="margin-bottom:10px"><button class="btn s" data-a="calPrev" aria-label="이전 달">‹</button><h2 class="grow" style="justify-content:center;margin:0">${calY}년 ${calM+1}월</h2><button class="btn s" data-a="calNext" aria-label="다음 달">›</button></div>
   <div class="cal ${calAnim?'sw'+calAnim:''}">${(()=>{calAnim='';return ''})()}${[...DOW].map((d,i)=>`<span class="hd" style="${i===0?'color:var(--hot)':''}">${d}</span>`).join('')}${cells}</div>
-  <p class="mute" style="font-size:12px;margin:8px 0 0;text-align:center">달력을 옆으로 밀면 다른 달 · 날짜를 누르면 그날 공부·일정 · <b style="color:var(--hot);font-weight:400">한 번 더 누르면 일정 추가</b></p><details class="clg"><summary>색 안내</summary><div class="legend">${Object.keys(KIND).map(k=>`<span><svg viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:middle">${STK[k]}</svg>${k}</span>`).join('')}<span><i class="k-mint"></i>공부 시간</span><span><i style="background:var(--off)"></i>쉬는 날</span><span><i class="k-peach"></i>공휴일</span><span><i class="k-pink"></i>명절</span><span><i class="k-lav"></i>가족행사</span><span><i class="k-but"></i>개인</span><span><i class="k-hot"></i>문장</span><span><i class="k-xtra"></i>추가 공부일</span><span><i class="cm0">2</i>체크한 개수</span></div><div class="mute" style="font-size:12px;margin-top:6px">칸 아래 색 줄 = 공부 기간</div>${phLegend()}</details>
+  <p class="mute" style="font-size:12px;margin:8px 0 0;text-align:center">달력을 옆으로 밀면 다른 달 · 날짜를 누르면 그날 공부·일정 · <b style="color:var(--hot);font-weight:400">한 번 더 누르면 일정 추가</b></p><details class="clg"><summary>색 안내</summary><div class="legend">${[['p','1시간 미만'],['s','1시간 이상'],['f','3시간 이상']].map(([k,l])=>`<span><svg viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:middle">${SPEN[k]}</svg>${l}</span>`).join('')}${Object.keys(KIND).filter(k=>k!=='명절').map(k=>`<span><svg viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:middle">${STK[k]}</svg>${k}</span>`).join('')}<span><i class="k-mint"></i>공부 시간</span><span><i style="background:var(--off)"></i>쉬는 날</span><span><i class="k-peach"></i>공휴일</span><span><i class="k-pink"></i>명절</span><span><i class="k-lav"></i>가족행사</span><span><i class="k-but"></i>개인</span><span><i class="k-hot"></i>문장</span><span><i class="k-xtra"></i>추가 공부일</span><span><i class="cm0">2</i>체크한 개수</span></div><div class="mute" style="font-size:12px;margin-top:6px">칸 아래 색 줄 = 공부 기간</div>${phLegend()}</details>
  </section>
  ${calDay(calSel)}
 `;
@@ -1163,7 +1169,7 @@ function rLog(){
   <div class="radd">
    <div class="rcp">${RCAT.map(([c,k,col,bg])=>`<button class="${c===cat?'on':''}" style="${c===cat?`background:${bg};border-color:${col}`:''}" data-a="recSj" data-v="${c}"><svg viewBox="0 0 24 24">${SI[k]}</svg>${c}</button>`).join('')}</div>
    ${cat==='교과내용학'?`<div class="sjs rsub">${RSUB.map(x=>`<button class="${x===recSub?'on':''}" data-a="recSub" data-v="${x}">${x}</button>`).join('')}</div>`:''}
-   <input id="rW" placeholder="무엇을 했나요? (예: 3장 스케줄링)" enterkeyhint="done">
+   <input id="rW" placeholder="무엇을 했나요?" enterkeyhint="done">
    ${recent.length?`<div class="sjs" style="margin-top:6px">${recent.map(w=>`<button data-a="recFill" data-v="${esc(w)}">${esc(w)}</button>`).join('')}</div>`:''}
    <div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:6px"><label class="pqi"><input type="number" inputmode="numeric" id="rM" placeholder="0"><span>분</span></label><label class="pqi"><input type="number" inputmode="numeric" id="rP" placeholder="0"><span>쪽</span></label><label class="pqi"><input type="number" inputmode="numeric" id="rQ" placeholder="0"><span>문항</span></label></div>
    <div class="row" style="gap:6px;margin-top:6px;flex-wrap:nowrap">${[[10,'+10분'],[30,'+30분'],[60,'+1시간']].map(([n,lb])=>`<button class="tday grow" style="padding:6px 0" data-a="recQuick" data-v="${n}">${lb}</button>`).join('')}<button class="tday" style="padding:6px 10px;background:var(--off);color:var(--mute)" data-a="recQuick" data-v="0">0</button></div>
@@ -1210,7 +1216,7 @@ function rDrive(){
  return `<section class="card drv"><div class="row" style="flex-wrap:nowrap;gap:10px;margin-bottom:6px">${DRV}<b class="j" style="font-weight:400;font-size:18px">기출 자료 폴더 연결</b></div>
   <p class="mute" style="margin:0 0 8px;font-size:13px">구글 드라이브에서 기출 자료를 모아 둔 폴더를 열고, 주소창의 링크를 복사해 붙여 넣으세요. (폴더 → 공유 → 링크 복사도 돼요)</p>
   <input id="gdUrl" placeholder="https://drive.google.com/drive/folders/..." value="${esc(f||'')}">
-  <input id="gdNm" style="margin-top:6px" placeholder="폴더 이름 (예: 정보컴퓨터 기출)" value="${esc(SET.gdName||'')}">
+  <input id="gdNm" style="margin-top:6px" placeholder="폴더 이름" value="${esc(SET.gdName||'')}">
   <div class="row" style="margin-top:8px"><button class="btn grow" data-a="gdSave">연결하기</button>${f?`<button class="btn g" data-a="gdOff">연결 끊기</button>`:''}</div></section>`;
 }
 let gdEdit=false;
@@ -1365,7 +1371,7 @@ function setBody(k){
  if(k==='work')return `<label class="f" for="sWork">학교 근무 마지막 날</label><input type="date" id="sWork" data-set="workEnd" value="${SET.workEnd}"><p class="mute" style="font-size:13px">이날까지는 평일 1시간·토요일 위주로, 다음 날부터 평일 하루 종일 공부로 계획돼요.</p>`;
  if(k==='sat')return `<div class="seg"><button class="${SET.sat?'':'on'}" data-a="setSat" data-v="0">쉬기</button><button class="${SET.sat?'on':''}" data-a="setSat" data-v="1">공부하기</button></div>${SET.sat?`<label class="f" for="sSatH">토요일 공부 시간</label><input type="number" inputmode="decimal" id="sSatH" data-set="satH" min="1" max="9" value="${+SET.satH}">`:''}<p class="mute" style="font-size:13px">학교를 그만둔 뒤(1월~) 토요일에 적용돼요.</p>`;
  if(k==='cafe')return `<label class="f" for="sCafe">한 주에 쓸 카페 쿠폰 (장)</label><input type="number" inputmode="numeric" id="sCafe" data-set="cafeWeek" min="0" max="7" value="${+SET.cafeWeek}"><label class="f" for="sCost">카페 1회 비용 (원)</label><input type="number" inputmode="numeric" id="sCost" data-set="cafeCost" value="${+SET.cafeCost}">`;
- if(k==='budget')return `<label class="f" for="sBud">한 달 생활비 예산 (원)</label><input type="number" inputmode="numeric" id="sBud" data-set="budget" value="${+SET.budget||''}" placeholder="예: 500000"><p class="mute" style="font-size:13px">가계부에서 이번 달 남은 예산을 보여 줘요.</p>`;
+ if(k==='budget')return `<label class="f" for="sBud">한 달 생활비 예산 (원)</label><input type="number" inputmode="numeric" id="sBud" data-set="budget" value="${+SET.budget||''}" placeholder=""><p class="mute" style="font-size:13px">가계부에서 이번 달 남은 예산을 보여 줘요.</p>`;
  if(k==='pal')return `<div class="pals">${[['lav','보라','#c9b6f0','#f4effc'],['pink','핑크','#ffbcd0','#fff4f7'],['ivory','아이보리','#e6d4b5','#fbf8f1']].map(([id,n,c1,c2])=>`<button class="${(SET.pal||'lav')===id?'on':''}" data-a="setPal" data-v="${id}"><i style="background:linear-gradient(135deg,${c1},${c2})"></i>${n}</button>`).join('')}</div>`;
  if(k==='ui')return `<p class="mute" style="font-size:13px;margin:0 0 8px">3월부터 4주마다 실업인정을 받으려면 구직활동 기록이 필요해요.</p><button class="btn s w" data-a="uiOpen">구직활동 기록 · 실업인정일 열기</button>`;
  if(k==='gh')return `<button class="btn s w" data-a="moreV" data-v="gh">GitHub 백업 화면 열기</button>`;
@@ -1481,7 +1487,7 @@ $('#main').addEventListener('focusout',()=>{if(pending)setTimeout(()=>{if(!inMai
 let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
 function openSheet(h){$('#sp').innerHTML='<div class="grab"></div>'+h;$('#sheet').hidden=false}
 function closeSheet(){$('#sheet').hidden=true}
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&['rW','rM','rP','rQ'].includes(e.target.id)){e.preventDefault();fire('recAdd')}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&['rW','rM','rP','rQ'].includes(e.target.id)){e.preventDefault();fire('recAdd')}if(e.key==='Enter'&&e.target&&e.target.id==='eT'){e.preventDefault();fire('evSave')}});
 let swX=null,swY=0,swT=0,swK=null;
 document.addEventListener('touchstart',e=>{swX=null;if(e.touches.length>1||!$('#sheet').hidden||document.getElementById('nv'))return;const el=e.target;if(!el.closest||!el.closest('#main'))return;
  if(el.closest('input,textarea,select,.sjs,.scroll,.nvk,.amap'))return;
@@ -1519,27 +1525,30 @@ function resetDay(ds){
 }
 function twoTap(key,btn,fn){if(pend[key]){delete pend[key];fn();return}if(btn.classList.contains('ib')){pend[key]=1;btn.classList.add('arm');toast('한 번 더 누르면 삭제돼요');setTimeout(()=>{delete pend[key];btn.classList.remove('arm')},3000);return}pend[key]=1;btn.textContent='한 번 더 누르면 삭제';setTimeout(()=>{delete pend[key];if(btn.isConnected)btn.textContent='삭제'},3000)}
 
+const KDEF={'약속':'eve','가족행사':'off','공휴일':'off','여행':'off','개인':'none','시험':'none'};
 function evForm(e,preDate){
- e=e||{id:uid(),title:'',kind:'약속',start:preDate||'',end:'',imp:'off',rep:'none',memo:''};
- const und=!e.start&&!preDate&&e.title;
- openSheet(`<h3>${S.events[e.id]?'일정 수정':'일정 추가'}</h3>
- <input type="hidden" id="eId" value="${esc(e.id)}">
- <label class="f" for="eT">제목</label><input id="eT" value="${esc(e.title)}" placeholder="예: 시댁 방문, 결혼기념일">
- <label class="f" for="eK">종류</label><select id="eK">${Object.keys(KIND).map(k=>`<option ${k===e.kind?'selected':''}>${k}</option>`).join('')}</select>
- <label class="row" style="margin:12px 0 0;gap:8px"><input type="checkbox" id="eU" style="width:22px;min-height:22px" ${und?'checked':''}> 아직 날짜 미정</label>
- <div id="eD" ${und?'hidden':''}><div class="row"><div class="grow"><label class="f" for="eS">시작일</label><input type="date" id="eS" value="${e.start||preDate||''}"></div><div class="grow"><label class="f" for="eE">종료일 (선택)</label><input type="date" id="eE" value="${e.end||''}"></div></div>
- <div class="row"><div class="grow"><label class="f" for="eTs">시작 시간 (선택)</label><input type="time" id="eTs" value="${esc(e.ts||'')}"></div><div class="grow"><label class="f" for="eTe">끝 시간</label><input type="time" id="eTe" value="${esc(e.te||'')}"></div></div>
- <p class="mute" style="font-size:12px;margin:4px 0 0">시간을 적으면 그날 시간표에 함께 보여요. 비워 두면 하루 종일 일정이에요.</p>
- <label class="f" for="eR">반복</label><select id="eR">${Object.entries(REP).map(([k,v])=>`<option value="${k}" ${k===e.rep?'selected':''}>${v}</option>`).join('')}</select></div>
- <label class="f">공부에 주는 영향</label><div class="seg" id="eI">${Object.entries(IMP).map(([k,v])=>`<button type="button" class="${k===e.imp?'on':''}" data-a="impSel" data-v="${k}">${v[0]}</button>`).join('')}</div>
- <label class="f" for="eM">메모</label><textarea id="eM">${esc(e.memo)}</textarea>
- <div class="row" style="margin-top:12px"><button class="btn grow" data-a="evSave">저장</button>${S.events[e.id]?`<button class="btn g" data-a="evDel" data-v="${esc(e.id)}">삭제</button>`:''}</div>`);
- $('#eU').addEventListener('change',ev=>{$('#eD').hidden=ev.target.checked});
+ e=e||{id:uid(),title:'',kind:'약속',start:preDate||'',end:'',imp:KDEF['약속'],rep:'none',memo:''};
+ if(e.kind==='명절')e={...e,kind:'공휴일'};
+ const und=!e.start&&!preDate&&e.title,isNew=!S.events[e.id],d0=e.start||preDate||'';
+ openSheet(`<h3>${isNew?'일정 추가':'일정 수정'}${d0?` <small class="mute" style="font-family:'Gowun Dodum';font-size:14px">${md(d0)}</small>`:''}</h3>
+ <input type="hidden" id="eId" value="${esc(e.id)}"><input type="hidden" id="eK" value="${esc(e.kind)}">
+ <div class="kpick">${Object.keys(KIND).filter(k=>k!=='명절').map(k=>`<button type="button" class="${k===e.kind?'on':''}" data-a="kPick" data-v="${k}"><svg viewBox="0 0 24 24">${STK[k]}</svg><span>${k}</span></button>`).join('')}</div>
+ <input id="eT" value="${esc(e.title)}" placeholder="제목" enterkeyhint="done" style="margin-top:10px">
+ <div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:8px"><input type="date" id="eS" value="${d0}" aria-label="시작일"><span class="mute">~</span><input type="date" id="eE" value="${e.end||''}" aria-label="끝나는 날 (선택)"></div>
+ <details class="ldn evx" ${e.ts||e.memo||e.rep!=='none'||und?'open':''}><summary>시간 · 반복 · 공부 영향 · 메모</summary>
+  <div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:6px"><input type="time" id="eTs" value="${esc(e.ts||'')}" aria-label="시작 시간"><span class="mute">~</span><input type="time" id="eTe" value="${esc(e.te||'')}" aria-label="끝 시간"></div>
+  <select id="eR" style="margin-top:6px" aria-label="반복">${Object.entries(REP).map(([k,v])=>`<option value="${k}" ${k===e.rep?'selected':''}>${v}</option>`).join('')}</select>
+  <div class="seg" id="eI" style="margin-top:6px">${Object.entries(IMP).map(([k,v])=>`<button type="button" class="${k===(e.imp||KDEF[e.kind])?'on':''}" data-a="impSel" data-v="${k}">${v[0]}</button>`).join('')}</div>
+  <textarea id="eM" style="margin-top:6px" placeholder="메모">${esc(e.memo)}</textarea>
+  <label class="row" style="margin:8px 0 0;gap:8px;font-size:14px"><input type="checkbox" id="eU" style="width:20px;min-height:20px" ${und?'checked':''}> 아직 날짜 미정</label>
+ </details>
+ <div class="row" style="margin-top:12px"><button class="btn grow" data-a="evSave">저장</button>${!isNew?`<button class="btn g" data-a="evDel" data-v="${esc(e.id)}">삭제</button>`:''}</div>`);
+ setTimeout(()=>{const t=$('#eT');if(t&&isNew)t.focus()},250);
 }
 function bookForm(l){
  l=l||{id:uid(),name:'',subject:'',unit:'쪽',total:500,done:0,round:1};
  openSheet(`<h3>${S.books[l.id]?'기본서 수정':'기본서 추가'}</h3><input type="hidden" id="cId" value="${esc(l.id)}">
- <label class="f" for="cN">책 이름</label><input id="cN" value="${esc(l.name)}" placeholder="예: 자료구조 기본서">
+ <label class="f" for="cN">책 이름</label><input id="cN" value="${esc(l.name)}" placeholder="">
  <div class="row"><div class="grow"><label class="f" for="cS">과목</label><select id="cS"><option value="">여러 과목</option>${AREA.map(s=>`<option ${s===l.subject?'selected':''}>${s}</option>`).join('')}</select></div><div class="grow"><label class="f" for="cU">단위</label><select id="cU">${['쪽','장'].map(u=>`<option ${u===l.unit?'selected':''}>${u}</option>`).join('')}</select></div></div>
  <div class="row"><div class="grow"><label class="f" for="cA">전체</label><input type="number" inputmode="numeric" id="cA" value="${+l.total||0}"></div><div class="grow"><label class="f" for="cD">읽은 곳까지</label><input type="number" inputmode="numeric" id="cD" value="${+l.done||0}"></div><div class="grow"><label class="f" for="cR">회독</label><input type="number" inputmode="numeric" id="cR" value="${+l.round||1}"></div></div>
  <div class="row" style="margin-top:12px"><button class="btn grow" data-a="bookSave">저장</button>${S.books[l.id]?`<button class="btn g" data-a="bookDel" data-v="${esc(l.id)}">삭제</button>`:''}</div>`);
@@ -1551,8 +1560,8 @@ function pastForm(q){
  openSheet(`<h3>${ex?'다시 풀어 본 결과 추가':'단원별 기출 기록'}</h3>
  ${ex&&q.att.length?`<p class="mute" style="margin:0 0 6px">지난 기록: ${q.att.map(a=>md(a.d)+' '+lvTxt(a)+(a.n?` ${+a.ok||0}/${a.n}`:'')).join(' · ')}</p>`:''}
  <label class="f" for="qA">영역</label><select id="qA" ${ex?'disabled':''}>${AREA.map(a=>`<option ${a===q.area?'selected':''}>${a}</option>`).join('')}</select>
- <label class="f" for="qU">단원 · 개념</label><input id="qU" list="qUl" value="${esc(q.unit)}" placeholder="예: 이진 탐색 트리, 페이지 교체 알고리즘" ${ex?'disabled':''}><datalist id="qUl">${units.map(u=>`<option value="${esc(u)}">`).join('')}</datalist>
- <label class="f" for="qQ">관련 문항 번호</label><input id="qQ" value="" placeholder="예: 2023 A3, 2024 B5, 2025 A10">
+ <label class="f" for="qU">단원 · 개념</label><input id="qU" list="qUl" value="${esc(q.unit)}" placeholder="" ${ex?'disabled':''}><datalist id="qUl">${units.map(u=>`<option value="${esc(u)}">`).join('')}</datalist>
+ <label class="f" for="qQ">관련 문항 번호</label><input id="qQ" value="" placeholder="">
  ${ex&&q.qs?`<p class="mute" style="font-size:12px;margin:4px 0 0">이미 적은 문항: ${esc(q.qs)} (새로 푼 번호만 적으면 이어서 붙어요)</p>`:''}
  <div class="row" style="gap:12px;align-items:flex-start"><div class="grow"><label class="f" for="qN">푼 문항 수</label><div class="nu"><input id="qN" class="numin2" type="number" inputmode="numeric" min="0" placeholder="0" onfocus="this.select()" value=""><span>문항</span></div></div>
  <div class="grow"><label class="f" for="qK">맞은 문항 수</label><div class="nu"><input id="qK" class="numin2" type="number" inputmode="numeric" min="0" placeholder="0" onfocus="this.select()" value=""><span>문항</span></div></div></div>
@@ -1614,6 +1623,7 @@ document.addEventListener('click',ev=>{
  case'evView':evView=v;render(true);break;
  case'evNew':evForm(null,v);break;
  case'evEdit':evForm(S.events[v]);break;
+ case'kPick':{[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));$('#eK').value=v;const d=KDEF[v];if(d&&$('#eI'))[...$('#eI').children].forEach(x=>x.classList.toggle('on',x.dataset.v===d));break}
  case'impSel':[...$('#eI').children].forEach(x=>x.classList.toggle('on',x===b));break;
  case'evSave':{const t=$('#eT').value.trim();if(!t){$('#eT').focus();toast('제목을 적어 주세요');break}const u=$('#eU').checked,imp=($('#eI .on')||{}).dataset;
   let s=u?'':$('#eS').value,e=u?'':$('#eE').value;if(e&&s&&e<s)[s,e]=[e,s];
