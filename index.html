@@ -197,6 +197,10 @@ button{cursor:pointer}
 .nav{max-width:560px;margin:0 auto;border-radius:22px 22px 0 0}.nav button{font-size:12.5px}
 .fold{margin-top:4px}.fold>summary{list-style:none;cursor:pointer;font-size:12.5px;color:var(--mute);padding:5px 2px;display:flex;align-items:center;gap:4px}.fold>summary::-webkit-details-mark{display:none}.fold>summary::before{content:'›';display:inline-block;transition:transform .2s;color:var(--hot)}.fold[open]>summary::before{transform:rotate(90deg)}
 .pkc.swl{animation:swl .25s ease}.pkc.swr{animation:swr .25s ease}.pkc{touch-action:pan-y}
+.kpick.kp6{grid-template-columns:repeat(6,1fr)!important}
+.kauto{font-size:12.5px;color:var(--mute);margin-top:6px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}.kauto svg{width:22px;height:22px;vertical-align:middle}.kauto b{font-weight:400;font-family:Jua;color:var(--deep)}
+.dev{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dotted var(--line)}.dev>svg{width:30px;height:30px;flex:none}.dev>button.grow{border:0;background:none;text-align:left;padding:0;color:var(--ink);display:flex;flex-direction:column;cursor:pointer}.dev b{font-weight:400;font-size:15px}.dev small{font-size:12px}
+.kauto[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -490,7 +494,7 @@ const fh=m=>{const h=m/60;return (Math.round(h*10)/10)+'h'};
 
 const HOL={'2026-12-25':'성탄절','2027-01-01':'신정','2027-02-06':'설 연휴','2027-02-07':'설날','2027-02-08':'설 연휴','2027-02-09':'대체공휴일(설)','2027-03-01':'삼일절','2027-05-01':'노동절','2027-05-03':'대체공휴일(노동절)','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일','2027-07-17':'제헌절','2027-07-19':'대체공휴일(제헌절)','2027-08-15':'광복절','2027-08-16':'대체공휴일(광복절)','2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴','2027-10-03':'개천절','2027-10-04':'대체공휴일(개천절)','2027-10-09':'한글날','2027-10-11':'대체공휴일(한글날)'};
 const SUBJ=['프로그래밍','자료구조','알고리즘','컴퓨터구조','운영체제','네트워크','데이터베이스','소프트웨어공학','이산수학·이론','인공지능','정보교육론','교육학','기출·문제풀이','모의고사','복습·기타'];
-const KIND={'일':'sky','약속':'rose','가족행사':'lav','생일':'rose','여행':'sky','휴식':'lav','집안일':'but','공휴일':'red','시험':'mint','개인':'lav','명절':'red'};
+const KIND={'기타':'lav','일':'sky','약속':'rose','가족행사':'lav','생일':'rose','여행':'sky','휴식':'lav','집안일':'but','공휴일':'red','시험':'mint','개인':'lav','명절':'red'};
 const KGRP={'약속':['약속','가족행사','여행'],'생일':['생일'],'개인':['휴식','집안일','일'],'공휴일':['공휴일'],'시험':['시험']};const grpOf=k=>Object.keys(KGRP).find(g=>KGRP[g].includes(k))||(k==='명절'?'공휴일':'개인');
 const IMP={off:['쉼',0],am:['오전만',.5],eve:['저녁 일정',.8],none:['영향 없음',1]};
 const REP={none:'반복 없음',week:'매주',year:'매년'};
@@ -888,6 +892,8 @@ const STK={
  'hangul':`<rect x="4" y="4" width="16" height="16" rx="4" fill="#d3e6fa" ${O2}/><path d="M8 8.5h7.5v7" fill="none" stroke="#7c6cc4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.6 5.6l.4.9.9.4-.9.4-.4.9-.4-.9-.9-.4.9-.4z" fill="#ffb3cb"/>`,
  'flag':`<rect x="2.5" y="5" width="19" height="14" rx="2" fill="#fff" ${O2}/><g transform="rotate(-34 12 12)"><path d="M8.6 12a3.4 3.4 0 0 1 6.8 0 1.7 1.7 0 0 1-3.4 0 1.7 1.7 0 0 0-3.4 0z" fill="#f27b8a"/><path d="M8.6 12a3.4 3.4 0 0 0 6.8 0 1.7 1.7 0 0 0-3.4 0 1.7 1.7 0 0 1-3.4 0z" fill="#7aa6e8"/></g><g transform="translate(5.6 8.2) rotate(56)" stroke="#4a3f63" stroke-width=".75" stroke-linecap="round"><path d="M-1.3 -1.1h2.6M-1.3 0h2.6M-1.3 1.1h2.6"/></g><g transform="translate(18.4 15.8) rotate(56)" stroke="#4a3f63" stroke-width=".75" stroke-linecap="round"><path d="M-1.3 -1.1h2.6M-1.3 0h2.6M-1.3 1.1h2.6"/></g><g transform="translate(18.4 8.2) rotate(-56)" stroke="#4a3f63" stroke-width=".75" stroke-linecap="round"><path d="M-1.3 -1.1h2.6M-1.3 0h2.6M-1.3 1.1h2.6"/></g><g transform="translate(5.6 15.8) rotate(-56)" stroke="#4a3f63" stroke-width=".75" stroke-linecap="round"><path d="M-1.3 -1.1h2.6M-1.3 0h2.6M-1.3 1.1h2.6"/></g><path d="M1.5 4v16.5" fill="none" stroke="#c9a77a" stroke-width="1.3" stroke-linecap="round"/><circle cx="1.5" cy="3.6" r="1" fill="#ffd36b" ${O2}/>`,
  '일':`<path d="M4 11.5L12 6l8 5.5V20H4z" fill="#d3e6fa" ${O2}/><path d="M2.8 12.3L12 5.8l9.2 6.5" fill="none" ${O2}/><rect x="10" y="15" width="4" height="5" rx=".8" fill="#ffd9a8" ${O2}/><rect x="6" y="13" width="2.6" height="2.4" rx=".5" fill="#fff" ${O2}/><rect x="15.4" y="13" width="2.6" height="2.4" rx=".5" fill="#fff" ${O2}/><circle cx="12" cy="10.6" r="1.6" fill="#fff" ${O2}/><path d="M12 10v.8l.5.3" fill="none" stroke="#5a4a6b" stroke-width=".8" stroke-linecap="round"/><path d="M12 5.8V2.5" fill="none" ${O2}/><path d="M12 2.5h3.6l-1 1 1 1H12z" fill="#ffb3cb" ${O2}/>`,
+ '기타':`<path d="M12 3.2l2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.1l-5 2.55.95-5.6L3.9 9.1l5.6-.8z" fill="#ffd6e6" ${O2}/><circle cx="10.3" cy="11.2" r=".8" fill="#5a4a6b"/><circle cx="13.7" cy="11.2" r=".8" fill="#5a4a6b"/><path d="M11.2 12.8q.8.7 1.6 0" fill="none" ${O2}/><path d="M19.3 15.6l.4.9.9.4-.9.4-.4.9-.4-.9-.9-.4.9-.4zM4.6 2.8l.35.8.8.35-.8.35-.35.8-.35-.8-.8-.35.8-.35z" fill="#c9b6f0"/>`,
+ 'auto':`<path d="M12 4l1.6 4.2L18 9.8l-4.4 1.6L12 16l-1.6-4.6L6 9.8l4.4-1.6z" fill="#e6ddf8" ${O2}/><path d="M18.5 14.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7zM5.5 14.8l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z" fill="#ffb3cb"/>`,
  '시험':`<path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="#fff" ${O2}/><path d="M15 3v4h4" fill="#e6ddf8" ${O2}/><path d="M8 12h4M8 15h6M8 18h3" fill="none" stroke="#c9b6f0" stroke-width="1.3" stroke-linecap="round"/><circle cx="15.5" cy="15.5" r="3.6" fill="none" stroke="#f2709c" stroke-width="1.6"/><path d="M14 15.6l1.1 1.1 2-2.2" fill="none" stroke="#f2709c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`,
  '여행':`<path d="M3.5 13l17-6.5-4 12.5-4.5-4-3 3v-4.5z" fill="#cfe4fb" ${O2}/><path d="M9 13.5l11.5-7" fill="none" ${O2}/>`,
 };
@@ -1552,6 +1558,7 @@ $('#main').addEventListener('focusout',()=>{if(pending)setTimeout(()=>{if(!inMai
 let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
 function openSheet(h){$('#sp').innerHTML='<div class="grab"></div>'+h;$('#sheet').hidden=false}
 function closeSheet(){$('#sheet').hidden=true}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='eT')autoPrev()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&['rW','rM','rP','rQ'].includes(e.target.id)){e.preventDefault();fire('recAdd')}if(e.key==='Enter'&&e.target&&['eT','eW','eP','eB'].includes(e.target.id)){e.preventDefault();fire('evSave')}});
 let swX=null,swY=0,swT=0,swK=null;
 let swEl=null;
@@ -1596,16 +1603,21 @@ function resetDay(ds){
 }
 function twoTap(key,btn,fn){if(pend[key]){delete pend[key];fn();return}if(btn.classList.contains('ib')){pend[key]=1;btn.classList.add('arm');toast('한 번 더 누르면 삭제돼요');setTimeout(()=>{delete pend[key];btn.classList.remove('arm')},3000);return}pend[key]=1;btn.textContent='한 번 더 누르면 삭제';setTimeout(()=>{delete pend[key];if(btn.isConnected)btn.textContent='삭제'},3000)}
 
-const KDEF={'일':'none','약속':'eve','가족행사':'off','생일':'eve','공휴일':'off','여행':'off','휴식':'off','집안일':'none','개인':'none','시험':'none'};
+const KDEF={'기타':'none','일':'none','약속':'eve','가족행사':'off','생일':'eve','공휴일':'off','여행':'off','휴식':'off','집안일':'none','개인':'none','시험':'none'};
+const GUESS=[[/생일|생신/,'생일'],[/시험|모의고사|원서|발표|면접/,'시험'],[/여행|캠핑|휴가|제주|부산|강릉|호텔/,'여행'],[/엄마|아빠|부모|시댁|친정|가족|조카|명절 모임|제사|성묘/,'가족행사'],[/청소|빨래|장보기|집안|정리|이사|설거지/,'집안일'],[/학교|출근|근무|회의|업무|연수|인수인계|수업|일하/,'일'],[/휴식|낮잠|쉬기|쉬는|힐링|산책|운동|요가|병원|미용실/,'휴식'],[/약속|만남|모임|카페|점심|저녁|밥|술|데이트|친구|동창|결혼식|돌잔치|브런치/,'약속'],[/성탄|크리스마스|설날|추석|공휴일/,'공휴일']];
+const guessKind=t=>{for(const[r,k]of GUESS)if(r.test(t||''))return k;return '기타'};
+function dayEvSheet(ds){const ev=userEv(ds);openSheet(`<h3>${md(ds)} 일정</h3>${ev.map(e=>`<div class="dev"><svg viewBox="0 0 24 24" aria-hidden="true">${(e.kind==='공휴일'||e.kind==='명절')?(holStk(e.title)||STK['공휴일']):stkOf(e.kind)}</svg><button class="grow" data-a="evEdit" data-v="${esc(e.id)}"><b>${esc(e.title)}</b><small class="mute">${[e.kind==='명절'?'공휴일':e.kind,e.ts?e.ts+(e.te?'–'+e.te:''):'',e.who,e.place].filter(Boolean).map(esc).join(' · ')}${e.end&&e.end!==e.start?` · ${sd(e.start)}~${sd(e.end)}`:''}</small></button>${EDDL('evEdit','evDel',e.id)}</div>`).join('')}<button class="padd" style="margin-top:10px" data-a="evNew" data-v="${ds}">+ 새 일정 추가</button>`)}
+function autoPrev(){const el=$('#kAutoS');if(!el||$('#eK').value!=='auto')return;const t=$('#eT').value.trim();if(!t){el.innerHTML='';return}const k=guessKind(t);el.innerHTML=`→ <svg viewBox="0 0 24 24">${STK[k]}</svg><b>${k==='약속'?'약속':k}</b>`}
 function ksubHTML(g,k){const l=KGRP[g];return l.length>1?l.map(x=>`<button type="button" class="${x===k?'on':''}" data-a="kPick" data-v="${x}"><svg viewBox="0 0 24 24">${STK[x]}</svg>${x==='약속'?'만남':x}</button>`).join(''):''}
 function evForm(e,preDate){
  e=e||{id:uid(),title:'',kind:'약속',start:preDate||'',end:'',imp:KDEF['약속'],rep:'none',memo:''};
- if(e.kind==='명절')e={...e,kind:'공휴일'};if(e.kind==='개인')e={...e,kind:'휴식'};const gp=grpOf(e.kind);
+ if(e.kind==='명절')e={...e,kind:'공휴일'};if(e.kind==='개인')e={...e,kind:'휴식'};const auto0=!S.events[e.id]&&!e.title;if(auto0)e={...e,kind:'auto'};const gp=auto0?'auto':grpOf(e.kind);
  const und=!e.start&&!preDate&&e.title,isNew=!S.events[e.id],d0=e.start||preDate||'';
  openSheet(`<h3>${isNew?'일정 추가':'일정 수정'}${d0?` <small class="mute" style="font-family:'Gowun Dodum';font-size:14px">${md(d0)}</small>`:''}</h3>
  <input type="hidden" id="eId" value="${esc(e.id)}"><input type="hidden" id="eK" value="${esc(e.kind)}">
- <div class="kpick">${Object.keys(KGRP).map(g=>`<button type="button" class="${g===gp?'on':''}" data-a="kGrp" data-v="${g}"><svg viewBox="0 0 24 24">${STK[g==='개인'?'고양이':KGRP[g][0]]}</svg><span>${g}</span></button>`).join('')}</div>
- <div class="ksub" id="kSub">${ksubHTML(gp,e.kind)}</div>
+ <div class="kpick kp6"><button type="button" class="${gp==='auto'?'on':''}" data-a="kAuto"><svg viewBox="0 0 24 24">${STK.auto}</svg><span>자동</span></button>${Object.keys(KGRP).map(g=>`<button type="button" class="${g===gp?'on':''}" data-a="kGrp" data-v="${g}"><svg viewBox="0 0 24 24">${STK[g==='개인'?'고양이':KGRP[g][0]]}</svg><span>${g}</span></button>`).join('')}</div>
+ <div class="ksub" id="kSub">${gp==='auto'?'':ksubHTML(gp,e.kind)}</div>
+ <div class="kauto" id="kAutoP" ${gp==='auto'?'':'hidden'}>제목을 적으면 스티커를 알아서 붙여요 <span id="kAutoS"></span></div>
  <input id="eT" value="${esc(e.title)}" placeholder="제목" enterkeyhint="done" style="margin-top:8px" ${gp==='생일'?'hidden':''}>
  <input id="eB" value="${esc(e.kind==='생일'?(e.who||e.title.replace(/\s*생일$/,'')):'')}" placeholder="누구 생일인가요?" enterkeyhint="done" style="margin-top:8px" ${gp==='생일'?'':'hidden'}>
  <div id="eMeet" ${gp==='약속'?'':'hidden'}><div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:6px"><input id="eW" value="${esc(e.who||'')}" placeholder="만나는 사람"><input id="eP" value="${esc(e.place||'')}" placeholder="장소"></div></div>
@@ -1676,7 +1688,7 @@ document.addEventListener('click',ev=>{
  case'close':closeSheet();break;
  case'calPrev':calM--;if(calM<0){calM=11;calY--}render(true);break;
  case'calNext':calM++;if(calM>11){calM=0;calY++}render(true);break;
- case'day':if(Date.now()-swiped<400)break;if(calSel===v&&tab==='calendar'){evForm(null,v);break}calSel=v;render(true);setTimeout(()=>{const e=document.querySelector('.cday');if(e&&e.getBoundingClientRect().top>innerHeight-120)e.scrollIntoView({block:'nearest',behavior:'smooth'})},30);break;
+ case'day':if(Date.now()-swiped<400)break;if(calSel===v&&tab==='calendar'){userEv(v).length?dayEvSheet(v):evForm(null,v);break}calSel=v;render(true);setTimeout(()=>{const e=document.querySelector('.cday');if(e&&e.getBoundingClientRect().top>innerHeight-120)e.scrollIntoView({block:'nearest',behavior:'smooth'})},30);break;
  case'calGoal':ev.preventDefault();calGoalOpen=!calGoalOpen;render(true);break;
  case'calToday':{const n=new Date();calY=n.getFullYear();calM=n.getMonth();calSel=TODAY();render(true);break}
  case'calSj':calSubj=v;render(true);break;
@@ -1699,10 +1711,11 @@ document.addEventListener('click',ev=>{
  case'evView':evView=v;render(true);break;
  case'evNew':evForm(null,v);break;
  case'evEdit':evForm(S.events[v]);break;
- case'kGrp':{[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));const k=KGRP[v][0];$('#kSub').innerHTML=ksubHTML(v,k);$('#eK').value=k;$('#eMeet').hidden=v!=='약속';$('#eT').hidden=v==='생일';$('#eB').hidden=v!=='생일';setTimeout(()=>(v==='생일'?$('#eB'):$('#eT')).focus(),0);const d=KDEF[k];if(d&&$('#eI'))[...$('#eI').children].forEach(x=>x.classList.toggle('on',x.dataset.v===d));break}
+ case'kAuto':{[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));$('#eK').value='auto';$('#kSub').innerHTML='';$('#kAutoP').hidden=false;$('#eMeet').hidden=true;$('#eT').hidden=false;$('#eB').hidden=true;autoPrev();break}
+ case'kGrp':{[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));if($('#kAutoP'))$('#kAutoP').hidden=true;const k=KGRP[v][0];$('#kSub').innerHTML=ksubHTML(v,k);$('#eK').value=k;$('#eMeet').hidden=v!=='약속';$('#eT').hidden=v==='생일';$('#eB').hidden=v!=='생일';setTimeout(()=>(v==='생일'?$('#eB'):$('#eT')).focus(),0);const d=KDEF[k];if(d&&$('#eI'))[...$('#eI').children].forEach(x=>x.classList.toggle('on',x.dataset.v===d));break}
  case'kPick':{[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));$('#eK').value=v;const d=KDEF[v];if(d&&$('#eI'))[...$('#eI').children].forEach(x=>x.classList.toggle('on',x.dataset.v===d));break}
  case'impSel':[...$('#eI').children].forEach(x=>x.classList.toggle('on',x===b));break;
- case'evSave':{const isB=$('#eK').value==='생일',bw=isB?$('#eB').value.trim():'';const t=isB?(bw?bw+' 생일':''):$('#eT').value.trim();if(isB&&!bw){$('#eB').focus();toast('누구 생일인지 적어 주세요');break}if(!t){$('#eT').focus();toast('제목을 적어 주세요');break}const u=$('#eU').checked,imp=($('#eI .on')||{}).dataset;
+ case'evSave':{if($('#eK').value==='auto'){const g=guessKind($('#eT').value.trim());$('#eK').value=g;if(g==='생일'){const w=$('#eT').value.trim().replace(/\s*(생일|생신)$/,'');$('#eB').value=w||$('#eT').value.trim()}const d=KDEF[g];if(d&&$('#eI'))[...$('#eI').children].forEach(x=>x.classList.toggle('on',x.dataset.v===d))}const isB=$('#eK').value==='생일',bw=isB?$('#eB').value.trim():'';const t=isB?(bw?bw+' 생일':''):$('#eT').value.trim();if(isB&&!bw){$('#eB').focus();toast('누구 생일인지 적어 주세요');break}if(!t){$('#eT').focus();toast('제목을 적어 주세요');break}const u=$('#eU').checked,imp=($('#eI .on')||{}).dataset;
   let s=u?'':$('#eS').value,e=u?'':$('#eE').value;if(e&&s&&e<s)[s,e]=[e,s];
   let ts=u?'':$('#eTs').value,te=u?'':$('#eTe').value;if(ts&&te&&te<ts)[ts,te]=[te,ts];
   put('events',{id:$('#eId').value,title:t,kind:$('#eK').value,who:isB?bw:$('#eMeet').hidden?'':$('#eW').value.trim(),place:$('#eMeet').hidden?'':$('#eP').value.trim(),start:s,end:e,ts,te,rep:u?'none':$('#eR').value,imp:imp?imp.v:'off',memo:$('#eM').value});closeSheet();if(u){toast('날짜 미정 목록에 담았어요');break}{const ph0=curPh(TODAY()),pi0=ph0<0?0:ph0;const L=pi0<=4?phaseLoad(pi0,TODAY()>phases()[pi0].s?TODAY():null):null;if(L&&(L.lvl==='tight'||L.lvl==='add')&&s&&s<=L.p.e){setTimeout(()=>{openSheet(`<h3>${L.lvl==='add'?'공부할 날을 추가해야 해요':'하루 공부량이 늘어나요'}</h3><p style="margin:0 0 10px">일정 때문에 ${esc(L.p.n)} 남은 공부 시간이 ${Math.round(L.lost*.8)}시간 줄었어요. 남은 할 일 ${L.open.length}개는 주별로 다시 나눠 뒀어요.</p>${L.cand.length?`<div class="mute" style="font-size:13px;margin-bottom:4px">공부할 날로 추가할 수 있는 날</div><div class="rec">${L.cand.map(d=>`<button data-a="xAdd" data-v="${d}">+ ${md(d)}</button>`).join('')}</div>`:''}<button class="btn s w" style="margin-top:10px" data-a="loadOpen">일정 자세히 보기</button>`)},250)}else toast(L&&L.lvl==='buffer'?'일정을 저장했어요. 줄어든 시간은 금요일 버퍼로 채워요':'일정을 저장했어요. 남은 할 일을 다시 나눴어요')}break}
