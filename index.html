@@ -169,6 +169,10 @@ button{cursor:pointer}
 .pkd{position:absolute;top:4px;right:18%;width:6px;height:6px;border-radius:50%;background:#f4abc8;display:inline-block}.pkf .pkd{position:static;vertical-align:middle;margin-right:2px}
 .pkf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.pkf .mute{font-size:12px}
 .pkt{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--pinkS);border-radius:99px;padding:4px 12px 4px 5px;font:14px Jua,sans-serif;color:var(--deep);cursor:pointer;white-space:nowrap}.pkt svg{width:24px;height:24px}
+.pki{position:absolute;top:0;right:4%;width:14px;height:14px}
+.lseg button{font-family:Jua}
+.seg2{display:flex;gap:6px;margin:10px 2px 0}.seg2 button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:5px 14px;font:14px Jua,sans-serif;color:var(--ink);cursor:pointer}.seg2 button.on{background:var(--hot);border-color:var(--hot);color:#fff}
+.nup{font-family:Jua}
 </style>
 </head>
 <body>
@@ -545,10 +549,10 @@ function ckSheet(ds){
 function pickSheet(){
  const t=TODAY(),sel=tDay||t,first=new Date(pkY,pkM,1),last=new Date(pkY,pkM+1,0).getDate(),ym=`${pkY}-${pad(pkM+1)}`;
  let c='';for(let i=0;i<first.getDay();i++)c+='<span></span>';
- for(let d=1;d<=last;d++){const ds=`${ym}-${pad(d)}`,m=mins(ds),pi=curPh(ds);c+=`<button class="${[P(ds).getDay()===0?'sun':'',HOL[ds]?'red':'',ds===t?'today':'',ds===sel?'sel':''].join(' ')}" style="${pi>=0&&pi<=4?'--pc:'+PHC[pi]:''}" data-a="pkDay" data-v="${ds}"><span class="n">${d}</span>${m?`<i class="pkd" title="공부한 날"></i>`:''}</button>`}
+ for(let d=1;d<=last;d++){const ds=`${ym}-${pad(d)}`,m=mins(ds),pi=curPh(ds);c+=`<button class="${[P(ds).getDay()===0?'sun':'',HOL[ds]?'red':'',ds===t?'today':'',ds===sel?'sel':''].join(' ')}" style="${pi>=0&&pi<=4?'--pc:'+PHC[pi]:''}" data-a="pkDay" data-v="${ds}"><span class="n">${d}</span>${m?`<svg class="pki" viewBox="0 0 24 24" aria-hidden="true">${SPEN[m>=180?'f':m>=60?'s':'p']}</svg>`:''}</button>`}
  openSheet(`<div class="pkh"><button class="pa" data-a="pkMove" data-v="-1" aria-label="이전 달"><svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><h3 class="grow"><svg viewBox="0 0 24 24" aria-hidden="true">${STK['cal0']}</svg>${pkY}년 ${pkM+1}월</h3><button class="pa" data-a="pkMove" data-v="1" aria-label="다음 달"><svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
  <div class="pkc">${[...DOW].map((d,i)=>`<span class="hd ${i===0?'sun':''}">${d}</span>`).join('')}${c}</div>
- <div class="pkf"><span class="mute"><i class="pkd"></i> 공부한 날 · 아래 색 줄은 공부 기간</span>${sel!==t||!t.startsWith(ym)?`<button class="pkt" data-a="pkDay" data-v="${t}">${TBACK}오늘로</button>`:''}</div>`);
+ <div class="pkf"><span></span>${sel!==t||!t.startsWith(ym)?`<button class="pkt" data-a="pkDay" data-v="${t}">${TBACK}오늘로</button>`:''}</div>`);
 }const vd=()=>tab==='calendar'&&typeof calSel!=='undefined'&&calSel?calSel:tab==='log'&&typeof logD!=='undefined'&&logD?logD:(tDay||TODAY());
 function dayNav(t){const it=t===TODAY();return `<div class="dnav"><button class="ib" data-a="dMove" data-v="-1" aria-label="이전 날"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="dpick" data-a="pkOpen"><b class="j">${it?'오늘 시간표':md(t)+' 시간표'}</b><span class="mute">${it?md(t)+' · ':''}눌러서 날짜 고르기</span></button><button class="ib" data-a="dMove" data-v="1" aria-label="다음 날"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>${it?'':`<button class="lnk" style="margin:-4px 0 8px" data-a="dToday">오늘로 돌아가기</button>`}`}
 const tmBtn=(r,run,tmr)=>`<button class="tb ${run?'run':''}" data-a="${run?'tStop':'tStart'}" data-v="${esc(r.id)}" aria-label="${run?'타이머 멈추기':'타이머 시작'}">${run?`<span id="tmr">${fmtT(Date.now()-Date.parse(tmr.start))}</span>`:'<svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>'}</button>`;
@@ -691,8 +695,8 @@ function todoBlock(i,limit){
  ${limit?(l.length&&dn===l.length?'<p class="mute">이번 기간 할 일을 모두 끝냈어요!</p>':''):`<div class="row" style="margin-top:8px"><input id="tIn${i}" class="grow" placeholder="할 일 직접 추가" style="width:auto"><button class="btn s" data-a="todoAdd" data-v="${i}">추가</button></div>`}`;
 }
 let mode='loading',db=null,base='',pending=false;
-const TABS=['home','calendar','log','events','past','more'];
-let tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+const TABS=['home','log','calendar','events','more'];let logV='study';
+let tab=location.hash.slice(1)==='past'?(logV='past','log'):TABS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
 try{if(tab!=='home'){history.replaceState(null,'','#home');history.pushState({t:tab},'','#'+tab)}}catch(e){}
 let calY=new Date().getFullYear(),calM=new Date().getMonth(),evView='up',draft=null,gView='rule',pastF='';
 const pend={};
@@ -1169,6 +1173,7 @@ const rcInfo=c=>RCAT.find(x=>x[0]===c)||RCAT[0];
 const RSUB=['프로그래밍','자료구조','알고리즘','컴구OS','NW','DB','SW공학','이산수학','AI'];const RSUBMAP={'컴퓨터구조':'컴구OS','운영체제':'컴구OS','네트워크':'NW','데이터베이스':'DB','소프트웨어공학':'SW공학','이산수학·이론':'이산수학','인공지능':'AI'};let recSub=null;
 const subOf=i=>{const v=i.sub||i.s||'';const n=RSUBMAP[v]||v;return RSUB.includes(n)?n:''};
 let recSj=null,logD=null;
+function logSeg(){return `<div class="seg lseg" style="margin-top:12px"><button class="${logV!=='past'?'on':''}" data-a="logV" data-v="study">공부 기록</button><button class="${logV==='past'?'on':''}" data-a="logV" data-v="past">기출</button></div>`}
 function rLog(){
  const t=TODAY();if(!logD)logD=t;const ds=logD,it=ds===t;
  const l=S.logs[ds]||{},its=l.items||[],p=S.plans[ds],rows=p?(p.rows||[]).filter(r=>!brk(r)&&(+r.min>0||r.st==='done')):[];
@@ -1330,7 +1335,7 @@ function nTools(){
 function nClose(){if(NV&&NV.dirty!==false)nSave();clearTimeout(nT);nSave();const el=$('#nv');if(el)el.remove();document.body.style.overflow='';NV=null;render(true)}
 function nEditSheet(id){const n=S.notes[id];if(!n)return;openSheet(`<h3>노트 정보</h3><label class="f" for="nTi">이름</label><input id="nTi" value="${esc(n.title)}"><label class="f" for="nAr">영역</label><select id="nAr"><option value="">고르지 않음</option>${AREA.map(a=>`<option ${a===n.area?'selected':''}>${a}</option>`).join('')}</select><div class="row" style="margin-top:12px"><button class="btn grow" data-a="nEditSave" data-v="${esc(id)}">저장</button><button class="btn g" data-a="nDel" data-v="${esc(id)}">삭제</button></div><p class="mute" style="font-size:12px;margin:10px 0 0">PDF와 필기는 이 기기에만 저장돼요. GitHub 백업에는 노트 목록만 들어가요.</p>`)}
 let pastV='note';
-function pastSeg(){return `<div class="seg" style="margin-top:12px"><button class="${pastV==='note'?'on':''}" data-a="pastV" data-v="note">기출 노트</button><button class="${pastV==='unit'?'on':''}" data-a="pastV" data-v="unit">단원 기록 · 복습</button></div>`}
+function pastSeg(){return `<div class="seg2"><button class="${pastV==='note'?'on':''}" data-a="pastV" data-v="note">기출 노트</button><button class="${pastV==='unit'?'on':''}" data-a="pastV" data-v="unit">단원 기록 · 복습</button></div>`}
 function rPast(){
  if(pastV==='note')return pastSeg()+rNotes();
  const t=TODAY(),all=Object.values(S.units);
@@ -1503,7 +1508,8 @@ function render(force){
  $('#ddChip').textContent=dd>0?'D-'+dd:'D-DAY';
  $('#nav').innerHTML=TABS.map(k=>`<button class="${tab===k?'on':''}" data-a="tab" data-v="${k}" aria-label="${NAME[k]}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${NAME[k]}</button>`).join('');
  if(mode==='loading'&&tab!=='log'){$('#main').innerHTML='<div class="card"><p class="mute">기록을 불러오는 중이에요…</p></div>';return}
- $('#main').innerHTML=({home:rHome,calendar:rCal,log:rLog,past:rPast,events:rEv,more:rMore})[tab]();
+ if(tab==='past'){tab='log';logV='past'}
+ $('#main').innerHTML=({home:rHome,calendar:rCal,log:()=>logSeg()+(logV==='past'?rPast():rLog()),events:rEv,more:rMore})[tab]();
 }
 $('#main').addEventListener('focusout',()=>{if(pending)setTimeout(()=>{if(!inMainFocus())render()},0)});
 
@@ -1619,7 +1625,7 @@ function daySheet(ds){
  <div class="row" style="margin-top:12px"><button class="btn grow" data-a="logOn" data-v="${ds}">${l?'기록 수정':'기록하기'}</button><button class="btn s grow" data-a="evNew" data-v="${ds}">일정 추가</button></div><button class="btn g w" style="margin-top:8px" data-a="qNew" data-v="${ds}">좋아하는 문장 기록</button>`);
 }
 
-function go(k){const was=tab;tab=k;try{if(k!=='home'&&was==='home'&&!(history.state&&history.state.t))history.pushState({t:k},'','#'+k);else history.replaceState(history.state,'','#'+k)}catch(e){}render(true);scrollTo(0,0)};
+function go(k){if(k==='past'){logV='past';k='log'}const was=tab;tab=k;try{if(k!=='home'&&was==='home'&&!(history.state&&history.state.t))history.pushState({t:k},'','#'+k);else history.replaceState(history.state,'','#'+k)}catch(e){}render(true);scrollTo(0,0)};
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-a]');if(!b)return;if(Date.now()-swiped<350&&b.closest('#main'))return;
  const a=b.dataset.a,v=b.dataset.v;
@@ -1822,6 +1828,7 @@ document.addEventListener('click',ev=>{
  case'recDel':{const ds=logD||TODAY(),l=JSON.parse(JSON.stringify(S.logs[ds]||{}));if(!l.items)break;l.items.splice(+v,1);put('logs',l);break}
  case'recEdit':recEditSheet(v);break;
  case'recSave':{const ds=logD||TODAY(),l=JSON.parse(JSON.stringify(S.logs[ds]||{}));const i=l.items&&l.items[+v];if(!i)break;Object.assign(i,{s:$('#reS').value,sub:$('#reS').value==='교과내용학'?$('#reB').value:'',what:$('#reW').value.trim(),m:+$('#reM').value||0,pg:+$('#reP').value||0,q:+$('#reQ').value||0});put('logs',l);closeSheet();toast('고쳤어요');break}
+ case'logV':logV=v;render(true);break;
  case'setSat':SET.sat=v==='1';saveSet();break;
  case'setPal':SET.pal=v;applyPal();saveSet();break;
  case'setOpen':setK=setK===v?null:v;render(true);break;
