@@ -194,6 +194,7 @@ button{cursor:pointer}
 .dtag b{font-weight:400;font-size:14px;color:var(--deep);background:var(--card);border-radius:99px;padding:1px 7px;box-shadow:inset 0 0 0 1.5px var(--pinkS)}
 .pp-tt .grid i.hrt{background:var(--g2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.5c-.5-.4-8-5.2-8-10.4C4 7.4 6 5.6 8.3 5.6c1.6 0 2.9.9 3.7 2.2.8-1.3 2.1-2.2 3.7-2.2 2.3 0 4.3 1.8 4.3 4.5 0 5.2-7.5 10-8 10.4z' fill='%23f48fb8'/%3E%3C/svg%3E") center/80% no-repeat}
 .nowt{letter-spacing:0;color:var(--deep)}.nowt b{font-weight:400;font-size:13px}
+.nav{max-width:560px;margin:0 auto;border-radius:22px 22px 0 0}.nav button{font-size:12.5px}
 </style>
 </head>
 <body>
@@ -448,7 +449,7 @@ label.f{display:block;margin:10px 0 4px;font-size:14px;color:var(--mute)}
 </style>
 
 <style>
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1.5px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1.5px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px -8px var(--sh)}
 .nav button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mute);min-height:52px;border-radius:14px;justify-content:center;padding:0}
 .gd{border-radius:16px;background:var(--bg);padding:12px 14px;margin:8px 0}
 .gd.on{background:var(--pinkS);box-shadow:inset 0 0 0 2px var(--hot)}
