@@ -151,7 +151,7 @@ button{cursor:pointer}
 .evx summary{font-size:13px}
 .kpick{grid-template-columns:repeat(4,1fr)!important;gap:5px!important}.kpick button{flex-direction:row!important;justify-content:center;padding:5px 2px!important;border-radius:12px!important;gap:3px!important;font-size:13px!important}.kpick svg{width:22px!important;height:22px!important}.kpick button.on{transform:none!important}
 .ksub{display:flex;gap:5px;margin-top:6px}.ksub:empty{display:none}.ksub button{display:inline-flex;align-items:center;gap:3px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:2px 10px 2px 4px;font-size:13px;color:var(--ink);cursor:pointer}.ksub svg{width:20px;height:20px}.ksub button.on{border-color:var(--hot);background:var(--pinkS)}
-.rsg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:6px}.rsg button{white-space:nowrap;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:5px 1px;font-size:12px;line-height:1.2;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center}.rsg button small{font-size:10px;color:var(--mute)}.rsg button.on{background:var(--hot);border-color:var(--hot);color:#fff}.rsg button.on small{color:#fff}
+.rsg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:6px}.rsg button{white-space:nowrap;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:6px 2px;font-size:13.5px;line-height:1.2;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center}.rsg button small{font-size:10px;color:var(--mute)}.rsg button.on{background:var(--hot);border-color:var(--hot);color:#fff}.rsg button.on small{color:#fff}
 </style>
 </head>
 <body>
@@ -1150,8 +1150,8 @@ function mockChart(mk){
 const RCAT=[['교과내용학','book','#b8a4ec','#f1ecfb'],['교과교육학','note','#8fd3bd','#edf9f4'],['교육학','cap','#f4abc8','#fdeef5'],['기출문제','pen','#ffb79c','#fff2eb']];
 const rcOf=(s,txt)=>{const x=(s||'')+' '+(txt||'');if(RCAT.some(c=>c[0]===s))return s;if(/기출/.test(x))return '기출문제';if(/교과교육|교수.?학습|교육과정|평가|교재 연구/.test(x))return '교과교육학';if(/교육학|교육심리|교육행정|교육사회/.test(x))return '교육학';return '교과내용학'};
 const rcInfo=c=>RCAT.find(x=>x[0]===c)||RCAT[0];
-const RSUB=['프로그래밍','자료구조','알고리즘','컴퓨터구조','운영체제','네트워크','데이터베이스','소프트웨어공학','이산수학·이론','인공지능'];let recSub=null;
-const subOf=i=>i.sub||(RSUB.includes(i.s)?i.s:'');
+const RSUB=['프로그래밍','자료구조','알고리즘','컴구OS','NW','DB','SW공학','이산수학','AI'];const RSUBMAP={'컴퓨터구조':'컴구OS','운영체제':'컴구OS','네트워크':'NW','데이터베이스':'DB','소프트웨어공학':'SW공학','이산수학·이론':'이산수학','인공지능':'AI'};let recSub=null;
+const subOf=i=>{const v=i.sub||i.s||'';const n=RSUBMAP[v]||v;return RSUB.includes(n)?n:''};
 let recSj=null,logD=null;
 function rLog(){
  const t=TODAY();if(!logD)logD=t;const ds=logD,it=ds===t;
@@ -1175,7 +1175,7 @@ function rLog(){
 
   <div class="radd">
    <div class="rcp">${RCAT.map(([c,k,col,bg])=>`<button class="${c===cat?'on':''}" style="${c===cat?`background:${bg};border-color:${col}`:''}" data-a="recSj" data-v="${c}"><svg viewBox="0 0 24 24">${SI[k]}</svg>${c}</button>`).join('')}</div>
-   ${cat==='교과내용학'?(()=>{if(recSub===null){const last=Object.values(S.logs).sort((a,b)=>a.date<b.date?1:-1).flatMap(z=>(z.items||[]).map(subOf)).find(Boolean);recSub=last||''}const SH={'프로그래밍':'언어','컴퓨터구조':'컴구','운영체제':'OS','네트워크':'네트워크','데이터베이스':'DB','소프트웨어공학':'SW공학','이산수학·이론':'이산·이론','인공지능':'AI'};const sm={};Object.values(S.logs).forEach(z=>(z.items||[]).forEach(i=>{const b=subOf(i);if(b)sm[b]=(sm[b]||0)+(+i.m||0)}));return `<div class="rsg">${RSUB.map(x=>`<button class="${x===recSub?'on':''}" data-a="recSub" data-v="${x}" title="${x}" aria-label="${x}">${SH[x]||x}${sm[x]?`<small>${Math.round(sm[x]/6)/10}h</small>`:''}</button>`).join('')}</div>`})():''}
+   ${cat==='교과내용학'?(()=>{if(recSub===null){const last=Object.values(S.logs).sort((a,b)=>a.date<b.date?1:-1).flatMap(z=>(z.items||[]).map(subOf)).find(Boolean);recSub=last||''}const SH={'프로그래밍':'C/L'};const sm={};Object.values(S.logs).forEach(z=>(z.items||[]).forEach(i=>{const b=subOf(i);if(b)sm[b]=(sm[b]||0)+(+i.m||0)}));return `<div class="rsg">${RSUB.map(x=>`<button class="${x===recSub?'on':''}" data-a="recSub" data-v="${x}" title="${x}" aria-label="${x}">${SH[x]||x}${sm[x]?`<small>${Math.round(sm[x]/6)/10}h</small>`:''}</button>`).join('')}</div>`})():''}
    <input id="rW" placeholder="무엇을 했나요?" enterkeyhint="done">
    ${recent.length?`<div class="sjs" style="margin-top:6px">${recent.map(w=>`<button data-a="recFill" data-v="${esc(w)}">${esc(w)}</button>`).join('')}</div>`:''}
    <div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:6px"><label class="pqi"><input type="number" inputmode="numeric" id="rM" placeholder="0"><span>분</span></label><label class="pqi"><input type="number" inputmode="numeric" id="rP" placeholder="0"><span>쪽</span></label><label class="pqi"><input type="number" inputmode="numeric" id="rQ" placeholder="0"><span>문항</span></label></div>
